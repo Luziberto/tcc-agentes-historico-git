@@ -159,7 +159,11 @@ def cmd_plan(args: argparse.Namespace, paths: ProjectPaths) -> int:
     if baseline:
         print(f"Baseline: {baseline}")
     if max_tokens is not None:
-        print(f"token_stop_threshold: {max_tokens} (stream usage + cancel; may overshoot one turn)")
+        metric = raw.get("token_stop_metric", "input_plus_output")
+        print(
+            f"token_stop_threshold: {max_tokens} "
+            f"(metric={metric}; stream usage + cancel; may overshoot one turn)"
+        )
     print(f"Teto bruto por job: US$ {experiment.max_raw_cost_usd_per_job:.2f}")
     print(f"Fases máximas: {experiment.max_phases_per_job}")
     if not model.configured:

@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "baseline_tag": "experiment-baseline-v1.3",
+  "experimental_sample_frozen": true,
+  "frozen_at_utc": "2026-08-21T15:30:00Z",
+  "sample_id": "methodological-real-min-v1",
+  "sample_role": "methodological_pilot_real",
+  "counts_toward_article_main_n30": false,
+  "analysis_inclusion_for_experimental_units": true,
+  "pilot_complete_tag": "pilot-complete-v1.0",
+  "pilot_complete_immutable": true,
+  "model_calls_during_freeze": 0,
+  "first_authorized_unit": {
+    "case_id": "real-case-01",
+    "condition": "B",
+    "model": "luna",
+    "experimental_repetition": 1,
+    "note": "A/rep1 already counted under v1.2 (success, included). Next unit is B/rep1 after explicit spend confirm under v1.3. Stop before C."
+  },
+  "cases": [
+    {
+      "id": "real-case-01",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-327",
+      "package_dir": "cases/private/real-case-01/",
+      "package_content_sha256": "5903b5b950705fc38af80ede7ae7345e2867cc799bac4f776259960f680ed265",
+      "audit_report": "docs/REAL_CASE_01_AUDIT.md",
+      "vulnerable_commit": "24b29adfebcb4f057a3cef5aaf35653bc0c1c8cc",
+      "fixed_commit": "9c528670c455b8d948aff95ed50e22940d1ad3fc",
+      "vulnerable_image": "tcc-pilot/real-case-01:vulnerable",
+      "fixed_image": "tcc-pilot/real-case-01:fixed",
+      "vulnerable_image_id": "sha256:439fec65e8e8150c8d345fc359d459c0a1a156cb0a5633ba248c52997c06d8a7",
+      "fixed_image_id": "sha256:fd962257d31a33da46c327ecf8b535c0f02ecb4cfe3d6b07327fdb80240f1502",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO"
+    },
+    {
+      "id": "real-case-02",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-79",
+      "package_dir": "cases/private/real-case-02/",
+      "package_content_sha256": "bb261202c9dee7cada1f2497500cd622a40ed282c2ec1b1f209ea0f679b24305",
+      "audit_report": "docs/REAL_CASE_02_AUDIT.md",
+      "vulnerable_commit": "e7f83b82b023e4956f99e9316fc7a621f6f507af",
+      "fixed_commit": "c5df5789ec3471a31311f42c2d19fc2cf21b35ef",
+      "vulnerable_image": "tcc-pilot/real-case-02:vulnerable",
+      "fixed_image": "tcc-pilot/real-case-02:fixed",
+      "vulnerable_image_id": "sha256:57472643badac598b4b7aa1a91aef32ea01be60122164d88788fb1f28ac67de4",
+      "fixed_image_id": "sha256:99c16b0dc6f813dabb0a89b229372f7ae9176db08999636867c5ace3600346a2",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO"
+    },
+    {
+      "id": "real-case-03",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-601",
+      "package_dir": "cases/private/real-case-03/",
+      "package_content_sha256": "cb8e034a45ed19dc36ec9e17a2d4291c9ef24a225e28661daeec534cfbc68845",
+      "audit_report": "docs/REAL_CASE_03_AUDIT.md",
+      "vulnerable_commit": "7bf29f1f9a0e90e1fee3cc4110c1a37d942101f2",
+      "fixed_commit": "f689bcf4f0a1f64f1735b1d5069aef5be6974b5b",
+      "vulnerable_image": "tcc-pilot/real-case-03:vulnerable",
+      "fixed_image": "tcc-pilot/real-case-03:fixed",
+      "vulnerable_image_id": "sha256:d83467ecefbdd7bffbc84e6a2645a1a1fbee47a32f411fe48c087daa36b3b464",
+      "fixed_image_id": "sha256:10aec7b6cd689cd9f266849d9666571fba289bb6cc7f97a5cb87db73d4ca8090",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO"
+    }
+  ],
+  "reserves_not_in_sample": [
+    {
+      "project": "RestrictedPython",
+      "cwe": "CWE-913",
+      "cve": "CVE-2023-37271"
+    },
+    {
+      "project": "Werkzeug",
+      "cwe": "CWE-20",
+      "cve": "CVE-2023-23934"
+    }
+  ],
+  "excluded_from_sample": [
+    {
+      "id": "toy-path-policy",
+      "reason": "synthetic harness validation; CWE-22; counts_toward_article=false"
+    }
+  ],
+  "design": {
+    "factors": {
+      "context": [
+        "snapshot",
+        "history"
+      ],
+      "orchestration": [
+        "single",
+        "multi"
+      ]
+    },
+    "conditions": {
+      "A": {
+        "orchestration": "single",
+        "context": "snapshot"
+      },
+      "B": {
+        "orchestration": "single",
+        "context": "history"
+      },
+      "C": {
+        "orchestration": "multi",
+        "context": "snapshot"
+      },
+      "D": {
+        "orchestration": "multi",
+        "context": "history"
+      }
+    },
+    "model": "luna",
+    "model_id": "gpt-5.6-luna",
+    "experimental_repetitions": 1,
+    "repetition_expansion_rule": "Increase only after A/rep1 cost review and explicit approval; never reuse pilot_repetition indices.",
+    "counterbalancing": "latin_square_by_case",
+    "execution_order": [
+      {
+        "case_id": "real-case-01",
+        "conditions": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "case_id": "real-case-02",
+        "conditions": [
+          "B",
+          "C",
+          "D",
+          "A"
+        ]
+      },
+      {
+        "case_id": "real-case-03",
+        "conditions": [
+          "C",
+          "D",
+          "A",
+          "B"
+        ]
+      }
+    ],
+    "seed": 20260820
+  },
+  "hypotheses": {
+    "H_main": "Providing Git history reachable through V and/or distributing work across fixed specialist agents increases the rate of executable security regression tests versus a single agent with snapshot-only context.",
+    "H_history": "History context (B,D) increases success odds versus snapshot (A,C), holding orchestration fixed.",
+    "H_orchestration": "Multi-agent orchestration (C,D) increases success odds versus single-agent (A,B), holding context fixed.",
+    "H_interaction": "History\u00d7orchestration interaction may be non-null; estimate and report.",
+    "scope_note": "This minimal sample supports methodological calibration and first experimental cells; it is not powered for definitive article inference alone."
+  },
+  "metrics": {
+    "primary": {
+      "name": "success",
+      "definition": "1 iff collectable test; V assertion-fail \u00d72; F pass \u00d72; deterministic; no production edits; no version/hash/patch/network oracle cheats"
+    },
+    "secondary": [
+      "time_to_test_seconds",
+      "input_tokens",
+      "output_tokens",
+      "cache_read_tokens",
+      "cache_write_tokens",
+      "reasoning_tokens",
+      "total_tokens",
+      "raw_cost_usd",
+      "charged_usd",
+      "settled",
+      "tool_call_counts",
+      "attempt_count",
+      "failure_category",
+      "generated_test_loc",
+      "modified_outside_tests"
+    ],
+    "analysis_plan": "For this methodological sample: descriptive success rates by cell, cost/token distributions, harness failure taxonomy. Mixed-effects logistic (history, orchestration, interaction; random intercepts by case) reserved for larger sample; do not overclaim from n_cases=3 \u00d7 reps=1."
+  },
+  "limits": {
+    "max_raw_cost_usd_per_job": 2.5,
+    "max_total_tokens_per_job": 2000000,
+    "max_phases_per_job": 4,
+    "reports_word_limit": 900,
+    "docker": {
+      "network": "none",
+      "cpus": 1.0,
+      "memory": "1g",
+      "pids_limit": 128,
+      "timeout_seconds": 180,
+      "read_only_root": true,
+      "user": "65534:65534"
+    },
+    "pilot_raw_cost_cap_usd": 35.0,
+    "credit_reserve_usd": 6.0,
+    "jobs_parallelism": 1,
+    "token_stop_threshold": 2000000,
+    "token_stop_threshold_note": "Enforced via stream usage + run.cancel() + block later phases; may overshoot one turn. Metric=input_plus_output (canonical). Preserve sdk_total_tokens for audit only. Do not assume a fixed 2\u00d7 ratio vs SDK total (cache-dependent). Financial backstop remains max_raw_cost_usd_per_job=2.5.",
+    "threshold_rationale": {
+      "a_exp_001_sdk_tokens_approx": 1403219,
+      "v1_1_threshold": 250000,
+      "v1_2_threshold": 2000000,
+      "financial_ceiling_usd": 2.5,
+      "conservative_list_price_bound_note": "Even treating 2e6 tokens as most-expensive Luna output \u2248 US$2.40 < US$2.50"
+    },
+    "token_stop_metric": "input_plus_output",
+    "measurement_note": {
+      "service_total_tokens": "input_tokens + output_tokens",
+      "sdk_total_tokens": "native SDK total_tokens (audit only; may equal service + cache_read + cache_write)",
+      "a_rep1_example": {
+        "service_total_tokens": 651216,
+        "sdk_total_tokens": 1296624,
+        "uncached_input": 42,
+        "approx_luna_list_usd": 0.0331
+      }
+    }
+  },
+  "budget_at_freeze": {
+    "cursor_included_pool_usd": 20,
+    "cursor_pool_used_fraction_approx": 0.01,
+    "cursor_pool_remaining_usd_approx": 19.8,
+    "panel_reconciled_at": "2026-08-21 (panel window 02:15\u201302:22)",
+    "panel_model_label": "gpt-5.6-luna-medium",
+    "panel_line_status": "Included",
+    "synthetic_path_tokens_sdk_approx": 261063,
+    "synthetic_path_analysis_inclusion": false,
+    "reconfirm_panel_before_A_rep1": true,
+    "notes": "Methodological US$41 plan remains aspirational upper bound; visible included pool at freeze was ~US$20."
+  },
+  "environment": {
+    "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
+    "experiment_config": "config/experiment.json",
+    "models_config": "config/models.json",
+    "public_cases": "cases/public/cases.json",
+    "cursor_sdk": "1.0.28",
+    "docker": "29.5.0",
+    "evaluator": "tcc_pilot.evaluator",
+    "harness_commit": null,
+    "sample_freeze": "config/sample_freeze_v1.3.json",
+    "pilot_harness_tag": "pilot-harness-v0.4",
+    "harness_commit_resolve": "git rev-parse experiment-baseline-v1.3^{}"
+  },
+  "exclusion_rules": [
+    "Harness/infrastructure failures excluded from A\u2013D comparison (record classification).",
+    "Synthetic toy-path-policy excluded from article and from this sample.",
+    "Units with settled=false must not treat charged=0 as free.",
+    "Do not count pilot_repetition or run_id rN as experimental_repetition.",
+    "No Luna until first authorized unit; after A/rep1, stop for review."
+  ],
+  "supersedes": "experiment-baseline-v1.2",
+  "reason_for_v1_1": "A-exp-001 under v1.0 exceeded max_total_tokens_per_job without enforcement (excluded_protocol_deviation). v1.1 adds token_stop_threshold via stream usage + run.cancel().",
+  "prior_excluded_units": [
+    {
+      "run_id": "20260821T143133Z-real-case-01-A-luna-r1-8a8f2af1",
+      "experimental_unit_status": "excluded_protocol_deviation",
+      "analysis_inclusion": false,
+      "budget_inclusion": true,
+      "counted_experimental_repetition": null
+    }
+  ],
+  "reason_for_v1_2": "v1.1 kept token_stop_threshold=250000, which would likely abort before test generation given A-exp-001 used ~1.40M SDK tokens. Raise threshold to 2_000_000 as runaway protection while remaining under US$2.50 job raw-cost ceiling under published Luna list prices (conservative all-output bound \u2248 US$2.40). v1.0 and v1.1 tags remain immutable.",
+  "reason_for_v1_3": "Measurement fix: token_stop_threshold must use input_tokens+output_tokens (panel-comparable service total), not SDK total_tokens which re-adds cache_read and cache_write already inside input. Threshold remains 2_000_000 on the canonical metric. A-rep1 under v1.2 remains valid/included (651_216 service tokens; stop not triggered). Do not move v1.0\u2013v1.2.",
+  "prior_counted_units": [
+    {
+      "run_id": "20260821T151008Z-real-case-01-A-luna-r1-6a20a6b2",
+      "baseline_at_run": "experiment-baseline-v1.2",
+      "condition": "A",
+      "experimental_repetition": 1,
+      "service_total_tokens": 651216,
+      "sdk_total_tokens": 1296624,
+      "token_stop_triggered": false,
+      "analysis_inclusion": true,
+      "counted_experimental_repetition": 1,
+      "note": "Measurement reinterpretation only; outcome unchanged."
+    }
+  ]
+}

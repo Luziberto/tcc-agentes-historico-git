@@ -14,8 +14,21 @@ from .config import load_experiment
 from .docker_runner import DockerRunner
 from .domain import Condition, ModelConfig, OracleCase, ProjectPaths, PublicCase
 from .prompts import MULTI_PHASES, SINGLE_PHASES, base_prompt, prompt_bundle_hash, read_prompt
-from .records import CostRecord, JobRecord, PhaseRecord, TokenRecord, sum_cost, sum_tokens, utc_now
-from .token_budget import TokenStopController, TokenStopThresholdExceeded
+from .records import (
+    CostRecord,
+    JobRecord,
+    PhaseRecord,
+    TokenRecord,
+    service_total_tokens,
+    sum_cost,
+    sum_tokens,
+    utc_now,
+)
+from .token_budget import (
+    TOKEN_STOP_METRIC_INPUT_PLUS_OUTPUT,
+    TokenStopController,
+    TokenStopThresholdExceeded,
+)
 from .util import jsonable, sha256_file, tree_manifest, write_json
 from .workspace import materialize_workspace
 
@@ -232,7 +245,10 @@ def run_job(
             raw_experiment.get("max_total_tokens_per_job", 250_000),
         )
     )
-    token_stop = TokenStopController(threshold=token_threshold)
+    token_stop_metric = str(
+        raw_experiment.get("token_stop_metric", TOKEN_STOP_METRIC_INPUT_PLUS_OUTPUT)
+    )
+    token_stop = TokenStopController(threshold=token_threshold, metric=token_stop_metric)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     run_id = f"{timestamp}-{case.id}-{condition.code}-{model.label}-r{repetition}-{uuid.uuid4().hex[:8]}"
     result_dir = paths.root / experiment.results_dir / run_id
@@ -261,15 +277,22 @@ def run_job(
         prompts_sha256=prompt_bundle_hash(paths),
         cursor_sdk_version=cursor_sdk_version(),
         token_stop_threshold=token_threshold,
+        token_stop_metric=token_stop_metric,
     )
     write_json(result_dir / "record.json", record)
     docker = DockerRunner(experiment.docker)
     controlled = ControlledTools(workspace, case, condition, docker)
     common = base_prompt(paths, case, condition, experiment.reports_word_limit)
 
+    def _sync_token_totals() -> None:
+        record.total_tokens = sum_tokens(record.phases)
+        record.service_total_tokens = service_total_tokens(record.total_tokens)
+        record.sdk_total_tokens = int(record.total_tokens.total_tokens)
+
     def _sync_token_stop_flags() -> None:
         record.token_stop_triggered = token_stop.triggered
         record.cancelled_at_phase = token_stop.cancelled_at_phase
+        record.token_stop_metric = token_stop.metric
         if token_stop.triggered:
             record.budget_exceeded = True
 
@@ -300,7 +323,7 @@ def run_job(
                         token_stop=token_stop,
                     )
                     record.total_cost = sum_cost(record.phases)
-                    record.total_tokens = sum_tokens(record.phases)
+                    _sync_token_totals()
                     _sync_token_stop_flags()
                     write_json(result_dir / "record.json", record)
                     if _budget_raw_exceeded(record.total_cost, experiment.max_raw_cost_usd_per_job):
@@ -337,7 +360,7 @@ def run_job(
                     )
                 reports[role] = report
                 record.total_cost = sum_cost(record.phases)
-                record.total_tokens = sum_tokens(record.phases)
+                _sync_token_totals()
                 _sync_token_stop_flags()
                 write_json(result_dir / "record.json", record)
                 if _budget_raw_exceeded(record.total_cost, experiment.max_raw_cost_usd_per_job):
@@ -365,7 +388,7 @@ def run_job(
         if tests_dir.exists():
             shutil.copytree(tests_dir, result_dir / "generated_tests", dirs_exist_ok=True)
         record.total_cost = sum_cost(record.phases)
-        record.total_tokens = sum_tokens(record.phases)
+        _sync_token_totals()
         record.finished_at = utc_now()
         write_json(result_dir / "record.json", record)
     return result_dir
