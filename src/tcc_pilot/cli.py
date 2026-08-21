@@ -152,14 +152,14 @@ def cmd_plan(args: argparse.Namespace, paths: ProjectPaths) -> int:
     model = select(models, args.model, "Modelo")
     codes = [args.condition] if args.condition else ["A", "B", "C", "D"]
     raw = json.loads(paths.experiment_config.read_text(encoding="utf-8"))
-    max_tokens = raw.get("max_total_tokens_per_job")
+    max_tokens = raw.get("token_stop_threshold", raw.get("max_total_tokens_per_job"))
     baseline = raw.get("baseline_tag", "")
     print(f"Plano: caso={case.id}, modelo={model.label}, repetição={args.repetition}")
     print(f"ID do modelo: {model.model_id}")
     if baseline:
         print(f"Baseline: {baseline}")
     if max_tokens is not None:
-        print(f"Limite de tokens por job: {max_tokens}")
+        print(f"token_stop_threshold: {max_tokens} (stream usage + cancel; may overshoot one turn)")
     print(f"Teto bruto por job: US$ {experiment.max_raw_cost_usd_per_job:.2f}")
     print(f"Fases máximas: {experiment.max_phases_per_job}")
     if not model.configured:

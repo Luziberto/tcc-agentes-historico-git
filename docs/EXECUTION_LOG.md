@@ -211,3 +211,51 @@
 - `tcc-pilot plan` A/rep1: real-case-01, single+snapshot, luna, no model call
 - model_calls: 0
 - A/rep1 run: **not executed** (await panel reconcile + explicit --confirm-spend)
+
+## A-exp-001 (real-case-01 / A / planned experimental_repetition=1) — EXCLUDED
+
+- Baseline at run: `experiment-baseline-v1.0` (`6daa06e`)
+- Harness HEAD at run: `7913b1a`
+- Run id: `20260821T143133Z-real-case-01-A-luna-r1-8a8f2af1`
+- Condition: A (single + snapshot)
+- Model configured: `gpt-5.6-luna` / panel `gpt-5.6-luna-medium`
+
+### Dual classification
+
+| Field | Value |
+|-------|-------|
+| `model_outcome` | `valid_failure` |
+| `failure_category` | `generated_test_fails_fixed_revision` |
+| `experimental_unit_status` | **`excluded_protocol_deviation`** |
+| `protocol_deviation` | `max_total_tokens_per_job_not_enforced` |
+| `analysis_inclusion` | **false** |
+| `budget_inclusion` | **true** |
+| `planned_experimental_repetition` | 1 |
+| `counted_experimental_repetition` | **null** (does **not** count as A/rep1 for A–D comparison) |
+
+Behavioral note: test generated; V fail×2; F also fail×2 (valid model failure). Protocol note: frozen cap 250 000 tokens/job was neither respected nor enforced (`token_cap_exceeded=true`, `token_cap_enforced=false`).
+
+### Tokens and cost
+
+| Metric | Value |
+|--------|-------|
+| Frozen cap | 250 000 |
+| SDK total | ≈ **1 403 219** (~5.6× cap) |
+| Panel sum (4 Included lines) | ≈ **705 300** (~2.82× cap) |
+| `settled` | false |
+| raw/charged | unknown/null — **not** US$0 |
+| Rough Luna list-price bound (conservative) | ≪ US$2.50 job ceiling if treated as output; **panel is authoritative for pool** |
+
+Panel rows: 02:31 124.5K; 02:32 45.0K; 02:33 46.5K; 02:34 489.3K — all Included. Pool after run still ~**1%** used / ~US$19.80 (researcher). Do not equate SDK and panel totals.
+
+Preserve artifacts under `results/raw/...`. May appear in article as calibration / methodological deviation only.
+
+- **STOP:** B not started. Valid A/rep1 deferred until `experiment-baseline-v1.1` (token stop enforced).
+
+## harness-token-stop-001 / experiment-baseline-v1.1
+
+- Change: `token_stop_threshold` via stream `usage` events + `run.cancel()` + block later phases (`tcc_pilot.token_budget`)
+- Tests: simulated usage events only (no Luna); suite green
+- Tags: `pilot-harness-v0.4`, `experiment-baseline-v1.1` (does not move v1.0)
+- A-exp-001 remains excluded; next counted A/rep1 requires explicit spend under v1.1
+- model_calls: 0

@@ -15,6 +15,7 @@ from .docker_runner import DockerRunner
 from .domain import Condition, ModelConfig, OracleCase, ProjectPaths, PublicCase
 from .prompts import MULTI_PHASES, SINGLE_PHASES, base_prompt, prompt_bundle_hash, read_prompt
 from .records import CostRecord, JobRecord, PhaseRecord, TokenRecord, sum_cost, sum_tokens, utc_now
+from .token_budget import TokenStopController, TokenStopThresholdExceeded
 from .util import jsonable, sha256_file, tree_manifest, write_json
 from .workspace import materialize_workspace
 
@@ -138,6 +139,7 @@ def _execute_phase(
     phase_dir: Path,
     previous_raw_cents: float | None,
     previous_charged_cents: float | None,
+    token_stop: TokenStopController | None = None,
 ) -> tuple[str, float | None, float | None]:
     phase_dir.mkdir(parents=True, exist_ok=True)
     phase.status = "running"
@@ -146,6 +148,8 @@ def _execute_phase(
         # Idempotency-Key is only supported for cloud Send (v1); local runtime rejects it.
         run = agent.send(prompt)
         phase.sdk_run_id = str(getattr(run, "id", ""))
+        if token_stop is not None:
+            token_stop.reset_phase_stream()
         for message in run.messages():
             if getattr(message, "type", "") == "tool_call":
                 phase.tool_calls.append(
@@ -154,11 +158,15 @@ def _execute_phase(
                         "status": str(getattr(message, "status", "")),
                     }
                 )
+            if token_stop is not None:
+                token_stop.on_stream_message(message, phase_index=phase.index, run=run)
         result = run.wait()
         report = str(getattr(result, "result", "") or getattr(run, "result", ""))
         phase.status = str(getattr(result, "status", "finished"))
         phase.duration_ms = int(getattr(result, "duration_ms", 0) or 0)
         phase.tokens = _token_record(getattr(result, "usage", None))
+        if token_stop is not None:
+            token_stop.commit_phase_result_usage(getattr(result, "usage", None))
         transcript_name = f"phase_{phase.index:02d}_conversation.json"
         transcript_path = phase_dir / transcript_name
         try:
@@ -184,6 +192,14 @@ def _execute_phase(
         phase.cost = CostRecord(raw_cost_usd=None, charged_usd=None, settled=False)
         phase.finished_at = utc_now()
         return report, previous_raw_cents, previous_charged_cents
+    except TokenStopThresholdExceeded:
+        phase.status = "cancelled"
+        phase.error_type = "TokenStopThresholdExceeded"
+        phase.error_message = (
+            f"token_stop_threshold reached (job_tokens may overshoot by one turn)"
+        )
+        phase.finished_at = utc_now()
+        raise
     except Exception as exc:
         phase.status = "error"
         phase.error_type = type(exc).__name__
@@ -209,6 +225,14 @@ def run_job(
     repetition: int = 1,
 ) -> Path:
     experiment = load_experiment(paths)
+    raw_experiment = json.loads(paths.experiment_config.read_text(encoding="utf-8"))
+    token_threshold = int(
+        raw_experiment.get(
+            "token_stop_threshold",
+            raw_experiment.get("max_total_tokens_per_job", 250_000),
+        )
+    )
+    token_stop = TokenStopController(threshold=token_threshold)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     run_id = f"{timestamp}-{case.id}-{condition.code}-{model.label}-r{repetition}-{uuid.uuid4().hex[:8]}"
     result_dir = paths.root / experiment.results_dir / run_id
@@ -236,27 +260,48 @@ def run_job(
         models_config_sha256=models_hash,
         prompts_sha256=prompt_bundle_hash(paths),
         cursor_sdk_version=cursor_sdk_version(),
+        token_stop_threshold=token_threshold,
     )
     write_json(result_dir / "record.json", record)
     docker = DockerRunner(experiment.docker)
     controlled = ControlledTools(workspace, case, condition, docker)
     common = base_prompt(paths, case, condition, experiment.reports_word_limit)
+
+    def _sync_token_stop_flags() -> None:
+        record.token_stop_triggered = token_stop.triggered
+        record.cancelled_at_phase = token_stop.cancelled_at_phase
+        if token_stop.triggered:
+            record.budget_exceeded = True
+
     try:
         if condition.orchestration == "single":
             previous_raw: float | None = None
             previous_charged: float | None = None
             with _new_agent(workspace, model, controlled) as agent:
                 for index, (role, relative) in enumerate(SINGLE_PHASES, start=1):
+                    if not token_stop.may_start_phase(index):
+                        _sync_token_stop_flags()
+                        record.notes.extend(token_stop.notes)
+                        raise TokenStopThresholdExceeded(
+                            f"token_stop_threshold={token_threshold} blocked phase {index}"
+                        )
                     if index == 4:
                         controlled.enable_writes()
                     phase = PhaseRecord(index=index, role=role)
                     record.phases.append(phase)
                     prompt = common + "\n" + read_prompt(paths, relative)
                     _, previous_raw, previous_charged = _execute_phase(
-                        agent, prompt, phase, phase_dir, previous_raw, previous_charged
+                        agent,
+                        prompt,
+                        phase,
+                        phase_dir,
+                        previous_raw,
+                        previous_charged,
+                        token_stop=token_stop,
                     )
                     record.total_cost = sum_cost(record.phases)
                     record.total_tokens = sum_tokens(record.phases)
+                    _sync_token_stop_flags()
                     write_json(result_dir / "record.json", record)
                     if _budget_raw_exceeded(record.total_cost, experiment.max_raw_cost_usd_per_job):
                         record.budget_exceeded = True
@@ -264,6 +309,12 @@ def run_job(
         else:
             reports: dict[str, str] = {}
             for index, (role, relative) in enumerate(MULTI_PHASES, start=1):
+                if not token_stop.may_start_phase(index):
+                    _sync_token_stop_flags()
+                    record.notes.extend(token_stop.notes)
+                    raise TokenStopThresholdExceeded(
+                        f"token_stop_threshold={token_threshold} blocked phase {index}"
+                    )
                 phase = PhaseRecord(index=index, role=role)
                 record.phases.append(phase)
                 if index == 4:
@@ -275,17 +326,32 @@ def run_job(
                     designer_report=_truncate_words(reports.get("test_designer", ""), experiment.reports_word_limit),
                 )
                 with _new_agent(workspace, model, controlled) as agent:
-                    report, _, _ = _execute_phase(agent, prompt, phase, phase_dir, None, None)
+                    report, _, _ = _execute_phase(
+                        agent,
+                        prompt,
+                        phase,
+                        phase_dir,
+                        None,
+                        None,
+                        token_stop=token_stop,
+                    )
                 reports[role] = report
                 record.total_cost = sum_cost(record.phases)
                 record.total_tokens = sum_tokens(record.phases)
+                _sync_token_stop_flags()
                 write_json(result_dir / "record.json", record)
                 if _budget_raw_exceeded(record.total_cost, experiment.max_raw_cost_usd_per_job):
                     record.budget_exceeded = True
                     raise RuntimeError("Teto de custo bruto do job excedido entre fases")
         record.status = "generated"
+    except TokenStopThresholdExceeded as exc:
+        record.status = "cancelled_token_stop"
+        _sync_token_stop_flags()
+        record.notes.extend(token_stop.notes)
+        record.notes.append(f"{type(exc).__name__}: {str(exc)[:1000]}")
     except Exception as exc:
         record.status = "error"
+        _sync_token_stop_flags()
         record.notes.append(f"{type(exc).__name__}: {str(exc)[:1000]}")
     finally:
         after = tree_manifest(workspace, ignored)
