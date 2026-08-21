@@ -18,9 +18,9 @@ Ordem latin-square **C→D→A→B** · `stop_reason=case_completed`
 
 ## Tags de fechamento (imutáveis)
 
-| Tag | Status |
-|-----|--------|
-| `real-case-03-complete-v1.0` | fechamento final (ciência + painel + pool) |
+| Tag | Commit | Status |
+|-----|--------|--------|
+| `real-case-03-complete-v1.0` | `e216683` | fechamento final (ciência + painel + pool) |
 
 ## Invariantes comuns (4/4)
 
