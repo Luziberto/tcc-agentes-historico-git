@@ -26,7 +26,11 @@
 - Model execution completed: yes (4 phases finished)
 - Generated test: no
 - total_tokens: 91851
-- record total_cost: raw/charged stored as 0.0 with `settled=false` (incorrect coercion in v0.2; treat as unsettled / unknown)
-- Cursor panel cost: **manual entry pending**
+- raw cost: unavailable
+- charged cost: unavailable
+- settled: false
+- financial status: pending reconciliation with Cursor dashboard
+- Dashboard charged cost: US$ ____
+- Dashboard checked at: ____
 - Analytical use: excluded from A–D comparison
-- Notes: Luna correctly identified the path-traversal hypothesis and designed the test, but phase 4 could not write under `.tcc_generated_tests/`. Not a model capability failure. Do not count as valid repetition 1.
+- Notes: Luna correctly identified the path-traversal hypothesis and designed the test, but phase 4 could not write under `.tcc_generated_tests/`. Not a model capability failure. Do not count as valid repetition 1. With `settled=false`, a recorded zero must not be read as zero cost.

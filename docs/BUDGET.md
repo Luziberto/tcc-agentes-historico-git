@@ -17,3 +17,9 @@ Configuração inicial: teto contábil de US$ 35 e reserva de US$ 6. Como o SDK 
 
 Não assuma que “Pro + saldo” corresponde exatamente a US$ 41 utilizáveis por qualquer modelo. Pools, descontos e créditos podem ser contabilizados de formas diferentes. O `doctor --online` valida disponibilidade dos modelos; a primeira execução mede o custo real da sua conta.
 
+## Execuções excluídas
+
+Execuções excluídas da análise estatística continuam contando no orçamento quando consomem tokens. Falhas de harness devem ser registradas separadamente, mas seus custos efetivamente cobrados são subtraídos do saldo disponível.
+
+A-smoke-001 não conta cientificamente, mas pode ter consumido parte dos US$ 41.
+

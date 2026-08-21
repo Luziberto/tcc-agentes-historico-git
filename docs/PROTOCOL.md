@@ -41,6 +41,10 @@ Ferramentas nativas permitidas: leitura, busca, glob e listagem. Não há shell,
 - executar somente o comando de teste pré-cadastrado em container;
 - consultar operações Git sanitizadas apenas nas condições B e D.
 
+As custom tools são transportadas pelo grupo de capacidade `mcp` do Cursor SDK. A allowlist inclui `read`, `grep`, `glob`, `ls` e `mcp`. Nenhum servidor MCP ambiente é carregado: `LocalAgentOptions.setting_sources` permanece `None`, e não são utilizados MCPs de usuário, projeto ou plugins.
+
+O agente sabe que a revisão atual contém ou pode conter um defeito de segurança, mas não recebe CVE, CWE, descrição, localização, exploit, patch ou revisão corrigida.
+
 As execuções usam `--network none`, usuário sem privilégios, root filesystem somente leitura, limites de CPU, memória, processos e tempo.
 
 ## Critério primário

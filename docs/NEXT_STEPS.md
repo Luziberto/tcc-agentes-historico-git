@@ -19,9 +19,12 @@ Decisões a registrar: número final de casos, quantidade de repetições, model
 2. exportar a chave somente no terminal;
 3. rodar `doctor --online` e preencher o ID real de Luna;
 4. criar o caso sintético e as imagens;
-5. executar A e avaliar;
-6. somente após revisar tokens/custo, executar B–D;
-7. enviar ao orientador `record.json`, testes gerados e protocolo — sem chave e sem transcrição bruta não sanitizada.
+5. validar a política de ferramentas e executar um tool probe descartável;
+6. confirmar que a custom tool foi realmente chamada;
+7. conferir tokens e custo do probe;
+8. somente então executar A e avaliar;
+9. somente após revisar tokens/custo, executar B–D;
+10. enviar ao orientador `record.json`, testes gerados e protocolo — sem chave e sem transcrição bruta não sanitizada.
 
 ## Marco para escolher os quatro casos reais
 
