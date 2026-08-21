@@ -53,3 +53,31 @@
 - Analytical use: excluded
 - Result: passed
 - Notes: success requires Python callback execution with matching nonce, not textual acknowledgement alone. Condition A was not started.
+
+## A-pilot-e2e-001
+
+- Condition: A
+- Case: toy-path-policy
+- Model: gpt-5.6-luna
+- Harness commit / tag: 98305cfde6d84990f4f139a7514606fc4b2c4f20 (`pilot-harness-v0.3.1`)
+- Run id: 20260821T021949Z-toy-path-policy-A-luna-r1-cb71734c
+- prompts_sha256: c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c
+- analysis_inclusion: false
+- exclusion_reason: synthetic infrastructure validation case
+- Classification: pilot_valid_pass
+- Phases finished: 4/4
+- Generated test: generated_tests/test_path_confinement.py
+- modified_outside_tests: []
+- Evaluation: success (V fails behaviorally ×2; F passes ×2; deterministic; no policy findings)
+- Tools observed: glob×4, grep×2, read×6, mcp×4 (custom tools via mcp capability in phase 4)
+- Tokens: 143843
+- Raw cost: unavailable
+- Charged cost: unavailable
+- settled: false
+- Cursor balance before: not available from local environment
+- Cursor balance before checked at: 2026-08-21T02:19:43Z
+- Cursor balance after: not available from local environment
+- Cursor balance after checked at: 2026-08-21T02:23:01Z
+- Artifacts: results/raw/20260821T021949Z-toy-path-policy-A-luna-r1-cb71734c/
+- Analytical use: excluded from article sample and from experimental A repetition numbering
+- Notes: end-to-end pilot of agent → write → Docker V/F → evaluate. Not “A / repetition 1 experimental”.
