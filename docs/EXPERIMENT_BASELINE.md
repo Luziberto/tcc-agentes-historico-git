@@ -23,3 +23,15 @@ A and B remain **valid** — do not re-run.
 ## Next
 
 Explicit GO required for C/rep1 under v1.4 (also pending full scientific review as documented).
+
+## C/rep1 result (counted)
+
+| Field | Value |
+|-------|-------|
+| Run | `20260821T160412Z-real-case-01-C-luna-r1-2a58af00` |
+| Outcome | **valid_success** |
+| service_total_tokens | 478 399 |
+| model_params | pinned 1m/medium/false |
+| Inclusion | analysis=true, counted_experimental_repetition=1 |
+
+**STOP** — do not start D.

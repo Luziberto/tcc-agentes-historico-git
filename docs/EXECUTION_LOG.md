@@ -452,3 +452,28 @@ Exact match vs harness: service_total, cache_write, cache_read, output, and (In+
 - Unchanged: prompts, cases, conditions, token stop metric/threshold, prior results
 - model_calls: 0
 - C: **not authorized**
+
+## C-rep1 (real-case-01 / C / experimental_repetition=1) — COUNTED
+
+- Baseline: `experiment-baseline-v1.4`; execution checkpoint `experiment-baseline-v1.4.1` (`5f8c404`)
+- Run id: `20260821T160412Z-real-case-01-C-luna-r1-2a58af00`
+- Window: 2026-08-21T16:04:12.321535+00:00 → 2026-08-21T16:08:52.947952+00:00
+- Condition: C (multi + snapshot)
+- Model: `gpt-5.6-luna` with pinned params `{"context": "1m", "fast": "false", "reasoning": "medium"}`
+- `token_stop_metric`: input_plus_output; triggered=**false**
+
+### Scientific classification
+
+| Field | Value |
+|-------|-------|
+| Test | `test_hmac_rejects_ecdsa_ssh_public_key.py` — HMAC must reject ECDSA SSH public key |
+| V×2 / F×2 | fail/fail · pass/pass |
+| Outside tests | none |
+| Policy/leak | none |
+| `model_outcome` | `valid_success` |
+| `analysis_inclusion` | **true** |
+| service_total | **478399** |
+| sdk_total (audit) | 945803 |
+| accounting | valid (478399+100542+366862=945803) |
+
+- **STOP:** D not started. Do not auto-retry. Await panel reconcile.
