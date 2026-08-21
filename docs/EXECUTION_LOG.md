@@ -502,4 +502,18 @@ Exact match vs harness service_total **478399**. sdk_total 945803 audit-only.
 - ≈US$ lista 0.056877
 - Artifacts preserved under `results/raw/20260821T162233Z-real-case-01-D-luna-r1-460604c6/` (dir sha256 `fcd96583004733f8b75fe4f2ef8736e9b66e280e5bbaba318db182d9c677f322`)
 - A–D summary: `docs/REAL_CASE_01_A_D_SUMMARY.md`
-- **STOP:** real-case-02 not started. Do not auto-retry D. Await panel reconcile for D.
+### Panel reconcile (researcher, detailed export) — EXACT
+
+| ~phase | role | In+CW | In−CW | Cache Read | Output | Total | Cost |
+|--------|------|------:|------:|-----------:|-------:|------:|------|
+| 1 | architecture_analyst | 67749 | 15 | 74360 | 2533 | 144657 | Included |
+| 2 | security_analyst | 58302 | 15 | 102512 | 3243 | 164072 | Included |
+| 3 | test_designer | 20008 | 18 | 56972 | 2480 | 79478 | Included |
+| 4 | coordinator | 10003 | 30 | 75177 | 1465 | 86675 | Included |
+| **Sum** |  | **156062** | **78** | **309021** | **9721** | **474882** | Included |
+
+Exact match vs harness service_total **474882**. sdk_total 939965 audit-only.
+
+Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
+
+- **STOP:** real-case-02 not started. Do not auto-retry D.

@@ -26,7 +26,7 @@ Configuração: teto contábil US$ 35 + reserva US$ 6 (aspiracional). Pool **vis
 | Pós A-rep1 (v1.2) | US$ 20 | ~**1%** (pesquisador) | ~US$ 19.80 |
 | Pós B-rep1 (v1.3) | US$ 20 | **reconfirmar %** (linhas Included OK) | **reconfirmar** |
 | Pós C-rep1 (v1.4) | US$ 20 | **reconfirmar %** (linhas Included OK · 478 399) | **reconfirmar** |
-| Pós D-rep1 (v1.4) | US$ 20 | **reconfirmar no painel** | **reconfirmar** |
+| Pós D-rep1 (v1.4) | US$ 20 | **~0.5%** (pesquisador; 3.3M tokens UI) | ~US$ 19.90 |
 
 Reserva obrigatória US$ 6 permanece.
 
@@ -114,3 +114,9 @@ Soma Total Tokens = **812 563** (= service_total). Match exato por componente 
 ## C-rep1 — painel (pesquisador)
 
 Soma Total Tokens = **478 399** (= service_total). Match exato por componente. sdk_total 945 803 só auditoria.
+
+## D-rep1 — painel (pesquisador)
+
+Soma Total Tokens = **474882** (= service_total). Match exato por componente. sdk_total 939965 só auditoria.
+
+Pool UI: **3.3M** tokens · **0.5%** · `gpt-5.6-luna-medium`.
