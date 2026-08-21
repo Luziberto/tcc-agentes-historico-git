@@ -588,17 +588,12 @@ Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
 - Tag: `real-case-02-complete-v1.1`
 - **STOP:** real-case-03 blocked until explicit GO
 
-## real-case-03 batch C→D→A→B — SCIENCE COMPLETE
+## real-case-03 batch C→D→A→B — COMPLETE
 
-- GO explícito; preflight: árvore limpa, 42 testes, supervisor v1.0, 1m/medium/false, limiar 2M, package sha match freeze
-- Pool start: 0.9% · ~US$19.82 · 5.8M
-- Tool: `tcc-pilot batch-run --case real-case-03 --confirm-spend` @ `e4e68c3` (no --force-rerun)
-- C: `…C-luna-r1-5b5f5450` · valid_failure · 710697
-- D: `…D-luna-r1-ddacc45c` · valid_failure · 913661
-- A: `…A-luna-r1-65450e76` · valid_failure · 578423
-- B: `…B-luna-r1-be98e11a` · valid_failure · 654762
-- Σ service **2857543**; 0 success / 4 valid_failure; deviations 0; `case_completed`
-- Summary: `docs/REAL_CASE_03_C_D_A_B_SUMMARY.md`
-- Methodological sample: **12/12** scientific units done
-- Panel/pool final: **pending** before `real-case-03-complete-v1.0`
-- **STOP:** no further cases
+- GO explícito; preflight OK; `tcc-pilot batch-run --case real-case-03 --confirm-spend` @ `e4e68c3`
+- C/D/A/B: all **valid_failure** · Σ service **2857543** · `case_completed`
+- Panel: 16/16 Exact · Included · gpt-5.6-luna-medium · Max Mode=No · auto ignored
+- Pool end: **1.3%** · ~US$ **19.74** · Tokens UI **8.6M** (start was 0.9%/5.8M)
+- Tag: `real-case-03-complete-v1.0`
+- Methodological sample: **12/12** scientific units
+- **STOP:** no further cases without explicit GO
