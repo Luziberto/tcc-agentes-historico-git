@@ -8,7 +8,8 @@
 | Modelo | `gpt-5.6-luna` |
 | `model_params` no record | `{}` |
 | Variante efetiva (inferida) | context=`1m`, reasoning=`medium`, fast=`false` |
-| Params explicitamente pinados em `models.json`? | **Não** (ainda default do catálogo) |
+| Params explicitamente pinados em `models.json` na execução? | **Não** (`{}`; efetivo = default do catálogo) |
+| Pin posterior | **sim** em `experiment-baseline-v1.4` (mesma variante; B não repetido) |
 
 ## Teste gerado
 
@@ -53,4 +54,4 @@ vs A (descritivo): 651 216 → 812 563 (**+161 347**, ~+24,8%). Sem conclu
 
 ## Decisão
 
-**C não autorizado** até GO/NO-GO explícito. Recomendação pendente: pin de params → `experiment-baseline-v1.4` antes de C.
+**C não autorizado** até GO/NO-GO explícito. Pin de params concluído em `experiment-baseline-v1.4`.

@@ -442,3 +442,13 @@ Behavioral: test generated (`test_algorithm_key_confusion.py`); V fail×2; F fai
 Exact match vs harness: service_total, cache_write, cache_read, output, and (In+CW+In−CW+CacheRead)=input_tokens. sdk_total_tokens 1 618 106 remains audit-only.
 
 - **STOP:** C not started. Do not auto-retry B.
+
+## experiment-baseline-v1.4
+
+- Change: pin Luna `params` to catalog default (`context=1m`, `reasoning=medium`, `fast=false`)
+- Evidence: `config/evidence/luna_variant_v1.4.json` (catalog sha256 + mtime + default variant excerpt)
+- A/B recorded `{}` but used the same default — remain valid; not re-run
+- Does not move: `experiment-baseline-v1.0` … `v1.3`
+- Unchanged: prompts, cases, conditions, token stop metric/threshold, prior results
+- model_calls: 0
+- C: **not authorized**

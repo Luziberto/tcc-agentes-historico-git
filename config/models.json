@@ -4,24 +4,28 @@
     {
       "label": "luna",
       "model_id": "gpt-5.6-luna",
-      "params": {},
+      "params": {
+        "context": "1m",
+        "reasoning": "medium",
+        "fast": "false"
+      },
       "enabled": true,
-      "use": "primeiro modelo do smoke test e da calibração"
+      "use": "primeiro modelo do smoke test e da calibra\u00e7\u00e3o",
+      "params_note": "Pinned to catalog is_default=true variant. A/rep1 and B/rep1 recorded model_params={} but used this same default at runtime."
     },
     {
       "label": "terra",
       "model_id": "REPLACE_FROM_CURSOR_CATALOG",
       "params": {},
       "enabled": false,
-      "use": "comparação posterior, se o orçamento permitir"
+      "use": "compara\u00e7\u00e3o posterior, se o or\u00e7amento permitir"
     },
     {
       "label": "sol",
       "model_id": "REPLACE_FROM_CURSOR_CATALOG",
       "params": {},
       "enabled": false,
-      "use": "subamostra confirmatória, se o orçamento permitir"
+      "use": "subamostra confirmat\u00f3ria, se o or\u00e7amento permitir"
     }
   ]
 }
-
