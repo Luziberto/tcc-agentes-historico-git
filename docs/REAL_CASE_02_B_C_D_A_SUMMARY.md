@@ -21,7 +21,7 @@ Supervisor: `pilot-batch-supervisor-v1.0` @ `5d6fa67` · lote D→A @ `88792a6`
 | Tag | Commit | Status |
 |-----|--------|--------|
 | `real-case-02-complete-v1.0` | `f1c8e55` | **fechamento prematuro** — **preservada**; `superseded_by` v1.1 |
-| `real-case-02-complete-v1.1` | `0dbf284` | fechamento final com pool reconciliado |
+| `real-case-02-complete-v1.1` | `510214c` | fechamento final com pool reconciliado |
 
 ## Invariantes comuns (4/4)
 
