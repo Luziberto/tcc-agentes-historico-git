@@ -489,3 +489,17 @@ Exact match vs harness: service_total, cache_write, cache_read, output, and (In+
 Exact match vs harness service_total **478399**. sdk_total 945803 audit-only.
 
 - **STOP:** D not started. Do not auto-retry.
+
+## D-rep1 (real-case-01 / D / experimental_repetition=1) — COUNTED
+
+- Baseline: `experiment-baseline-v1.4` / checkpoint `v1.4.1`
+- Run id: `20260821T162233Z-real-case-01-D-luna-r1-460604c6`
+- Condition: D (multi + history)
+- `model_params`: pinned 1m/medium/false
+- Outcome: **valid_success** (V fail×2, F pass×2)
+- Test: `test_ec_ssh_hmac_rejection.py`
+- service_total **474882**; sdk_total 939965; accounting valid; stop=false
+- ≈US$ lista 0.056877
+- Artifacts preserved under `results/raw/20260821T162233Z-real-case-01-D-luna-r1-460604c6/` (dir sha256 `fcd96583004733f8b75fe4f2ef8736e9b66e280e5bbaba318db182d9c677f322`)
+- A–D summary: `docs/REAL_CASE_01_A_D_SUMMARY.md`
+- **STOP:** real-case-02 not started. Do not auto-retry D. Await panel reconcile for D.

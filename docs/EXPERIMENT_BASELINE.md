@@ -35,3 +35,14 @@ Explicit GO required for C/rep1 under v1.4 (also pending full scientific review 
 | Inclusion | analysis=true, counted_experimental_repetition=1 |
 
 **STOP** — do not start D.
+
+## D/rep1 result (counted)
+
+| Field | Value |
+|-------|-------|
+| Run | `20260821T162233Z-real-case-01-D-luna-r1-460604c6` |
+| Outcome | **valid_success** |
+| service_total_tokens | 474882 |
+| Inclusion | analysis=true, counted_experimental_repetition=1 |
+
+**STOP** — do not start real-case-02.
