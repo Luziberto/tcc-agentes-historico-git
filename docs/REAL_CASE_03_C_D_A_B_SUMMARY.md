@@ -20,7 +20,7 @@ Ordem latin-square **C→D→A→B** · `stop_reason=case_completed`
 
 | Tag | Commit | Status |
 |-----|--------|--------|
-| `real-case-03-complete-v1.0` | `ba3da09` | fechamento final (ciência + painel + pool) |
+| `real-case-03-complete-v1.0` | `23615af` | fechamento final (ciência + painel + pool) |
 
 ## Invariantes comuns (4/4)
 
