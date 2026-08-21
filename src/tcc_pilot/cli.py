@@ -316,28 +316,33 @@ def cmd_batch_run(args: argparse.Namespace, paths: ProjectPaths) -> int:
         case_id=args.case,
         from_condition=args.from_condition,
         confirm_spend=True,
+        skip_completed=not args.force_rerun,
     )
     for report in reports:
         gate = report.gate
+        skip = " skipped" if report.skipped_already_completed else ""
         print(
             f"{report.unit.condition}: run_id={report.run_id} "
             f"service={report.service_total_tokens} "
             f"outcome={gate.model_outcome if gate else None} "
             f"advance={report.advanced} "
             f"stop={gate.stop_reason if gate and not gate.advance else None}"
+            f"{skip}"
         )
     if not reports:
         return 1
     last = reports[-1]
     if last.gate and last.gate.advance and len(reports) > 0:
-        # completed through last queued unit without stop
         raw = json.loads(paths.experiment_config.read_text(encoding="utf-8"))
         from .batch_supervisor import load_case_queue, remaining_queue
 
         freeze = paths.root / str(raw.get("sample_freeze", "config/sample_freeze_v1.4.json"))
         intended = remaining_queue(load_case_queue(freeze, args.case), from_condition=args.from_condition)
         if len(reports) == len(intended) and all(r.advanced for r in reports):
-            print(f"Batch complete for {args.case}. Stop before next case.")
+            print(
+                f"Batch complete for {args.case} (stop_reason=case_completed). "
+                "Do not start the next case."
+            )
             return 0
     if last.gate and not last.gate.advance:
         print(f"Batch stopped at {last.unit.condition}: {last.gate.stop_reason}", file=sys.stderr)
@@ -395,6 +400,11 @@ def build_parser() -> argparse.ArgumentParser:
     batch_run.add_argument("--case", required=True)
     batch_run.add_argument("--from-condition", choices=["A", "B", "C", "D"])
     batch_run.add_argument("--confirm-spend", action="store_true")
+    batch_run.add_argument(
+        "--force-rerun",
+        action="store_true",
+        help="Ignora proteção: reexecuta unidades já concluídas (gasto novo)",
+    )
     return parser
 
 

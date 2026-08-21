@@ -187,11 +187,14 @@ class BatchQueueTests(unittest.TestCase):
                 reports_dir=Path(directory),
                 run_job_fn=fake_run,
                 evaluate_fn=fake_eval,
+                skip_completed=False,
             )
+            stopped = json.loads((Path(directory) / "batch-stopped.json").read_text())
         self.assertEqual(calls, ["D"])  # did not continue to A
         self.assertEqual(len(reports), 1)
         self.assertFalse(reports[0].advanced)
         self.assertEqual(reports[0].gate.stop_reason, "token_stop_triggered")
+        self.assertEqual(stopped["reason"], "token_stop_triggered")
 
     def test_batch_run_simulated_advances_d_then_a(self):
         root = Path(__file__).resolve().parents[1]
@@ -224,9 +227,48 @@ class BatchQueueTests(unittest.TestCase):
                 reports_dir=Path(directory),
                 run_job_fn=fake_run,
                 evaluate_fn=fake_eval,
+                skip_completed=False,
             )
+            complete = json.loads((Path(directory) / "batch-complete.json").read_text())
+            summary = json.loads((Path(directory) / "batch-summary.json").read_text())
         self.assertEqual(calls, ["D", "A"])
         self.assertTrue(all(r.advanced for r in reports))
+        self.assertEqual(complete["reason"], "case_completed")
+        self.assertEqual(summary["stop_reason"], "case_completed")
+
+    def test_skips_already_completed_units_without_rerun(self):
+        root = Path(__file__).resolve().parents[1]
+        from tcc_pilot.domain import ProjectPaths
+
+        real_paths = ProjectPaths(root)
+        calls: list[str] = []
+
+        def fake_run(*_args, **_kwargs):
+            calls.append("called")
+            raise AssertionError("run_job não deve ser chamado para unidade já concluída")
+
+        def fake_eval(*_args, **_kwargs):
+            raise AssertionError("evaluate não deve reexecutar unidade concluída")
+
+        with tempfile.TemporaryDirectory() as directory:
+            reports = run_case_batch(
+                real_paths,
+                case_id="real-case-02",
+                from_condition="D",
+                confirm_spend=True,
+                reports_dir=Path(directory),
+                run_job_fn=fake_run,
+                evaluate_fn=fake_eval,
+                skip_completed=True,
+            )
+            complete = json.loads((Path(directory) / "batch-complete.json").read_text())
+            summary = json.loads((Path(directory) / "batch-summary.json").read_text())
+        self.assertEqual(calls, [])
+        self.assertEqual([r.unit.condition for r in reports], ["D", "A"])
+        self.assertTrue(all(r.skipped_already_completed for r in reports))
+        self.assertTrue(all(r.advanced for r in reports))
+        self.assertEqual(complete["reason"], "case_completed")
+        self.assertEqual(summary["stop_reason"], "case_completed")
 
 
 if __name__ == "__main__":

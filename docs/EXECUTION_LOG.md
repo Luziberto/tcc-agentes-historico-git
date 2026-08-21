@@ -566,6 +566,16 @@ Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
 - Tool: `tcc-pilot batch-run --case real-case-02 --from-condition D --confirm-spend` @ `88792a6`
 - D: `20260821T170757Z-real-case-02-D-luna-r1-ed9b4422` · valid_success · service 481272 · advance
 - A: `20260821T171231Z-real-case-02-A-luna-r1-0432a964` · valid_success · service 626726 · advance
-- Case units B–C–D–A: 4/4 included; deviations 0
+- Case units B–C–D–A: 4/4 included; deviations 0; Σ service **2505364**
 - Summary: `docs/REAL_CASE_02_B_C_D_A_SUMMARY.md`
-- **STOP:** await case-02 panel/pool close; do not start real-case-03
+- **stop_reason=`case_completed`** — do not start real-case-03
+- Panel/pool snapshot: pending researcher close
+
+## ops-batch-supervisor-freeze-v1.0
+
+- Tag target: `pilot-batch-supervisor-v1.0`
+- Adds: skip already-completed units (default); `case_completed` stop reason; `--force-rerun`
+- Tests: simulated advance, stop-without-retry, skip-completed (no Luna)
+- Doc: `docs/BATCH_SUPERVISOR_CHECKPOINT_v1.0.md`
+- model_calls: 0 at freeze commit
+- Note: Luna spend for D→A already occurred under `88792a6`; freeze does not re-run
