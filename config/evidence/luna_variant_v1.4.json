@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "purpose": "Freeze evidence for experiment-baseline-v1.4 Luna variant pin",
+  "catalog_file": "artifacts/model_catalog.json",
+  "catalog_sha256": "7befd3875fa8bf45d9f1ba6bfddc73ead73c37edf87571615f5f1c6ee0c44191",
+  "catalog_mtime_utc": "2026-08-21T01:52:52.920624+00:00",
+  "catalog_captured_note": "Local doctor --online dump used before A/rep1; gitignored. This evidence file stores the hash plus Luna excerpt so the freeze is auditable without committing the full catalog.",
+  "model_id": "gpt-5.6-luna",
+  "default_variant": {
+    "description": "",
+    "display_name": "GPT-5.6 Luna",
+    "is_default": true,
+    "params": [
+      {
+        "id": "context",
+        "value": "1m"
+      },
+      {
+        "id": "reasoning",
+        "value": "medium"
+      },
+      {
+        "id": "fast",
+        "value": "false"
+      }
+    ]
+  },
+  "harness_params": {
+    "context": "1m",
+    "reasoning": "medium",
+    "fast": "false"
+  },
+  "prior_units_with_empty_params": [
+    {
+      "run_id": "20260821T151008Z-real-case-01-A-luna-r1-6a20a6b2",
+      "recorded_model_params": {},
+      "effective_variant": "catalog is_default (1m/medium/false)",
+      "analysis_inclusion": true
+    },
+    {
+      "run_id": "20260821T153257Z-real-case-01-B-luna-r1-099cfb59",
+      "recorded_model_params": {},
+      "effective_variant": "catalog is_default (1m/medium/false)",
+      "analysis_inclusion": true
+    }
+  ],
+  "frozen_at_utc": "2026-08-21T15:56:41Z"
+}
