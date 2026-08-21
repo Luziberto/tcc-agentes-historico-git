@@ -34,3 +34,22 @@
 - Cursor panel checked at: 2026-08-21T02:15:19Z
 - Analytical use: excluded from A–D comparison
 - Notes: Luna correctly identified the path-traversal hypothesis and designed the test, but phase 4 could not write under `.tcc_generated_tests/`. Not a model capability failure. Do not count as valid repetition 1. With `settled=false`, a recorded zero must not be read as zero cost. Panel entry could not be isolated to this run from the available local evidence.
+
+## tool-probe-001
+
+- Model: gpt-5.6-luna
+- Harness commit: 1b8dfb812678cc1b996e50648a2fa41ec656a6d9
+- Artifact: artifacts/tool-probe-7dc91869ff1e.json
+- Classification: excluded infrastructure preflight
+- Custom tool callback invoked: yes
+- Nonce matched: yes
+- Tool name expected: probe_custom_tool
+- Tool calls (callback-confirmed): 1
+- Unexpected tools: none observed via callback path
+- Tokens: 25369
+- Raw cost: unavailable
+- Charged cost: unavailable
+- settled: false
+- Analytical use: excluded
+- Result: passed
+- Notes: success requires Python callback execution with matching nonce, not textual acknowledgement alone. Condition A was not started.
