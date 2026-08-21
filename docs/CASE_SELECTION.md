@@ -4,7 +4,8 @@
 
 | Campo | Valor |
 |-------|-------|
-| Política lote | `docs/BATCH_EXECUTION_POLICY.md` |
 | real-case-01 | encerrado |
-| real-case-02 | B·C feitos · **D→A em lote autorizado** · painel no fechamento |
-| real-case-03 | pendente (primeiro bloco full auto após caso 02) |
+| **real-case-02** | **B–C–D–A completo** · aguarda painel/pool + tag de fechamento |
+| real-case-03 | **não autorizado** |
+
+Resumo: `docs/REAL_CASE_02_B_C_D_A_SUMMARY.md`.

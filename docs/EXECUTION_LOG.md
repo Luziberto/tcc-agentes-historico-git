@@ -560,3 +560,12 @@ Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
 - Tests: simulated D→A advance and stop-on-token_stop without retry
 - model_calls: 0 at amendment commit
 - Does not change A–D design, prompts, model, or statistics
+
+## real-case-02 batch D→A — COMPLETE
+
+- Tool: `tcc-pilot batch-run --case real-case-02 --from-condition D --confirm-spend` @ `88792a6`
+- D: `20260821T170757Z-real-case-02-D-luna-r1-ed9b4422` · valid_success · service 481272 · advance
+- A: `20260821T171231Z-real-case-02-A-luna-r1-0432a964` · valid_success · service 626726 · advance
+- Case units B–C–D–A: 4/4 included; deviations 0
+- Summary: `docs/REAL_CASE_02_B_C_D_A_SUMMARY.md`
+- **STOP:** await case-02 panel/pool close; do not start real-case-03
