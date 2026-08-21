@@ -587,5 +587,7 @@ Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
 - Commits: B=`2e9fe89` · C=`fd988e3` · D/A=`88792a6`
 - Hashes B–C–D–A registered in `docs/REAL_CASE_02_B_C_D_A_SUMMARY.md`
 - B CSV smoke: Exact match 4 phases
-- Pool % / residual: **awaiting researcher one-liner** before `real-case-02-complete-v1.0`
+- Tag policy: **never force-move / delete published tags**
+- `real-case-02-complete-v1.0` @ `f1c8e55`: status=fechamento prematuro; `superseded_by=real-case-02-complete-v1.1`
+- `real-case-02-complete-v1.1`: not created until researcher pool snapshot
 - **STOP:** real-case-03 blocked

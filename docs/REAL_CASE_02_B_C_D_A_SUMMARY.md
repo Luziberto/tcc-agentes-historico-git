@@ -16,6 +16,13 @@ Supervisor: `pilot-batch-supervisor-v1.0` @ `5d6fa67` · lote D→A @ `88792a6`
 | Desvios de protocolo | 0 |
 | Motivo de parada | **`case_completed`** |
 
+## Tags de fechamento (imutáveis)
+
+| Tag | Commit | Status |
+|-----|--------|--------|
+| `real-case-02-complete-v1.0` | `f1c8e55` | **fechamento prematuro** (ciência B–C–D–A ok; pool não reconciliado) — **preservada**; não mover / não apagar |
+| `real-case-02-complete-v1.1` | *(pendente)* | `supersedes` v1.0 — só após snapshot de pool do pesquisador |
+
 ## Invariantes comuns (4/4)
 
 | Invariante | Valor |
@@ -52,10 +59,20 @@ Reconciliação canônica (harness = Total Tokens do painel):
 | Max Mode | **No** |
 | Evidência parcial CSV | B/rep1 (`artifacts/usage-smoke-rc02b.csv`, gitignored): 4 fases Exact match · 809796 |
 
+### Snapshot do pool (modelo de cópia literal)
+
+```
+Pool observado em: <data/hora>
+Uso: X%
+Residual exibido ou estimado: ~US$ Y.YY
+Tokens UI: Z, se disponível
+Modelo: gpt-5.6-luna-medium
+```
+
+Se o painel mostrar somente o percentual: `residual ≈ 20 × (1 − X/100)`.
+
 | Snapshot pool (pesquisador) | Valor |
 |-----------------------------|-------|
-| % do pool incluído | **pendente — cole a linha do painel** |
-| Saldo / residual | **pendente — cole a linha do painel** |
-| Tokens UI (se visível) | **pendente** |
+| % / residual / tokens UI | **pendente** — necessário para `real-case-02-complete-v1.1` |
 
-**STOP** — real-case-03 bloqueado até tag de fechamento com pool registrado + GO explícito.
+**STOP** — real-case-03 bloqueado até `real-case-02-complete-v1.1` + GO explícito.
