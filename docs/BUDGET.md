@@ -28,7 +28,10 @@ Configuração: teto contábil US$ 35 + reserva US$ 6 (aspiracional). Pool **vis
 | Pós C-rep1 (v1.4) | US$ 20 | **reconfirmar %** (linhas Included OK · 478 399) | **reconfirmar** |
 | Pós D-rep1 (v1.4) | US$ 20 | **~0.5%** (pesquisador; 3.3M tokens UI) | ~US$ 19.90 |
 | Pós rc02-B | US$ 20 | (harness; painel no fechamento) | — |
-| Pós rc02 B–C–D–A | US$ 20 | **painel tokens 2 505 364 reconciliado; %/saldo pendente** | **pendente (1 linha do pesquisador)** |
+| Pós rc02 B–C–D–A | US$ 20 | tokens **2 505 364** ok; **% pool pendente → v1.1** | **pendente** |
+
+Tag `real-case-02-complete-v1.0` @ `f1c8e55`: fechamento **prematuro** (sem pool); **imutável** / preservada.  
+Fechamento final: `real-case-02-complete-v1.1` após linha de pool do pesquisador.
 
 Reserva obrigatória US$ 6 permanece.
 
@@ -145,4 +148,5 @@ Pool UI: **3.3M** tokens · **0.5%** · `gpt-5.6-luna-medium`.
 | Status | **Included** (esperado; CSV B/rep1 Exact match nas 4 fases) |
 | Modelo UI | **gpt-5.6-luna-medium** |
 | Max Mode | **No** |
-| Pool % / residual | **pendente** — necessário para tag `real-case-02-complete-v1.0` |
+| Pool % / residual | **pendente** (template no resumo do caso) |
+| Tag v1.0 @ `f1c8e55` | prematura; **preservada**; `superseded_by` **v1.1** (ainda não criada) |
