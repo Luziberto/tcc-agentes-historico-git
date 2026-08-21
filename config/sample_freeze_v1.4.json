@@ -242,14 +242,14 @@
     "cursor_sdk": "1.0.28",
     "docker": "29.5.0",
     "evaluator": "tcc_pilot.evaluator",
-    "harness_commit": null,
+    "harness_commit": "7bae0b3032ec6668fe2d54679f045636f57cda3d",
     "sample_freeze": "config/sample_freeze_v1.4.json",
     "pilot_harness_tag": "pilot-harness-v0.4",
     "luna_variant_evidence": "config/evidence/luna_variant_v1.4.json",
     "luna_variant_evidence_sha256": "314eec2d6b183a9fcb2078cab65b7c90612ee3eedf2ebb858b5e0d5da4946909",
     "model_catalog_sha256": "7befd3875fa8bf45d9f1ba6bfddc73ead73c37edf87571615f5f1c6ee0c44191",
     "model_catalog_mtime_utc": "2026-08-21T01:52:52.920624+00:00",
-    "harness_commit_resolve": "git rev-parse experiment-baseline-v1.4^{}"
+    "models_config_sha256": "23e02a450cc9b9d13a11fd3bf6fdbeb11b217f318b7b1874524e3182ce98984d"
   },
   "exclusion_rules": [
     "Harness/infrastructure failures excluded from A\u2013D comparison (record classification).",
