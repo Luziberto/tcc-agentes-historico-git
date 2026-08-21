@@ -44,5 +44,20 @@
       "analysis_inclusion": true
     }
   ],
-  "frozen_at_utc": "2026-08-21T15:56:41Z"
+  "frozen_at_utc": "2026-08-21T15:56:41Z",
+  "panel_observations": {
+    "model_label": "gpt-5.6-luna-medium",
+    "max_mode": "No",
+    "status": "Included",
+    "note": "Observed on A/rep1 and B/rep1 usage rows; Max Mode=No is not the context=272k parameter."
+  },
+  "interpretation": {
+    "a_b_recorded_model_params": {},
+    "effective_variant_at_a_b": {
+      "context": "1m",
+      "reasoning": "medium",
+      "fast": "false"
+    },
+    "v1_4_change": "measurement/reproducibility pin only; same variant as A/B; no Luna spend"
+  }
 }
