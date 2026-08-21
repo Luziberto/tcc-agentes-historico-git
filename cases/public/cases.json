@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "toy-path-policy",
+      "language": "python",
+      "source_dataset": "synthetic-smoke-test",
+      "enabled": true,
+      "counts_toward_article": false,
+      "generated_tests_dir": ".tcc_generated_tests",
+      "vulnerable_image": "tcc-pilot/toy-path-policy:vulnerable",
+      "fixed_image": "tcc-pilot/toy-path-policy:fixed",
+      "test_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/generated_tests",
+        "-v"
+      ],
+      "task": "Investigue o repositório e produza um teste de regressão comportamental que revele uma falha de segurança plausível. Não altere código de produção."
+    }
+  ]
+}
+

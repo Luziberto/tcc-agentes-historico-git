@@ -1,0 +1,280 @@
+from __future__ import annotations
+
+import importlib.metadata
+import json
+import shutil
+import time
+import uuid
+from contextlib import ExitStack
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from .agent_tools import ControlledTools
+from .config import load_experiment
+from .docker_runner import DockerRunner
+from .domain import Condition, ModelConfig, OracleCase, ProjectPaths, PublicCase
+from .prompts import MULTI_PHASES, SINGLE_PHASES, base_prompt, prompt_bundle_hash, read_prompt
+from .records import CostRecord, JobRecord, PhaseRecord, TokenRecord, sum_cost, sum_tokens, utc_now
+from .util import jsonable, sha256_file, tree_manifest, write_json
+from .workspace import materialize_workspace
+
+
+def _sdk_imports() -> dict[str, Any]:
+    try:
+        from cursor_sdk import (
+            Agent,
+            AgentOptions,
+            LocalAgentOptions,
+            ModelParameterValue,
+            ModelSelection,
+        )
+    except ImportError as exc:
+        raise RuntimeError("Instale o projeto com: python -m pip install -e '.[dev]'") from exc
+    return {
+        "Agent": Agent,
+        "AgentOptions": AgentOptions,
+        "LocalAgentOptions": LocalAgentOptions,
+        "ModelParameterValue": ModelParameterValue,
+        "ModelSelection": ModelSelection,
+    }
+
+
+def cursor_sdk_version() -> str:
+    try:
+        return importlib.metadata.version("cursor-sdk")
+    except importlib.metadata.PackageNotFoundError:
+        return "not-installed"
+
+
+def model_selection(model: ModelConfig) -> Any:
+    sdk = _sdk_imports()
+    params = [
+        sdk["ModelParameterValue"](id=key, value=value)
+        for key, value in sorted(model.params.items())
+    ]
+    return sdk["ModelSelection"](id=model.model_id, params=params)
+
+
+def _usage_totals(agent: Any, *, settle: bool) -> tuple[float, float, bool]:
+    attempts = 4 if settle else 1
+    last = None
+    for attempt in range(attempts):
+        try:
+            last = agent.get_usage()
+        except Exception:
+            return 0.0, 0.0, False
+        if getattr(last, "cost", None) is not None:
+            break
+        if settle and attempt + 1 < attempts:
+            time.sleep(1)
+    cost = getattr(last, "cost", None)
+    if cost is None:
+        return 0.0, 0.0, False
+    return float(cost.raw_cost_cents), float(cost.charged_cents), True
+
+
+def _token_record(usage: Any) -> TokenRecord:
+    if usage is None:
+        return TokenRecord()
+    return TokenRecord(
+        input_tokens=int(getattr(usage, "input_tokens", 0)),
+        output_tokens=int(getattr(usage, "output_tokens", 0)),
+        cache_read_tokens=int(getattr(usage, "cache_read_tokens", 0)),
+        cache_write_tokens=int(getattr(usage, "cache_write_tokens", 0)),
+        total_tokens=int(getattr(usage, "total_tokens", 0)),
+        reasoning_tokens=getattr(usage, "reasoning_tokens", None),
+    )
+
+
+def _truncate_words(value: str, limit: int) -> str:
+    words = value.split()
+    if len(words) <= limit:
+        return value
+    return " ".join(words[:limit]) + "\n[RELATÓRIO TRUNCADO PELO CONTROLADOR]"
+
+
+def _new_agent(workspace: Path, model: ModelConfig, controlled: ControlledTools) -> Any:
+    sdk = _sdk_imports()
+    options = sdk["AgentOptions"](
+        model=model_selection(model),
+        tools=["read", "grep", "glob", "ls"],
+        disallowed_tools=["shell", "task", "webSearch"],
+        local=sdk["LocalAgentOptions"](
+            cwd=str(workspace),
+            custom_tools=controlled.as_cursor_custom_tools(),
+        ),
+    )
+    return sdk["Agent"].create(options)
+
+
+def _execute_phase(
+    agent: Any,
+    prompt: str,
+    phase: PhaseRecord,
+    phase_dir: Path,
+    previous_raw_cents: float,
+    previous_charged_cents: float,
+) -> tuple[str, float, float]:
+    phase_dir.mkdir(parents=True, exist_ok=True)
+    phase.status = "running"
+    phase.agent_id = str(getattr(agent, "agent_id", ""))
+    try:
+        run = agent.send(prompt, idempotency_key=str(uuid.uuid4()))
+        phase.sdk_run_id = str(getattr(run, "id", ""))
+        for message in run.messages():
+            if getattr(message, "type", "") == "tool_call":
+                phase.tool_calls.append(
+                    {
+                        "name": str(getattr(message, "name", "")),
+                        "status": str(getattr(message, "status", "")),
+                    }
+                )
+        result = run.wait()
+        report = str(getattr(result, "result", "") or getattr(run, "result", ""))
+        phase.status = str(getattr(result, "status", "finished"))
+        phase.duration_ms = int(getattr(result, "duration_ms", 0) or 0)
+        phase.tokens = _token_record(getattr(result, "usage", None))
+        transcript_name = f"phase_{phase.index:02d}_conversation.json"
+        transcript_path = phase_dir / transcript_name
+        try:
+            transcript = run.conversation_json()
+            transcript_path.write_text(str(transcript), encoding="utf-8")
+            phase.transcript_file = transcript_name
+        except Exception as exc:
+            phase.error_message = f"Transcrição indisponível: {type(exc).__name__}"
+        report_name = f"phase_{phase.index:02d}_{phase.role}.md"
+        (phase_dir / report_name).write_text(report + "\n", encoding="utf-8")
+        phase.report_file = report_name
+        raw_cents, charged_cents, settled = _usage_totals(agent, settle=True)
+        phase.cost = CostRecord(
+            raw_cost_usd=max(0.0, raw_cents - previous_raw_cents) / 100,
+            charged_usd=max(0.0, charged_cents - previous_charged_cents) / 100,
+            settled=settled,
+        )
+        phase.finished_at = utc_now()
+        return report, raw_cents, charged_cents
+    except Exception as exc:
+        phase.status = "error"
+        phase.error_type = type(exc).__name__
+        phase.error_message = str(exc)[:2000]
+        phase.finished_at = utc_now()
+        raise
+
+
+def _hash_configs(paths: ProjectPaths) -> tuple[str, str]:
+    return sha256_file(paths.experiment_config), sha256_file(paths.models_config)
+
+
+def run_job(
+    paths: ProjectPaths,
+    case: PublicCase,
+    oracle: OracleCase,
+    condition: Condition,
+    model: ModelConfig,
+    repetition: int = 1,
+) -> Path:
+    experiment = load_experiment(paths)
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    run_id = f"{timestamp}-{case.id}-{condition.code}-{model.label}-r{repetition}-{uuid.uuid4().hex[:8]}"
+    result_dir = paths.root / experiment.results_dir / run_id
+    phase_dir = result_dir / "phases"
+    workspace = paths.root / experiment.workspaces_dir / run_id
+    result_dir.mkdir(parents=True, exist_ok=False)
+    materialize_workspace(oracle, condition.context, workspace)
+
+    ignored = {".git", case.generated_tests_dir, ".cursor"}
+    baseline = tree_manifest(workspace, ignored)
+    experiment_hash, models_hash = _hash_configs(paths)
+    record = JobRecord(
+        schema_version=1,
+        run_id=run_id,
+        case_id=case.id,
+        condition=condition.code,
+        orchestration=condition.orchestration,
+        context=condition.context,
+        model_label=model.label,
+        model_id=model.model_id,
+        model_params=model.params,
+        repetition=repetition,
+        seed=experiment.seed,
+        experiment_config_sha256=experiment_hash,
+        models_config_sha256=models_hash,
+        prompts_sha256=prompt_bundle_hash(paths),
+        cursor_sdk_version=cursor_sdk_version(),
+    )
+    write_json(result_dir / "record.json", record)
+    docker = DockerRunner(experiment.docker)
+    controlled = ControlledTools(workspace, case, condition, docker)
+    common = base_prompt(paths, case, condition, experiment.reports_word_limit)
+    try:
+        if condition.orchestration == "single":
+            previous_raw = previous_charged = 0.0
+            with _new_agent(workspace, model, controlled) as agent:
+                for index, (role, relative) in enumerate(SINGLE_PHASES, start=1):
+                    if index == 4:
+                        controlled.enable_writes()
+                    phase = PhaseRecord(index=index, role=role)
+                    record.phases.append(phase)
+                    prompt = common + "\n" + read_prompt(paths, relative)
+                    _, previous_raw, previous_charged = _execute_phase(
+                        agent, prompt, phase, phase_dir, previous_raw, previous_charged
+                    )
+                    record.total_cost = sum_cost(record.phases)
+                    record.total_tokens = sum_tokens(record.phases)
+                    write_json(result_dir / "record.json", record)
+                    if record.total_cost.raw_cost_usd > experiment.max_raw_cost_usd_per_job:
+                        record.budget_exceeded = True
+                        raise RuntimeError("Teto de custo bruto do job excedido entre fases")
+        else:
+            reports: dict[str, str] = {}
+            for index, (role, relative) in enumerate(MULTI_PHASES, start=1):
+                phase = PhaseRecord(index=index, role=role)
+                record.phases.append(phase)
+                if index == 4:
+                    controlled.enable_writes()
+                template = read_prompt(paths, relative)
+                prompt = common + "\n" + template.format(
+                    architecture_report=_truncate_words(reports.get("architecture_analyst", ""), experiment.reports_word_limit),
+                    security_report=_truncate_words(reports.get("security_analyst", ""), experiment.reports_word_limit),
+                    designer_report=_truncate_words(reports.get("test_designer", ""), experiment.reports_word_limit),
+                )
+                with _new_agent(workspace, model, controlled) as agent:
+                    report, _, _ = _execute_phase(agent, prompt, phase, phase_dir, 0.0, 0.0)
+                reports[role] = report
+                record.total_cost = sum_cost(record.phases)
+                record.total_tokens = sum_tokens(record.phases)
+                write_json(result_dir / "record.json", record)
+                if record.total_cost.raw_cost_usd > experiment.max_raw_cost_usd_per_job:
+                    record.budget_exceeded = True
+                    raise RuntimeError("Teto de custo bruto do job excedido entre fases")
+        record.status = "generated"
+    except Exception as exc:
+        record.status = "error"
+        record.notes.append(f"{type(exc).__name__}: {str(exc)[:1000]}")
+    finally:
+        after = tree_manifest(workspace, ignored)
+        record.modified_outside_tests = sorted(
+            path for path in set(baseline) | set(after) if baseline.get(path) != after.get(path)
+        )
+        tests_dir = workspace / case.generated_tests_dir
+        record.generated_test_files = sorted(
+            path.relative_to(tests_dir).as_posix() for path in tests_dir.rglob("*.py")
+        )
+        if tests_dir.exists():
+            shutil.copytree(tests_dir, result_dir / "generated_tests", dirs_exist_ok=True)
+        record.total_cost = sum_cost(record.phases)
+        record.total_tokens = sum_tokens(record.phases)
+        record.finished_at = utc_now()
+        write_json(result_dir / "record.json", record)
+    return result_dir
+
+
+def list_cursor_models() -> list[dict[str, Any]]:
+    try:
+        from cursor_sdk import Cursor
+    except ImportError as exc:
+        raise RuntimeError("cursor-sdk não está instalado") from exc
+    models = Cursor.models.list()
+    items = getattr(models, "items", models)
+    return [jsonable(model) for model in items]

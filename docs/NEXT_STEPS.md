@@ -1,0 +1,38 @@
+# Próximos passos com o orientador
+
+## Reunião 1 — validar o instrumento
+
+Levar ao orientador:
+
+- pergunta de pesquisa e desenho 2×2;
+- critérios V=falha e F=passa;
+- distinção entre “um agente persistente” e “quatro agentes isolados”;
+- política de não mostrar F, patch ou advisory;
+- plano de usar Vul4Py/SEC-bench como fontes, não como resultado pronto;
+- orçamento escalonado.
+
+Decisões a registrar: número final de casos, quantidade de repetições, modelos fixos e método estatístico.
+
+## Execução local imediata
+
+1. instalar o projeto e rodar `tcc-pilot doctor`;
+2. exportar a chave somente no terminal;
+3. rodar `doctor --online` e preencher o ID real de Luna;
+4. criar o caso sintético e as imagens;
+5. executar A e avaliar;
+6. somente após revisar tokens/custo, executar B–D;
+7. enviar ao orientador `record.json`, testes gerados e protocolo — sem chave e sem transcrição bruta não sanitizada.
+
+## Marco para escolher os quatro casos reais
+
+Para cada candidato, preencher uma ficha de inclusão e provar, sem IA:
+
+- imagem V constrói;
+- imagem F constrói;
+- oráculo humano falha em V e passa em F duas vezes;
+- suíte funcional passa;
+- runtime não precisa de rede;
+- licença e reconstrução são documentadas.
+
+O piloto começa somente quando quatro fichas forem aprovadas. Esses quatro casos ficam permanentemente fora dos trinta do experimento principal.
+

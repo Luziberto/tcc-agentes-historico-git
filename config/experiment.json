@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "seed": 20260820,
+  "generated_tests_dir": ".tcc_generated_tests",
+  "results_dir": "results/raw",
+  "workspaces_dir": "workspaces",
+  "reports_word_limit": 900,
+  "max_phases_per_job": 4,
+  "max_raw_cost_usd_per_job": 2.5,
+  "pilot_raw_cost_cap_usd": 35.0,
+  "credit_reserve_usd": 6.0,
+  "docker": {
+    "network": "none",
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "timeout_seconds": 180,
+    "read_only_root": true
+  },
+  "conditions": {
+    "A": {"orchestration": "single", "context": "snapshot"},
+    "B": {"orchestration": "single", "context": "history"},
+    "C": {"orchestration": "multi", "context": "snapshot"},
+    "D": {"orchestration": "multi", "context": "history"}
+  }
+}
+

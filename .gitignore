@@ -1,0 +1,30 @@
+# Credenciais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Dados privados e reconstruíveis
+cases/private/oracles.json
+upstream/
+workspaces/
+images/
+artifacts/model_catalog.json
+
+# Resultados brutos podem conter código e transcrições
+results/raw/
+results/latest
+
+# Sistema/editor
+.DS_Store
+*~
+

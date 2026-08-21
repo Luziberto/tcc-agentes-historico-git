@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "warning": "Copie para oracles.json. O arquivo real é ignorado pelo Git e nunca é enviado ao agente.",
+  "cases": [
+    {
+      "id": "toy-path-policy",
+      "upstream_repo": "upstream/toy-path-policy",
+      "vulnerable_commit": "FILLED_BY_MAKE_TOY_CASE",
+      "fixed_commit": "FILLED_BY_MAKE_TOY_CASE",
+      "vulnerability_id": "SYNTHETIC-PATH-POLICY",
+      "expected_cwe": "CWE-22",
+      "oracle_notes": "Teste correto falha em V e passa em F; não conta no artigo."
+    }
+  ]
+}
+
