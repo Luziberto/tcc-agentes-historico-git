@@ -115,14 +115,19 @@ selected_at:
 Não registrar chaves nem credenciais. Valores vêm só do painel do Cursor.
 
 ```text
-cursor_balance_usd:                 # preencher
-cursor_balance_checked_at:          # ISO-8601
-notes:                              # pool/plano, se relevante
-synthetic_path_tokens_approx: 261063
+cursor_included_pool_usd: 20
+cursor_pool_used_fraction: ~0.01
+cursor_pool_remaining_usd_approx: ~19.80
+cursor_balance_checked_at: 2026-08-21 (panel window 02:15–02:22)
+panel_model_label: gpt-5.6-luna-medium
+panel_line_status: Included
+notes: visible included pool is $20; methodological US$41 plan is aspirational/upper bound pending plan confirmation
+synthetic_path_tokens_sdk_approx: 261063
+synthetic_path_tokens_panel_sample_approx: 86000
 synthetic_path_analysis_inclusion: false
 ```
 
-Enquanto este bloco estiver vazio, **não** avançar para baseline experimental nem A/rep1.
+Saldo inicial reconciliado. Empacotar `real-case-01` pode seguir. **Não** criar `experiment-baseline-v1.0` nem A/rep1 até congelar a amostra completa.
 
 ## Pré-seleção atual
 

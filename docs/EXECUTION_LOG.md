@@ -87,3 +87,17 @@
 - Artifacts: results/raw/20260821T021949Z-toy-path-policy-A-luna-r1-cb71734c/
 - Analytical use: excluded from article sample and from experimental A repetition numbering
 - Notes: end-to-end pilot of agent → write → Docker V/F → evaluate. Validates the harness, not the scientific hypothesis. Not “A / repetition 1 experimental”.
+
+## Panel reconciliation-001
+
+- Source: researcher report from Cursor usage panel (no API key recorded)
+- Checked covering: 2026-08-21 02:15–02:22
+- Model label in panel: gpt-5.6-luna-medium
+- Line status: Included (all listed rows)
+- Included pool: US$ 20
+- Reported consumption: ~1% of that pool
+- Approximate residual: ~US$ 19.80 of included pool
+- Panel token sample (sum of five rows): ~86K
+- Harness SDK tokens on synthetic path (smoke+probe+pilot): ~261K
+- Interpretation: Included usage explains `settled=false` / null charged in records; do not treat SDK null cost as free capacity beyond the included pool
+- Next authorized work: real-case-01 packaging (no Luna / no A/rep1)

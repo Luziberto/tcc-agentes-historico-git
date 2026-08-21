@@ -31,9 +31,25 @@ Preencher manualmente; nunca colar chaves.
 
 | Campo | Valor |
 |-------|-------|
-| Saldo / créditos reportados | _pendente_ |
-| Consultado em (UTC) | _pendente_ |
-| Observações (pool/plano) | _pendente_ |
+| Pool observado no painel | US$ 20 (créditos/uso incluído do plano) |
+| Consumo reportado | ~1% do pool de US$ 20 |
+| Estimativa residual do pool | ~US$ 19.80 (aprox.; não usar como garantia) |
+| Consultado em | 2026-08-21 (lançamentos 02:15–02:22; relatório do pesquisador) |
+| Modelo nos lançamentos | `gpt-5.6-luna-medium` |
+| Status financeiro dos lançamentos | **Included** (não aparece cobrança avulsa) |
+| Observações | O teto metodológico inicial de US$ 41 / reserva US$ 6 permanece como plano de estudo; o pool **efetivamente visível** agora é ~US$ 20 incluídos. Tokens do SDK (~261k no caminho sintético) e linhas do painel podem não coincidir 1:1 — preservar ambos. |
 
-Sem esta reconciliação, não criar `experiment-baseline-v1.0` nem executar A/rep1.
+### Linhas do painel relatadas (amostra)
+
+| Horário (local do painel) | Modelo | Tokens (painel) | Status |
+|---------------------------|--------|-----------------|--------|
+| Aug 21, 02:15 AM | gpt-5.6-luna-medium | 12.8K | Included |
+| Aug 21, 02:19 AM | gpt-5.6-luna-medium | 18.7K | Included |
+| Aug 21, 02:20 AM | gpt-5.6-luna-medium | 7.6K | Included |
+| Aug 21, 02:21 AM | gpt-5.6-luna-medium | 8.5K | Included |
+| Aug 21, 02:22 AM | gpt-5.6-luna-medium | 38.4K | Included |
+
+Soma das linhas acima ≈ **86K** tokens de painel (amostra parcial). O log do harness soma ~**261K** tokens SDK no caminho sintético. Não forçar igualdade; usar painel para orçamento e SDK para análise por fase.
+
+Com esta reconciliação inicial, o empacotamento de `real-case-01` pode seguir. **A/rep1 experimental** continua bloqueado até congelar amostra + baseline.
 
