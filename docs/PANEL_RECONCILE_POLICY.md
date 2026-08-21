@@ -57,9 +57,9 @@ Conferir painel **antes** do próximo job se ocorrer qualquer um:
 - Tag v1.0 @ `f1c8e55`: prematura, preservada
 - real-case-03: autorizado e executado (ver abaixo)
 
-## real-case-03 — ciência fechada; pool pendente
+## real-case-03 — encerrado
 
 - Ordem: **C → D → A → B** · `case_completed`
-- Σ service: **2 857 543** (harness; painel Exact pendente)
-- Pool início: 0.9% / ~US$19.82 / 5.8M
-- Nenhum caso novo até tag de fechamento + pool final
+- Σ service / painel: **2 857 543** Exact (16 fases)
+- Pool: **1.3%** · ~US$ 19.74 · 8.6M UI · `real-case-03-complete-v1.0`
+- Amostra metodológica 12/12; nenhum caso novo sem GO

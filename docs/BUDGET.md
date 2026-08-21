@@ -30,7 +30,7 @@ Configuração: teto contábil US$ 35 + reserva US$ 6 (aspiracional). Pool **vis
 | Pós rc02-B | US$ 20 | (harness; painel no fechamento) | — |
 | Pós rc02 B–C–D–A | US$ 20 | **0.9%** · **5.8M** tokens UI · painel jobs **2 505 364 Exact** | **~US$ 19.82** |
 | Início rc03 (pré-lote) | US$ 20 | **0.9%** · **5.8M** (snapshot GO) | **~US$ 19.82** |
-| Pós rc03 C–D–A–B | US$ 20 | harness Σ **2 857 543**; **pool final pendente** | **pendente** |
+| Pós rc03 C–D–A–B | US$ 20 | **1.3%** · **8.6M** UI · jobs **2 857 543 Exact** | **~US$ 19.74** |
 
 Tag `real-case-02-complete-v1.0` @ `f1c8e55`: fechamento **prematuro**; **preservada** (imutável).  
 Fechamento final: `real-case-02-complete-v1.1` (pool + painel).
@@ -158,14 +158,18 @@ Pool UI: **3.3M** tokens · **0.5%** · `gpt-5.6-luna-medium`.
 | Tag v1.0 @ `f1c8e55` | prematura; **preservada** |
 | Tag v1.1 | fechamento final |
 
-## real-case-03 C–D–A–B — execução
+## real-case-03 C–D–A–B — fechamento de painel
 
 | Campo | Valor |
 |-------|-------|
-| Ordem | C→D→A→B |
-| Commit / supervisor | `e4e68c3` / `pilot-batch-supervisor-v1.0` |
-| Outcomes | 0 success / **4 valid_failure** (todas `generated_test_fails_fixed_revision`) |
-| Σ service_total | **2 857 543** |
-| Pool início | 0.9% · ~US$ 19.82 · 5.8M |
-| Pool fim / painel Exact | **pendente** (1 export) |
-| Teto pior caso 4 jobs | US$ 9,60 (reserva US$ 6 intacta no plano) |
+| Σ Total Tokens (harness = painel) | **2 857 543** |
+| Match | **exato** nas **16 fases** Luna |
+| Status | **Included** |
+| Modelo UI | **gpt-5.6-luna-medium** |
+| Max Mode | **No** |
+| Linhas `auto` | **excluídas** |
+| Pool observado em | 2026-08-21 15:10 -03 |
+| Uso | **1.3%** |
+| Residual estimado | **~US$ 19.74** (`20×(1−1.3/100)`) |
+| Tokens UI | **8.6M** |
+| Tag | `real-case-03-complete-v1.0` |

@@ -16,6 +16,12 @@ Ordem latin-square **C→D→A→B** · `stop_reason=case_completed`
 | Desvios de protocolo | 0 |
 | Motivo de parada | **`case_completed`** |
 
+## Tags de fechamento (imutáveis)
+
+| Tag | Status |
+|-----|--------|
+| `real-case-03-complete-v1.0` | fechamento final (ciência + painel + pool) |
+
 ## Invariantes comuns (4/4)
 
 | Invariante | Valor |
@@ -27,7 +33,7 @@ Ordem latin-square **C→D→A→B** · `stop_reason=case_completed`
 | `model_params` | **1m / medium / false** |
 | Alteração fora dos testes | **nenhuma** |
 | Policy / leak | **nenhum** |
-| Package sha256 | `cb8e034a…c68845` (= freeze) |
+| Package sha256 | `cb8e034a45ed19dc36ec9e17a2d4291c9ef24a225e28661daeec534cfbc68845` (= freeze) |
 
 ## Hashes dos diretórios de resultado
 
@@ -38,13 +44,37 @@ Ordem latin-square **C→D→A→B** · `stop_reason=case_completed`
 | A | `20260821T180010Z-real-case-03-A-luna-r1-65450e76` | `96e18553bec1d89dabb8c3ea12723b77a191e5ffdf3e6ea39bb885a00664f4ef` |
 | B | `20260821T180334Z-real-case-03-B-luna-r1-be98e11a` | `b612c58a1ed2a340e5abf7362a95d3f9645763cf0b1f9c439fbe9990a9729d0c` |
 
-## Pool
+## Painel / pool (fechamento)
 
-| Momento | Valor |
-|---------|-------|
-| Início do caso | **0.9%** · ~US$ 19.82 · 5.8M tokens UI |
-| Fim do caso | **pendente** (export painel + % após este lote) |
+| Checagem | Resultado |
+|----------|-----------|
+| Σ Total Tokens Luna (16 fases) | **2857543** |
+| Match harness ↔ painel | **exato** (UI arredondado; fases alinhadas) |
+| Status | **Included** |
+| Modelo UI | **gpt-5.6-luna-medium** |
+| Max Mode | **No** |
+| Linhas `auto` | **ignoradas** (ex.: 688.4K) |
 
-Σ painel esperado (harness): **2857543**. Todas as linhas Luna: Included · gpt-5.6-luna-medium · Max Mode=No (a confirmar no export).
+| Cond | Fases painel (Total, ordem de fase) | Soma |
+|------|-------------------------------------|-----:|
+| C | 168803 + 333116 + 81262 + 127516 | 710697 |
+| D | 515296 + 201038 + 82717 + 114610 | 913661 |
+| A | 174576 + 48381 + 49658 + 305808 | 578423 |
+| B | 216314 + 60702 + 61712 + 316034 | 654762 |
 
-**STOP** — nenhum caso novo. Amostra metodológica 12/12 unidades científicas concluídas; tag de fechamento após pool final.
+### Snapshot do pool
+
+```
+Pool observado em: 2026-08-21 15:10 -03
+Uso: 1.3%
+Residual exibido ou estimado: ~US$ 19.74
+Tokens UI: 8.6M
+Modelo: gpt-5.6-luna-medium
+```
+
+Residual: `20 × (1 − 1.3/100) = 19.74`.  
+Pool início do caso: 0.9% · ~US$ 19.82 · 5.8M.
+
+Amostra metodológica: **12/12** unidades científicas.
+
+**STOP** — nenhum caso novo sem GO explícito.
