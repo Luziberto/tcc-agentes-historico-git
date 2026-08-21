@@ -55,4 +55,11 @@ Conferir painel **antes** do próximo job se ocorrer qualquer um:
 - Σ service / painel: **2 505 364** Exact (16 fases)
 - Pool: **0.9%** · ~US$ 19.82 · 5.8M UI · `real-case-02-complete-v1.1`
 - Tag v1.0 @ `f1c8e55`: prematura, preservada
-- real-case-03: bloqueado até GO explícito
+- real-case-03: autorizado e executado (ver abaixo)
+
+## real-case-03 — ciência fechada; pool pendente
+
+- Ordem: **C → D → A → B** · `case_completed`
+- Σ service: **2 857 543** (harness; painel Exact pendente)
+- Pool início: 0.9% / ~US$19.82 / 5.8M
+- Nenhum caso novo até tag de fechamento + pool final
