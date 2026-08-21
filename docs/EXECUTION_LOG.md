@@ -551,3 +551,12 @@ Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
 - service_total **587570**; stop=false; accounting valid; no anomaly
 - analysis_inclusion=true
 - **STOP:** D not started. Panel deferred to case-02 close.
+
+## ops-batch-execution-001
+
+- Operational amendment: sequential case batch with automatic advance on valid_success/valid_failure; stop only on anomaly gates
+- CLI: `batch-plan` / `batch-run`; modules `batch_gates`, `batch_supervisor`
+- Docs: `docs/BATCH_EXECUTION_POLICY.md`
+- Tests: simulated D→A advance and stop-on-token_stop without retry
+- model_calls: 0 at amendment commit
+- Does not change A–D design, prompts, model, or statistics
