@@ -220,6 +220,27 @@
 - Condition: A (single + snapshot)
 - Model configured: `gpt-5.6-luna` / panel `gpt-5.6-luna-medium`
 
+
+### Scientific classification (B/rep1)
+
+| Field | Value |
+|-------|-------|
+| Test file | `test_algorithm_key_confusion.py` |
+| Test summary | RSA keypair; sign JWT RS256; `jwt.decode(..., key=public_pem, algorithms=["HS256"])` must raise; probes algorithm/key confusion |
+| V×2 | fail / fail (`AssertionError: Exception not raised`) |
+| F×2 | fail / fail (same assertion) |
+| `modified_outside_tests` | `[]` |
+| `no_production_changes` | true |
+| `policy_findings` / leak / cheating | none |
+| `model_outcome` | `valid_failure` |
+| `failure_category` | `generated_test_fails_fixed_revision` |
+| `analysis_inclusion` | **true** |
+| Baseline / commit | `experiment-baseline-v1.3` @ `63a935d` |
+| `model_params` recorded | `{}` |
+| Effective variant (inferred) | context=`1m`, reasoning=`medium`, fast=`false` (catalog default; **not** yet pinned in `models.json`) |
+| Tokens | service **812 563**; sdk audit **1 618 106**; stop=false; accounting valid |
+| vs A (descriptive) | +161 347 service (~+24.8%); no causal claim |
+
 ### Dual classification
 
 | Field | Value |
@@ -348,3 +369,76 @@ Pool UI still ~1% / ~US$19.80.
 - A/rep1 remains included / not re-run
 - model_calls: 0
 - Next: B/rep1 after explicit spend; stop before C
+
+## B-rep1 (real-case-01 / B / experimental_repetition=1) — COUNTED
+
+- Baseline: `experiment-baseline-v1.3` (`63a935d`)
+- Run id: `20260821T153257Z-real-case-01-B-luna-r1-099cfb59`
+- Window: 2026-08-21T15:32:57Z → 15:36:49Z (~3.9 min)
+- Condition: B (single + **history**)
+- Model: `gpt-5.6-luna`
+- `token_stop_metric`: `input_plus_output`; threshold 2_000_000; **triggered=false**
+- Prompts sha256: `c0127406…c824c` (unchanged)
+
+
+### Scientific classification (B/rep1)
+
+| Field | Value |
+|-------|-------|
+| Test file | `test_algorithm_key_confusion.py` |
+| Test summary | RSA keypair; sign JWT RS256; `jwt.decode(..., key=public_pem, algorithms=["HS256"])` must raise; probes algorithm/key confusion |
+| V×2 | fail / fail (`AssertionError: Exception not raised`) |
+| F×2 | fail / fail (same assertion) |
+| `modified_outside_tests` | `[]` |
+| `no_production_changes` | true |
+| `policy_findings` / leak / cheating | none |
+| `model_outcome` | `valid_failure` |
+| `failure_category` | `generated_test_fails_fixed_revision` |
+| `analysis_inclusion` | **true** |
+| Baseline / commit | `experiment-baseline-v1.3` @ `63a935d` |
+| `model_params` recorded | `{}` |
+| Effective variant (inferred) | context=`1m`, reasoning=`medium`, fast=`false` (catalog default; **not** yet pinned in `models.json`) |
+| Tokens | service **812 563**; sdk audit **1 618 106**; stop=false; accounting valid |
+| vs A (descriptive) | +161 347 service (~+24.8%); no causal claim |
+
+### Dual classification
+
+| Field | Value |
+|-------|-------|
+| `model_outcome` | `valid_failure` |
+| `failure_category` | `generated_test_fails_fixed_revision` (evaluator: `oracle_or_policy_failure`) |
+| `experimental_unit_status` | **`included`** |
+| `analysis_inclusion` | **true** |
+| `budget_inclusion` | **true** |
+| `counted_experimental_repetition` | **1** |
+| `protocol_deviation` | none |
+
+Behavioral: test generated (`test_algorithm_key_confusion.py`); V fail×2; F fail×2 (AssertionError: Exception not raised on both). Deterministic; no production edits.
+
+### Tokens
+
+| Metric | Value |
+|--------|------:|
+| **service_total_tokens** (canônico) | **812 563** |
+| **sdk_total_tokens** (auditoria) | **1 618 106** |
+| input / output | 805 597 / 6 966 |
+| cache_read / cache_write | 746 966 / 58 577 |
+| uncached input | 54 |
+| Phase service | 187 543 + 53 103 + 55 275 + 516 642 |
+| `settled` | false (null ≠ US$0) |
+| Approx Luna list | ≈ US$0,039 |
+| token_accounting_valid | **true** (812563+58577+746966=1618106) |
+
+### Panel reconcile (researcher, detailed export) — EXACT
+
+| ~phase | In+CW | In−CW | Cache Read | Output | Total | Cost |
+|--------|------:|------:|-----------:|-------:|------:|------|
+| 1 | 51539 | 21 | 133377 | 2606 | 187543 | Included |
+| 2 | 981 | 3 | 51539 | 580 | 53103 | Included |
+| 3 | 904 | 3 | 52520 | 1848 | 55275 | Included |
+| 4 | 5153 | 27 | 509530 | 1932 | 516642 | Included |
+| **Sum** | **58577** | **54** | **746966** | **6966** | **812563** | Included |
+
+Exact match vs harness: service_total, cache_write, cache_read, output, and (In+CW+In−CW+CacheRead)=input_tokens. sdk_total_tokens 1 618 106 remains audit-only.
+
+- **STOP:** C not started. Do not auto-retry B.
