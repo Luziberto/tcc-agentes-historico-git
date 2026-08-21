@@ -27,7 +27,8 @@ Configuração: teto contábil US$ 35 + reserva US$ 6 (aspiracional). Pool **vis
 | Pós B-rep1 (v1.3) | US$ 20 | **reconfirmar %** (linhas Included OK) | **reconfirmar** |
 | Pós C-rep1 (v1.4) | US$ 20 | **reconfirmar %** (linhas Included OK · 478 399) | **reconfirmar** |
 | Pós D-rep1 (v1.4) | US$ 20 | **~0.5%** (pesquisador; 3.3M tokens UI) | ~US$ 19.90 |
-| Pós rc02-B | US$ 20 | **reconfirmar no painel** | **reconfirmar** |
+| Pós rc02-B | US$ 20 | (harness; painel no fechamento) | — |
+| Pós rc02 B–C–D–A | US$ 20 | **snapshot pool pendente** | **pendente** |
 
 Reserva obrigatória US$ 6 permanece.
 
