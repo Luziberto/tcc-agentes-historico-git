@@ -69,6 +69,11 @@ class JobRecord:
     total_tokens: TokenRecord = field(default_factory=TokenRecord)
     total_cost: CostRecord = field(default_factory=CostRecord)
     budget_exceeded: bool = False
+    token_stop_threshold: int | None = None
+    token_stop_triggered: bool = False
+    cancelled_at_phase: int | None = None
+    analysis_inclusion: bool | None = None
+    experimental_unit_status: str | None = None
     modified_outside_tests: list[str] = field(default_factory=list)
     generated_test_files: list[str] = field(default_factory=list)
     evaluation: dict[str, Any] = field(default_factory=dict)
