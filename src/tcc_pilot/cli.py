@@ -285,6 +285,67 @@ def cmd_tool_probe(args: argparse.Namespace, paths: ProjectPaths) -> int:
     return 0 if result.success else 1
 
 
+def cmd_batch_plan(args: argparse.Namespace, paths: ProjectPaths) -> int:
+    from .batch_supervisor import load_case_queue, remaining_queue
+
+    experiment = load_experiment(paths)
+    raw = json.loads(paths.experiment_config.read_text(encoding="utf-8"))
+    freeze = paths.root / str(raw.get("sample_freeze", "config/sample_freeze_v1.4.json"))
+    queue = remaining_queue(
+        load_case_queue(freeze, args.case),
+        from_condition=args.from_condition,
+    )
+    print(f"Batch plan: case={args.case} baseline={raw.get('baseline_tag')}")
+    print(f"Freeze: {freeze.relative_to(paths.root)}")
+    print(f"token_stop: {raw.get('token_stop_threshold')} metric={raw.get('token_stop_metric')}")
+    print("Queue (sequential, no auto-retry):")
+    for unit in queue:
+        print(f"  - {unit.case_id} / {unit.condition} / {unit.model} / rep {unit.repetition}")
+    print("Nenhuma chamada de IA foi feita.")
+    return 0
+
+
+def cmd_batch_run(args: argparse.Namespace, paths: ProjectPaths) -> int:
+    from .batch_supervisor import run_case_batch
+
+    if not args.confirm_spend:
+        print("Batch recusado: use --confirm-spend após revisar `tcc-pilot batch-plan`.", file=sys.stderr)
+        return 2
+    reports = run_case_batch(
+        paths,
+        case_id=args.case,
+        from_condition=args.from_condition,
+        confirm_spend=True,
+    )
+    for report in reports:
+        gate = report.gate
+        print(
+            f"{report.unit.condition}: run_id={report.run_id} "
+            f"service={report.service_total_tokens} "
+            f"outcome={gate.model_outcome if gate else None} "
+            f"advance={report.advanced} "
+            f"stop={gate.stop_reason if gate and not gate.advance else None}"
+        )
+    if not reports:
+        return 1
+    last = reports[-1]
+    if last.gate and last.gate.advance and len(reports) > 0:
+        # completed through last queued unit without stop
+        raw = json.loads(paths.experiment_config.read_text(encoding="utf-8"))
+        from .batch_supervisor import load_case_queue, remaining_queue
+
+        freeze = paths.root / str(raw.get("sample_freeze", "config/sample_freeze_v1.4.json"))
+        intended = remaining_queue(load_case_queue(freeze, args.case), from_condition=args.from_condition)
+        if len(reports) == len(intended) and all(r.advanced for r in reports):
+            print(f"Batch complete for {args.case}. Stop before next case.")
+            return 0
+    if last.gate and not last.gate.advance:
+        print(f"Batch stopped at {last.unit.condition}: {last.gate.stop_reason}", file=sys.stderr)
+        return 1
+    print(f"Batch finished with {len(reports)} job(s).")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tcc-pilot", description="Controlador do piloto acadêmico")
     parser.add_argument("--version", action="version", version=__version__)
@@ -322,6 +383,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     probe.add_argument("--model", required=True)
     probe.add_argument("--confirm-spend", action="store_true")
+
+    batch_plan = sub.add_parser("batch-plan", help="Mostra fila congelada do caso (sem IA)")
+    batch_plan.add_argument("--case", required=True)
+    batch_plan.add_argument("--from-condition", choices=["A", "B", "C", "D"])
+
+    batch_run = sub.add_parser(
+        "batch-run",
+        help="Executa fila do caso sequencialmente com gates; nunca repete automaticamente",
+    )
+    batch_run.add_argument("--case", required=True)
+    batch_run.add_argument("--from-condition", choices=["A", "B", "C", "D"])
+    batch_run.add_argument("--confirm-spend", action="store_true")
     return parser
 
 
@@ -342,6 +415,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             return cmd_evaluate(args, paths)
         if args.command == "tool-probe":
             return cmd_tool_probe(args, paths)
+        if args.command == "batch-plan":
+            return cmd_batch_plan(args, paths)
+        if args.command == "batch-run":
+            return cmd_batch_run(args, paths)
         parser.error("Comando não implementado")
     except (ConfigurationError, FileNotFoundError, RuntimeError, ValueError) as exc:
         print(f"ERRO: {exc}", file=sys.stderr)
