@@ -49,9 +49,10 @@ Conferir painel **antes** do próximo job se ocorrer qualquer um:
 - Sem repetir automaticamente por sucesso/falha
 - Baselines `experiment-baseline-v1.*` e tags de fechamento de caso **imutáveis** quanto a este texto
 
-## real-case-02 — execução científica fechada
+## real-case-02 — encerrado
 
 - Ordem: **B → C → D → A** · `case_completed`
-- Σ service / painel esperado: **2 505 364** (match harness)
-- Snapshot **% / saldo do pool**: pendente do pesquisador antes da tag de fechamento
-- real-case-03: bloqueado até GO após fechamento
+- Σ service / painel: **2 505 364** Exact (16 fases)
+- Pool: **0.9%** · ~US$ 19.82 · 5.8M UI · `real-case-02-complete-v1.1`
+- Tag v1.0 @ `f1c8e55`: prematura, preservada
+- real-case-03: bloqueado até GO explícito

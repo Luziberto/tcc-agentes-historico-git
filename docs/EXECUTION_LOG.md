@@ -580,11 +580,10 @@ Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
 - model_calls: 0 at freeze commit
 - Note: Luna spend for D→A already occurred under `88792a6`; freeze does not re-run
 
-## real-case-02 panel close — tokens Exact; pool % pendente
+## real-case-02 panel close — COMPLETE (v1.1)
 
-- Σ Luna panel / harness: **2505364** — **16/16 fases Exact** (B prior CSV; C/D/A from 2026-08-21 paste)
-- All Luna rows: Included · gpt-5.6-luna-medium · Max Mode=No
-- `auto` rows in the same UI window: **ignored**
-- Tag `real-case-02-complete-v1.0` @ `f1c8e55`: prematura; preservada; superseded_by v1.1
-- Pool %: **still missing** — do not create v1.1 yet
-- **STOP:** real-case-03 blocked
+- Σ Luna panel / harness: **2505364** — 16/16 Exact; Included; gpt-5.6-luna-medium; Max Mode=No; auto ignored
+- Pool snapshot: 2026-08-21 14:43 -03 · **0.9%** · residual ~**US$ 19.82** · Tokens UI **5.8M**
+- `real-case-02-complete-v1.0` @ `f1c8e55`: prematura; preservada; superseded_by v1.1
+- Tag: `real-case-02-complete-v1.1`
+- **STOP:** real-case-03 blocked until explicit GO
