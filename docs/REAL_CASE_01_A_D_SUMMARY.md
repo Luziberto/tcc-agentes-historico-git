@@ -27,3 +27,5 @@ Todas as quatro unidades: `analysis_inclusion=true`, rep 1 contada. A-exp-001 ex
 | D | `20260821T162233Z-real-case-01-D-luna-r1-460604c6` | `fcd96583004733f8b75fe4f2ef8736e9b66e280e5bbaba318db182d9c677f322` |
 
 Pool UI pós-D (pesquisador): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%** do pool incluído.
+
+Fechamento formal: tag **`real-case-01-complete-v1.0`** → `2e9fe89` (4/4 válidas; panel complete; 0 desvios).
