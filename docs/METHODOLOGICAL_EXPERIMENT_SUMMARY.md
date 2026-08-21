@@ -171,4 +171,4 @@ Briefing curto: [`docs/ADVISOR_BRIEFING_METHODOLOGICAL_PILOT.md`](ADVISOR_BRIEFI
 
 **STOP operacional:** sem novos casos reais / sem Luna até GO explícito de consolidação com o orientador.
 
-**Commit da tag:** `af24849`
+**Commit da tag:** 
