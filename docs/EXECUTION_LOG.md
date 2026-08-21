@@ -101,3 +101,20 @@
 - Harness SDK tokens on synthetic path (smoke+probe+pilot): ~261K
 - Interpretation: Included usage explains `settled=false` / null charged in records; do not treat SDK null cost as free capacity beyond the included pool
 - Next authorized work: real-case-01 packaging (no Luna / no A/rep1)
+
+## real-case-01-audit-001
+
+- Candidate: CVE-2022-29217 / PyJWT
+- Opaque id: real-case-01
+- Verdict: **GO** (packaging quality)
+- analysis_inclusion: false
+- enabled_in_public_cases: false
+- model_calls: 0
+- V: `24b29adfebcb4f057a3cef5aaf35653bc0c1c8cc`
+- F: `9c528670c455b8d948aff95ed50e22940d1ad3fc` (`V = F^1`)
+- Oracle: V fail×2 (exit 1), F pass×2 (exit 0); behavioral HMAC/public-key property
+- Functional: 216 passed on V and F (ignore advisory-only file on F for parity)
+- Leakage: snapshot/history clean; F unreachable in truncated history
+- Images: `tcc-pilot/real-case-01:vulnerable|fixed` (Ids in audit report)
+- Report: `docs/REAL_CASE_01_AUDIT.md`
+- Notes: memorization threat documented; not sole real case; sample freeze still required before A/rep1

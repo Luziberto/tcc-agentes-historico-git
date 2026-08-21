@@ -20,6 +20,7 @@ workspaces/
 images/
 artifacts/model_catalog.json
 artifacts/tool-probe-*.json
+artifacts/real-case-01-audit/
 
 # Resultados brutos podem conter código e transcrições
 results/raw/

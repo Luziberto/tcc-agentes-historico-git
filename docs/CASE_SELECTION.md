@@ -171,9 +171,10 @@ Fonte complementar SEC-bench permanece secundária aqui: o corpus verificado pú
 
 ### Próximo passo operacional
 
-1. Escolher **um** da prioridade 1–3 (recomendação: **CVE-2022-29217 / PyJWT**).
-2. Baixar artefatos Vul4Py do ID e reproduzir oráculo **sem IA** (exploit falha em V ×2 / passa em F ×2; suíte funcional).
-3. Materializar imagens Docker + digests e preencher a ficha `real-case-01`.
-4. Só então usar o pacote como modelo e expandir a amostra — **sem** Luna / **sem** A/rep1.
+1. ~~Escolher um da prioridade 1–3~~ → **CVE-2022-29217 / PyJWT** auditado.
+2. ~~Baixar artefatos e reproduzir oráculo sem IA~~ → **GO** (`docs/REAL_CASE_01_AUDIT.md`).
+3. Revisar o relatório e, se aprovado, usar o pacote como **modelo de empacotamento**.
+4. Empacotar demais casos reais (CWE diversificados); **não** iniciar Luna/A/rep1.
+5. Só depois congelar a amostra completa e a tag `experiment-baseline-v1.0`.
 
-Não “travar” CVEs somente por parecerem simples no advisory. Execute o par de oráculos na máquina do pesquisador antes de escrever `cases/private/oracles.json`.
+Estado do candidato #1: `GO_pending_sample_freeze` (`analysis_inclusion=false`, `enabled=false`).
