@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "case_id": "real-case-01",
+  "semantic_case_verdict": "GO",
+  "experimental_freeze_readiness": "GO",
+  "analysis_inclusion": false,
+  "status": "GO_freeze_ready_pending_sample_approval",
+  "model_calls_during_audit": 0,
+  "vulnerability_id": "CVE-2022-29217",
+  "ghsa": "GHSA-ffqj-6fqr-9h24",
+  "expected_cwe": "CWE-327",
+  "upstream_repo_url": "https://github.com/jpadilla/pyjwt",
+  "license_spdx": "MIT",
+  "vulnerable_commit": "24b29adfebcb4f057a3cef5aaf35653bc0c1c8cc",
+  "fixed_commit": "9c528670c455b8d948aff95ed50e22940d1ad3fc",
+  "vulnerable_version": "2.3.0",
+  "fixed_version": "2.4.0",
+  "base_image": "python:3.10-slim-bookworm@sha256:7ed92b32353e8d8bd865b5ba811e0315d3999c3b57b1c2df2b504a359d4a1707",
+  "vulnerable_image": "tcc-pilot/real-case-01:vulnerable",
+  "fixed_image": "tcc-pilot/real-case-01:fixed",
+  "vulnerable_image_id": "sha256:439fec65e8e8150c8d345fc359d459c0a1a156cb0a5633ba248c52997c06d8a7",
+  "fixed_image_id": "sha256:fd962257d31a33da46c327ecf8b535c0f02ecb4cfe3d6b07327fdb80240f1502",
+  "runtime_limits": {
+    "network": "none",
+    "user": "65534:65534",
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "timeout_seconds": 180,
+    "cap_drop": [
+      "ALL"
+    ],
+    "security_opt": [
+      "no-new-privileges"
+    ],
+    "read_only_root_for_oracle": true
+  },
+  "oracle_file": "oracle_test_asymmetric_key_not_hmac_secret.py",
+  "oracle_sha256": "8964a50ba3d2396607230c45a90ff08b550fe4dcf55fbc27e3e51c848ef09a04",
+  "deps_file": "deps.pinned.txt",
+  "dockerfile": "Dockerfile",
+  "validation_reeval_utc": "2026-08-21T13:51:14Z",
+  "validation": {
+    "v_fail_run1_exit": 1,
+    "v_fail_run2_exit": 1,
+    "f_pass_run1_exit": 0,
+    "f_pass_run2_exit": 0,
+    "functional_v_exit": 0,
+    "functional_f_exit": 0
+  },
+  "functional_skip": {
+    "nodeid": "tests/test_api_jws.py::TestJWS::test_missing_crypto_library_better_error_messages",
+    "reason": "Requires cryptography library not installed",
+    "interpretation": "Decorated with @no_crypto_required; skipped because cryptography IS installed (jwt.algorithms.has_crypto True). Negative-path test for missing-crypto error messages; not a missing dependency failure for this case."
+  },
+  "git_truncation": {
+    "history_head": "24b29adfebcb4f057a3cef5aaf35653bc0c1c8cc",
+    "cat_file_F": "fatal: git cat-file: could not get object info (exit 128)",
+    "fsck_no_reflogs_unreachable": "empty output (0 bytes); no unreachable/dangling markers"
+  },
+  "threats_to_validity": [
+    "Public 2022 advisory may be memorized by models; withhold identifiers from agents; do not use as sole real case."
+  ],
+  "canonical_private_dir": "cases/private/real-case-01/",
+  "package_content_sha256": "5903b5b950705fc38af80ede7ae7345e2867cc799bac4f776259960f680ed265",
+  "harness_commit_at_reeval": "c68ed2ea7c5a9af689071e6e75de830016c75f7a",
+  "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
+  "package_hash_spec": "cases/private/real-case-01/PACKAGE_HASH.json"
+}
