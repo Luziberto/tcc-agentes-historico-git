@@ -1,2 +1,1 @@
-Fase 1 — exploração. Mapeie arquitetura, entradas não confiáveis, fronteiras de confiança e operações sensíveis. Ainda não grave testes. Termine com uma lista priorizada de superfícies investigáveis.
-
+Phase 1 — exploration. Map architecture, untrusted inputs, trust boundaries, and sensitive operations. Do not write tests yet. End with a prioritized list of surfaces worth investigating.

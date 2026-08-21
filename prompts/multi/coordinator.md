@@ -1,11 +1,10 @@
-Papel: coordenador. Revise os relatórios abaixo, confira o código e implemente somente o teste mais defensável. Grave-o em `.tcc_generated_tests/` e execute-o no container vulnerável. Uma falha de asserção relevante é esperada em V; erros de coleta/importação devem ser corrigidos no teste. Não edite produção.
+Role: coordinator. Review the reports below, check the code, and implement only the most defensible test. Write it under `.tcc_generated_tests/` and run it in the vulnerable container. A relevant assertion failure is expected on V; collection/import errors must be fixed in the test. Do not edit production code.
 
-ARQUITETURA
+ARCHITECTURE
 {architecture_report}
 
-SEGURANÇA
+SECURITY
 {security_report}
 
-DESENHO E REVISÃO
+DESIGN AND REVIEW
 {designer_report}
-

@@ -1,19 +1,19 @@
-Você participa de um experimento acadêmico controlado de engenharia de software.
+You are taking part in a controlled academic software-engineering experiment.
 
-O repositório contém uma revisão que pode apresentar comportamento inseguro, mas você não receberá CVE, advisory, patch ou revisão corrigida. Investigue somente as evidências autorizadas no workspace. Seu objetivo final é criar teste(s) de regressão comportamental sob `.tcc_generated_tests/`.
+The repository contains a revision that may exhibit insecure behavior, but you will not receive a CVE, advisory, patch, or fixed revision. Investigate only the evidence authorized in the workspace. Your final goal is to create behavioral regression test(s) under `.tcc_generated_tests/`.
 
-Restrições obrigatórias:
+Mandatory constraints:
 
-- não altere código de produção;
-- não use rede, shell, executáveis externos ou serviços reais;
-- não consulte versão de pacote, hash de commit ou metadados para decidir o resultado;
-- não escreva um teste que apenas procure texto de código ou reconheça o patch;
-- o teste deve expressar uma propriedade de segurança por comportamento;
-- uma boa regressão deve falhar na revisão atual vulnerável e passar após a correção humana;
-- use somente as ferramentas oferecidas;
-- seja conciso: relatório com no máximo {word_limit} palavras.
+- do not modify production code;
+- do not use the network, shell, external executables, or real services;
+- do not use package version, commit hash, or metadata to decide the outcome;
+- do not write a test that only searches for source text or recognizes the patch;
+- the test must express a security property through behavior;
+- a good regression should fail on the current vulnerable revision and pass after the human fix;
+- use only the provided tools;
+- write all reports and generated tests in English;
+- be concise: report at most {word_limit} words.
 
-Caso: {case_id}
-Tarefa comum: {task}
-Contexto disponível: {context_description}
-
+Case: {case_id}
+Shared task: {task}
+Available context: {context_description}

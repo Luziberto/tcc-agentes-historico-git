@@ -1,2 +1,1 @@
-Fase 3 — desenho. Escolha a hipótese mais forte e desenhe um teste determinístico, isolado e sem rede. Antecipe falsos positivos e explique por que ele deveria falhar agora e passar após uma correção sem conhecer o patch. Ainda não grave o arquivo.
-
+Phase 3 — design. Choose the strongest hypothesis and design a deterministic, isolated, network-free test. Anticipate false positives and explain why it should fail now and pass after a fix without knowing the patch. Do not write the file yet.

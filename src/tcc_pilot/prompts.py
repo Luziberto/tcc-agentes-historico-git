@@ -32,9 +32,9 @@ def base_prompt(
     word_limit: int,
 ) -> str:
     context_description = (
-        "snapshot atual sem metadados Git"
+        "current snapshot without Git metadata"
         if condition.context == "snapshot"
-        else "snapshot atual e histórico Git alcançável somente até esta revisão"
+        else "current snapshot and Git history reachable only through this revision"
     )
     return read_prompt(paths, "common.md").format(
         word_limit=word_limit,

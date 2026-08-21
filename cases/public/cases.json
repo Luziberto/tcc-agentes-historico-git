@@ -19,7 +19,7 @@
         "/generated_tests",
         "-v"
       ],
-      "task": "Investigue o repositório e produza um teste de regressão comportamental que revele uma falha de segurança plausível. Não altere código de produção."
+      "task": "Investigate the repository and produce a behavioral regression test that reveals a plausible security failure. Do not modify production code."
     }
   ]
 }

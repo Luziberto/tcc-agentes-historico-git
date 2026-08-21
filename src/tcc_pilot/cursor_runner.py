@@ -91,7 +91,7 @@ def _truncate_words(value: str, limit: int) -> str:
     words = value.split()
     if len(words) <= limit:
         return value
-    return " ".join(words[:limit]) + "\n[RELATÓRIO TRUNCADO PELO CONTROLADOR]"
+    return " ".join(words[:limit]) + "\n[REPORT TRUNCATED BY CONTROLLER]"
 
 
 def _new_agent(workspace: Path, model: ModelConfig, controlled: ControlledTools) -> Any:
@@ -120,7 +120,8 @@ def _execute_phase(
     phase.status = "running"
     phase.agent_id = str(getattr(agent, "agent_id", ""))
     try:
-        run = agent.send(prompt, idempotency_key=str(uuid.uuid4()))
+        # Idempotency-Key só é suportado no cloud Send (v1); runtime local rejeita.
+        run = agent.send(prompt)
         phase.sdk_run_id = str(getattr(run, "id", ""))
         for message in run.messages():
             if getattr(message, "type", "") == "tool_call":

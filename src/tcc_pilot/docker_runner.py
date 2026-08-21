@@ -21,6 +21,14 @@ class TestExecution:
         return self.exit_code == 0 and not self.timed_out
 
 
+def ensure_container_readable(path: Path) -> None:
+    """Pastas 0700 do host ficam ilegíveis para o UID 65534 do container."""
+    path.chmod(path.stat().st_mode | 0o755)
+    for child in path.rglob("*"):
+        mode = 0o755 if child.is_dir() else 0o644
+        child.chmod(child.stat().st_mode | mode)
+
+
 class DockerRunner:
     def __init__(self, config: DockerConfig):
         self.config = config
@@ -38,6 +46,7 @@ class DockerRunner:
         tests_dir = tests_dir.resolve()
         if not tests_dir.is_dir():
             raise ValueError(f"Pasta de testes inexistente: {tests_dir}")
+        ensure_container_readable(tests_dir)
         command = [
             "docker",
             "run",
