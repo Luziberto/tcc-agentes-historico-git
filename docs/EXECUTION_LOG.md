@@ -30,7 +30,7 @@
 - charged cost: unavailable
 - settled: false
 - financial status: pending reconciliation with Cursor dashboard
-- Dashboard charged cost: US$ ____
-- Dashboard checked at: ____
+- Cursor panel charged cost: not separately identifiable
+- Cursor panel checked at: 2026-08-21T02:15:19Z
 - Analytical use: excluded from A–D comparison
-- Notes: Luna correctly identified the path-traversal hypothesis and designed the test, but phase 4 could not write under `.tcc_generated_tests/`. Not a model capability failure. Do not count as valid repetition 1. With `settled=false`, a recorded zero must not be read as zero cost.
+- Notes: Luna correctly identified the path-traversal hypothesis and designed the test, but phase 4 could not write under `.tcc_generated_tests/`. Not a model capability failure. Do not count as valid repetition 1. With `settled=false`, a recorded zero must not be read as zero cost. Panel entry could not be isolated to this run from the available local evidence.
