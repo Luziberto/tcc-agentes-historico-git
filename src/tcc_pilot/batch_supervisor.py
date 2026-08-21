@@ -34,6 +34,8 @@ class BatchJobReport:
     service_total_tokens: int | None = None
     artifact_sha256: dict[str, str] = field(default_factory=dict)
     advanced: bool = False
+    skipped_already_completed: bool = False
+    stop_reason: str | None = None
 
 
 def load_case_queue(freeze_path: Path, case_id: str) -> list[BatchUnit]:
@@ -83,6 +85,34 @@ def artifact_hashes(result_dir: Path) -> dict[str, str]:
     return out
 
 
+def find_completed_result(
+    paths: ProjectPaths,
+    unit: BatchUnit,
+    *,
+    results_dir: str,
+    expected_prompts_sha256: str | None,
+) -> Path | None:
+    """Return newest evaluated result dir for this unit that already passes advance gates."""
+    root = paths.root / results_dir
+    if not root.is_dir():
+        return None
+    prefix = f"-{unit.case_id}-{unit.condition}-{unit.model}-r{unit.repetition}-"
+    candidates = [
+        path
+        for path in root.iterdir()
+        if path.is_dir() and prefix in path.name and (path / "record.json").is_file()
+    ]
+    candidates.sort(key=lambda path: path.stat().st_mtime, reverse=True)
+    for path in candidates:
+        record = json.loads((path / "record.json").read_text(encoding="utf-8"))
+        if not (record.get("evaluation") or {}):
+            continue
+        gate = evaluate_gates(record, expected_prompts_sha256=expected_prompts_sha256)
+        if gate.advance:
+            return path
+    return None
+
+
 def run_case_batch(
     paths: ProjectPaths,
     *,
@@ -93,15 +123,16 @@ def run_case_batch(
     reports_dir: Path | None = None,
     run_job_fn: Callable[..., Path] = run_job,
     evaluate_fn: Callable[..., dict[str, Any]] = evaluate_result,
+    skip_completed: bool = True,
 ) -> list[BatchJobReport]:
     if not confirm_spend:
         raise RuntimeError("batch-run exige --confirm-spend")
-    if run_job_fn is run_job and not os.environ.get("CURSOR_API_KEY"):
-        raise RuntimeError("CURSOR_API_KEY não definida")
 
     experiment = load_experiment(paths)
     raw_experiment = json.loads(paths.experiment_config.read_text(encoding="utf-8"))
-    freeze = freeze_path or (paths.root / str(raw_experiment.get("sample_freeze", "config/sample_freeze_v1.4.json")))
+    freeze = freeze_path or (
+        paths.root / str(raw_experiment.get("sample_freeze", "config/sample_freeze_v1.4.json"))
+    )
     if not isinstance(freeze, Path):
         freeze = Path(freeze)
     if not freeze.is_absolute():
@@ -115,18 +146,38 @@ def run_case_batch(
     out_dir.mkdir(parents=True, exist_ok=True)
 
     reports: list[BatchJobReport] = []
+    stop_reason: str | None = None
     for unit in queue:
         case = select(load_public_cases(paths), unit.case_id, "Caso")
         oracle = select(load_oracles(paths), unit.case_id, "Oráculo")
         model = select(load_models(paths), unit.model, "Modelo")
         condition = select(experiment.conditions, unit.condition, "Condição")
-        result_dir = run_job_fn(paths, case, oracle, condition, model, unit.repetition)
-        record_path = result_dir / "record.json"
-        record = json.loads(record_path.read_text(encoding="utf-8"))
-        evaluation = evaluate_fn(result_dir, case, experiment)
-        record["evaluation"] = evaluation
-        record["status"] = "evaluated"
-        write_json(record_path, record)
+
+        existing = (
+            find_completed_result(
+                paths,
+                unit,
+                results_dir=experiment.results_dir,
+                expected_prompts_sha256=expected_prompts,
+            )
+            if skip_completed
+            else None
+        )
+        skipped = False
+        if existing is not None:
+            result_dir = existing
+            record = json.loads((result_dir / "record.json").read_text(encoding="utf-8"))
+            skipped = True
+        else:
+            if run_job_fn is run_job and not os.environ.get("CURSOR_API_KEY"):
+                raise RuntimeError("CURSOR_API_KEY não definida")
+            result_dir = run_job_fn(paths, case, oracle, condition, model, unit.repetition)
+            record_path = result_dir / "record.json"
+            record = json.loads(record_path.read_text(encoding="utf-8"))
+            evaluation = evaluate_fn(result_dir, case, experiment)
+            record["evaluation"] = evaluation
+            record["status"] = "evaluated"
+            write_json(record_path, record)
 
         gate = evaluate_gates(record, expected_prompts_sha256=expected_prompts)
         try:
@@ -141,6 +192,8 @@ def run_case_batch(
             service_total_tokens=service_total_tokens(record),
             artifact_sha256=artifact_hashes(result_dir),
             advanced=bool(gate.advance),
+            skipped_already_completed=skipped,
+            stop_reason=None if gate.advance else gate.stop_reason,
         )
         reports.append(report)
         write_json(
@@ -150,17 +203,39 @@ def run_case_batch(
                 "run_id": report.run_id,
                 "result_dir": report.result_dir,
                 "service_total_tokens": report.service_total_tokens,
+                "skipped_already_completed": skipped,
                 "gate": asdict(gate) if gate else None,
                 "artifact_sha256": report.artifact_sha256,
             },
         )
         if not gate.advance:
-            write_json(out_dir / "batch-stopped.json", {"reason": gate.stop_reason, "at": unit.condition})
+            stop_reason = gate.stop_reason
+            write_json(
+                out_dir / "batch-stopped.json",
+                {"reason": stop_reason, "at": unit.condition, "case_id": case_id},
+            )
             break
     else:
-        write_json(out_dir / "batch-complete.json", {"case_id": case_id, "units": len(reports)})
+        stop_reason = "case_completed"
+        write_json(
+            out_dir / "batch-complete.json",
+            {
+                "case_id": case_id,
+                "units": len(reports),
+                "reason": "case_completed",
+                "from_condition": from_condition,
+            },
+        )
 
-    write_json(out_dir / "batch-summary.json", [ _report_dict(item) for item in reports ])
+    write_json(
+        out_dir / "batch-summary.json",
+        {
+            "case_id": case_id,
+            "from_condition": from_condition,
+            "stop_reason": stop_reason,
+            "jobs": [_report_dict(item) for item in reports],
+        },
+    )
     return reports
 
 
@@ -170,7 +245,9 @@ def _report_dict(report: BatchJobReport) -> dict[str, Any]:
         "run_id": report.run_id,
         "result_dir": report.result_dir,
         "service_total_tokens": report.service_total_tokens,
+        "skipped_already_completed": report.skipped_already_completed,
         "gate": asdict(report.gate) if report.gate else None,
         "artifact_sha256": report.artifact_sha256,
         "advanced": report.advanced,
+        "stop_reason": report.stop_reason,
     }

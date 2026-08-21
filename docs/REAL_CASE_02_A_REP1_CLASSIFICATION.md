@@ -18,4 +18,4 @@
 | accounting | True |
 | result_dir sha256 | `b4bb9c0f01554e7b0a67509b5af9f87c9ca017aa5f7fd17529f1cd02491a2f61` |
 
-Lote D→A via `tcc-pilot batch-run`. Painel no fechamento do caso.
+Lote D→A via `tcc-pilot batch-run` @ `88792a6`. Após A: `stop_reason=case_completed`. Painel no fechamento do caso.
