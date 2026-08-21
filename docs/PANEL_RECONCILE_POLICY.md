@@ -49,8 +49,9 @@ Conferir painel **antes** do próximo job se ocorrer qualquer um:
 - Sem repetir automaticamente por sucesso/falha
 - Baselines `experiment-baseline-v1.*` e tags de fechamento de caso **imutáveis** quanto a este texto
 
-## real-case-02 em andamento
+## real-case-02 — execução científica fechada
 
-- Ordem: **B → C → D → A**
-- B/rep1 já contado (harness = fonte); painel detalhado de B pode esperar o **fechamento do caso 02**, salvo anomalia
-- Próximas condições: mesma política
+- Ordem: **B → C → D → A** · `case_completed`
+- Σ service / painel esperado: **2 505 364** (match harness)
+- Snapshot **% / saldo do pool**: pendente do pesquisador antes da tag de fechamento
+- real-case-03: bloqueado até GO após fechamento
