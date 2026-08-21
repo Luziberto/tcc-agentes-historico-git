@@ -4,11 +4,11 @@
 
 | Campo | Valor |
 |-------|-------|
-| Baseline ativo | **`experiment-baseline-v1.4`** |
-| Luna params | **pinned** `1m` / `medium` / `false` |
-| A-exp-001 | excluída |
-| A/rep1 | incluído · sucesso · `model_params={}` efetivo = default |
-| B/rep1 | incluído · valid_failure · `model_params={}` efetivo = default |
-| **C** | **não autorizado** |
+| Baseline | **`experiment-baseline-v1.4`** · checkpoint **`v1.4.1`** |
+| Luna params | pinned `1m` / `medium` / `false` |
+| A/rep1 | incluído · sucesso |
+| B/rep1 | incluído · valid_failure |
+| **C/rep1** | incluído · **sucesso** · service 478 399 |
+| **D** | **não autorizado** |
 
-Evidência: `config/evidence/luna_variant_v1.4.json`. Ficha B: `docs/B_REP1_CLASSIFICATION.md`.
+Ficha C: `docs/C_REP1_CLASSIFICATION.md`.
