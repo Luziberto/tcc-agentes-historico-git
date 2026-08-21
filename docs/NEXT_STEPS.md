@@ -22,9 +22,17 @@ Decisões a registrar: número final de casos, quantidade de repetições, model
 5. validar a política de ferramentas e executar um tool probe descartável;
 6. confirmar que a custom tool foi realmente chamada;
 7. conferir tokens e custo do probe;
-8. somente então executar A e avaliar;
-9. somente após revisar tokens/custo, executar B–D;
-10. enviar ao orientador `record.json`, testes gerados e protocolo — sem chave e sem transcrição bruta não sanitizada.
+8. executar o piloto sintético ponta a ponta (`A-pilot-e2e`, `analysis_inclusion=false`);
+9. reconciliar saldo no painel do Cursor (data/hora);
+10. selecionar e congelar o primeiro caso real (V/F, digests, oráculo sem IA);
+11. criar tag `experiment-baseline-v1.0` (ou equivalente);
+12. somente então executar A/rep1 experimental no caso real e parar;
+13. somente após revisar tokens/custo, avançar B–D / demais repetições conforme orçamento;
+14. enviar ao orientador `record.json`, testes gerados e protocolo — sem chave e sem transcrição bruta não sanitizada.
+
+## Estado após o piloto sintético
+
+O harness está validado (`pilot_valid_pass`). A hipótese científica ainda **não** foi testada. Não executar A/rep1 experimental até existir pacote congelado do primeiro caso real e saldo reconciliado. Tokens já registrados no caminho sintético (smoke + probe + piloto) são da ordem de ~261 mil e devem entrar no orçamento mesmo com `analysis_inclusion=false`.
 
 ## Marco para escolher os quatro casos reais
 

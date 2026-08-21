@@ -38,7 +38,10 @@
 ## tool-probe-001
 
 - Model: gpt-5.6-luna
-- Harness commit: 1b8dfb812678cc1b996e50648a2fa41ec656a6d9
+- Execution HEAD (at run time): 1b8dfb812678cc1b996e50648a2fa41ec656a6d9
+- Code baseline for probe implementation: 83938c4d93f1abeca2903f3cc44d1028c86c1a70 (`pilot-harness-v0.3`)
+- Post-run documentation commit / tag: 98305cfde6d84990f4f139a7514606fc4b2c4f20 (`pilot-harness-v0.3.1`)
+- Relation: `1b8dfb8` is an ancestor of `98305cf`; they differ by the docs commit that recorded this probe. The probe did **not** run on `98305cf`.
 - Artifact: artifacts/tool-probe-7dc91869ff1e.json
 - Classification: excluded infrastructure preflight
 - Custom tool callback invoked: yes
@@ -59,8 +62,11 @@
 - Condition: A
 - Case: toy-path-policy
 - Model: gpt-5.6-luna
-- Harness commit / tag: 98305cfde6d84990f4f139a7514606fc4b2c4f20 (`pilot-harness-v0.3.1`)
+- Harness commit / tag at run time: 98305cfde6d84990f4f139a7514606fc4b2c4f20 (`pilot-harness-v0.3.1`)
 - Run id: 20260821T021949Z-toy-path-policy-A-luna-r1-cb71734c
+- Internal run suffix `r1`: harness job counter only — **not** an experimental repetition index
+- pilot_repetition: 1
+- experimental_repetition: null
 - prompts_sha256: c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c
 - analysis_inclusion: false
 - exclusion_reason: synthetic infrastructure validation case
@@ -80,4 +86,4 @@
 - Cursor balance after checked at: 2026-08-21T02:23:01Z
 - Artifacts: results/raw/20260821T021949Z-toy-path-policy-A-luna-r1-cb71734c/
 - Analytical use: excluded from article sample and from experimental A repetition numbering
-- Notes: end-to-end pilot of agent → write → Docker V/F → evaluate. Not “A / repetition 1 experimental”.
+- Notes: end-to-end pilot of agent → write → Docker V/F → evaluate. Validates the harness, not the scientific hypothesis. Not “A / repetition 1 experimental”.

@@ -85,3 +85,17 @@ Antes do experimento principal, versionar e gerar hash de:
 - regras de validação;
 - plano estatístico.
 
+### Pacote congelado de cada caso real
+
+Antes de qualquer execução paga em caso real, registrar e versionar:
+
+- hashes completos dos commits `V` e `F`;
+- digest das imagens Docker (`RepoDigests` / `Id` de V e F);
+- versão do avaliador (módulo/commit que implementa `evaluate`);
+- commit exato do harness usado na execução (`git rev-parse HEAD`);
+- `prompts_sha256` e configs de experimento/modelos;
+- critérios de inclusão/exclusão preenchidos;
+- ordem das condições, número de repetições, limites de tokens/tempo e métricas pré-registradas.
+
+Sugestão de tag após o primeiro caso real congelado: `experiment-baseline-v1.0`. O identificador interno `rN` do `run_id` não substitui `experimental_repetition`.
+

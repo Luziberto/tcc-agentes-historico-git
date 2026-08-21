@@ -23,3 +23,5 @@ Execuções excluídas da análise estatística continuam contando no orçamento
 
 A-smoke-001 não conta cientificamente, mas pode ter consumido parte dos US$ 41.
 
+Até o fechamento do piloto sintético (smoke + tool-probe + A-pilot-e2e), o log registra cerca de **261 mil tokens**. Esse consumo entra no orçamento operacional mesmo com `analysis_inclusion=false`. Reconciliar o saldo no painel do Cursor antes de iniciar a amostra real.
+
