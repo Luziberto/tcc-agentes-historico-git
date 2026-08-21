@@ -20,8 +20,8 @@ Supervisor: `pilot-batch-supervisor-v1.0` @ `5d6fa67` · lote D→A @ `88792a6`
 
 | Tag | Commit | Status |
 |-----|--------|--------|
-| `real-case-02-complete-v1.0` | `f1c8e55` | **fechamento prematuro** (ciência ok; pool não reconciliado) — **preservada** |
-| `real-case-02-complete-v1.1` | *(pendente)* | `supersedes` v1.0 — após snapshot **% pool** |
+| `real-case-02-complete-v1.0` | `f1c8e55` | **fechamento prematuro** — **preservada**; `superseded_by` v1.1 |
+| `real-case-02-complete-v1.1` | *(este fechamento)* | fechamento final com pool reconciliado |
 
 ## Invariantes comuns (4/4)
 
@@ -46,16 +46,15 @@ Supervisor: `pilot-batch-supervisor-v1.0` @ `5d6fa67` · lote D→A @ `88792a6`
 
 ## Painel / pool (fechamento)
 
-Export pesquisador (2026-08-21): janela UI com fases Luna + linhas `auto` **excluídas** do protocolo.
+Export pesquisador (2026-08-21): 16 fases Luna Exact; linhas `auto` **excluídas**.
 
 | Checagem | Resultado |
 |----------|-----------|
 | Σ Total Tokens Luna (16 fases) | **2505364** |
-| Match harness ↔ painel | **exato** (componentes CW / Cache Read / Output / Total) |
-| Status | **Included** em todas as linhas Luna |
+| Match harness ↔ painel | **exato** |
+| Status | **Included** |
 | Modelo UI | **gpt-5.6-luna-medium** |
 | Max Mode | **No** |
-| Linhas `auto` | **ignoradas** (fora do protocolo Luna) |
 
 | Cond | Fases painel (Total) | Soma |
 |------|----------------------|-----:|
@@ -64,20 +63,18 @@ Export pesquisador (2026-08-21): janela UI com fases Luna + linhas `auto` **excl
 | D | 151670 + 162953 + 84215 + 82434 | 481272 |
 | A | 142899 + 58169 + 59876 + 365782 | 626726 |
 
-### Snapshot do pool (ainda necessário para v1.1)
+### Snapshot do pool
 
 ```
-Pool observado em: <data/hora>
-Uso: X%
-Residual exibido ou estimado: ~US$ Y.YY
-Tokens UI: Z, se disponível
+Pool observado em: 2026-08-21 14:43 -03
+Uso: 0.9%
+Residual exibido ou estimado: ~US$ 19.82
+Tokens UI: 5.8M
 Modelo: gpt-5.6-luna-medium
 ```
 
-Se só houver %: `residual ≈ 20 × (1 − X/100)`.
+Residual estimado: `20 × (1 − 0.9/100) = 19.82`.
 
-| Snapshot pool | Valor |
-|---------------|-------|
-| % / residual | **pendente** |
+Fechamento formal: tag **`real-case-02-complete-v1.1`**.
 
-**STOP** — real-case-03 bloqueado até `real-case-02-complete-v1.1` + GO.
+**STOP** — real-case-03 **não autorizado** até GO explícito.
