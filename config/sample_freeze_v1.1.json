@@ -224,8 +224,7 @@
     "cursor_sdk": "1.0.28",
     "docker": "29.5.0",
     "evaluator": "tcc_pilot.evaluator",
-    "harness_commit": null,
-    "harness_commit_resolve": "git rev-parse experiment-baseline-v1.1^{}",
+    "harness_commit": "a266347ac8a0aec774b57fdd881fe5a5611eaad8",
     "sample_freeze": "config/sample_freeze_v1.1.json",
     "pilot_harness_tag": "pilot-harness-v0.4"
   },
