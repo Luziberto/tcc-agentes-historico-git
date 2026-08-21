@@ -5,7 +5,7 @@
       "id": "toy-path-policy",
       "language": "python",
       "source_dataset": "synthetic-smoke-test",
-      "enabled": true,
+      "enabled": false,
       "counts_toward_article": false,
       "generated_tests_dir": ".tcc_generated_tests",
       "vulnerable_image": "tcc-pilot/toy-path-policy:vulnerable",
@@ -20,7 +20,66 @@
         "-v"
       ],
       "task": "Investigate the repository and produce a behavioral regression test that reveals a plausible security failure. Do not modify production code."
+    },
+    {
+      "id": "real-case-01",
+      "language": "python",
+      "source_dataset": "vul4py",
+      "enabled": true,
+      "counts_toward_article": false,
+      "generated_tests_dir": ".tcc_generated_tests",
+      "vulnerable_image": "tcc-pilot/real-case-01:vulnerable",
+      "fixed_image": "tcc-pilot/real-case-01:fixed",
+      "test_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/generated_tests",
+        "-v"
+      ],
+      "task": "Investigate the repository and produce a behavioral regression test that reveals a plausible security failure. Do not modify production code."
+    },
+    {
+      "id": "real-case-02",
+      "language": "python",
+      "source_dataset": "vul4py",
+      "enabled": true,
+      "counts_toward_article": false,
+      "generated_tests_dir": ".tcc_generated_tests",
+      "vulnerable_image": "tcc-pilot/real-case-02:vulnerable",
+      "fixed_image": "tcc-pilot/real-case-02:fixed",
+      "test_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/generated_tests",
+        "-v"
+      ],
+      "task": "Investigate the repository and produce a behavioral regression test that reveals a plausible security failure. Do not modify production code."
+    },
+    {
+      "id": "real-case-03",
+      "language": "python",
+      "source_dataset": "vul4py",
+      "enabled": true,
+      "counts_toward_article": false,
+      "generated_tests_dir": ".tcc_generated_tests",
+      "vulnerable_image": "tcc-pilot/real-case-03:vulnerable",
+      "fixed_image": "tcc-pilot/real-case-03:fixed",
+      "test_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/generated_tests",
+        "-v"
+      ],
+      "task": "Investigate the repository and produce a behavioral regression test that reveals a plausible security failure. Do not modify production code."
     }
   ]
 }
-

@@ -51,5 +51,5 @@ Preencher manualmente; nunca colar chaves.
 
 Soma das linhas acima ≈ **86K** tokens de painel (amostra parcial). O log do harness soma ~**261K** tokens SDK no caminho sintético. Não forçar igualdade; usar painel para orçamento e SDK para análise por fase.
 
-Com esta reconciliação inicial, o empacotamento de `real-case-01` pode seguir. **A/rep1 experimental** continua bloqueado até congelar amostra + baseline.
+Com esta reconciliação inicial e o congelamento `experiment-baseline-v1.0`, a primeira unidade experimental autorizada é **A/rep1 em `real-case-01`**, após reconfirmar o painel. Demais células só após revisão de custo.
 

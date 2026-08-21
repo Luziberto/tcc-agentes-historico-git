@@ -24,15 +24,15 @@ Decisões a registrar: número final de casos, quantidade de repetições, model
 7. conferir tokens e custo do probe;
 8. executar o piloto sintético ponta a ponta (`A-pilot-e2e`, `analysis_inclusion=false`);
 9. reconciliar saldo no painel do Cursor (data/hora);
-10. selecionar e congelar o primeiro caso real (V/F, digests, oráculo sem IA);
-11. criar tag `experiment-baseline-v1.0` (ou equivalente);
-12. somente então executar A/rep1 experimental no caso real e parar;
-13. somente após revisar tokens/custo, avançar B–D / demais repetições conforme orçamento;
+10. selecionar e congelar os casos reais da amostra mínima (V/F, digests, oráculo sem IA);
+11. ~~criar tag `experiment-baseline-v1.0`~~ → **feito** (`docs/EXPERIMENT_BASELINE.md`);
+12. somente então executar A/rep1 experimental no primeiro caso real e parar;
+13. somente após revisar tokens/custo, avançar B–D / demais casos conforme orçamento e ordem congelada;
 14. enviar ao orientador `record.json`, testes gerados e protocolo — sem chave e sem transcrição bruta não sanitizada.
 
-## Estado após o piloto sintético
+## Estado após o congelamento `experiment-baseline-v1.0`
 
-O harness está validado (`pilot_valid_pass`). A hipótese científica ainda **não** foi testada. Não executar A/rep1 experimental até existir pacote congelado do primeiro caso real e saldo reconciliado. Tokens já registrados no caminho sintético (smoke + probe + piloto) são da ordem de ~261 mil e devem entrar no orçamento mesmo com `analysis_inclusion=false`.
+Amostra metodológica real mínima (3 casos) congelada. Harness validado no piloto. Hipótese científica ainda **não** testada até A/rep1. Tokens sintéticos ~261k entram no orçamento operacional.
 
 ## Marco para escolher os quatro casos reais
 
