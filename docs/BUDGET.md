@@ -41,6 +41,12 @@ Reserva obrigatória US$ 6 permanece.
 
 Estimativa de lista Luna conservadora sugere que o teto de US$ 2,50/job provavelmente não foi estourado em dólares; o **painel** continua sendo a fonte final do saldo.
 
-## Correção (baseline v1.1)
+## Correção de limiar (baseline v1.2)
 
-A partir de `experiment-baseline-v1.1`, o harness aplica `token_stop_threshold` (stream usage + `run.cancel()` + bloqueio de fases seguintes). Pode haver ultrapassagem de **um turno**. Sem parâmetro nativo `max_tokens` em `SendOptions`.
+| Baseline | `token_stop_threshold` |
+|----------|------------------------|
+| v1.0 | 250 000 (não aplicado) |
+| v1.1 | 250 000 (aplicado; inadequado pós A-exp-001 ≈1,40M SDK) |
+| **v1.2** | **2 000 000** (aplicado; guarda de runaway; ≈US$2,40 no bound conservador de lista &lt; US$2,50) |
+
+Saldo do pool: **confirmar no painel imediatamente antes do A contado**. Último relatório do pesquisador pós-A-exp-001: ainda ~1% / ~US$19,80 — **não substitui** a consulta atual.

@@ -259,3 +259,12 @@ Preserve artifacts under `results/raw/...`. May appear in article as calibration
 - Tags: `pilot-harness-v0.4`, `experiment-baseline-v1.1` (does not move v1.0)
 - A-exp-001 remains excluded; next counted A/rep1 requires explicit spend under v1.1
 - model_calls: 0
+
+## experiment-baseline-v1.2
+
+- Reason: v1.1 froze `token_stop_threshold=250000` (enforced); A-exp-001 needed ~1.40M SDK tokens → 250k would likely abort pre-generation
+- New threshold: **2_000_000** (runaway guard; financial backstop remains US$2.50/job)
+- Does not move: `experiment-baseline-v1.0`, `experiment-baseline-v1.1`
+- A-exp-001 remains `excluded_protocol_deviation` / `counted_experimental_repetition=null`
+- model_calls: 0
+- Counted A/rep1: **not run** (await panel balance + explicit spend confirm)
