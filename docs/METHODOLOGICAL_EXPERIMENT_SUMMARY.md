@@ -170,3 +170,5 @@ Briefing curto: [`docs/ADVISOR_BRIEFING_METHODOLOGICAL_PILOT.md`](ADVISOR_BRIEFI
 | **`methodological-experiment-complete-v1.0`** | **Piloto metodológico encerrado** |
 
 **STOP operacional:** sem novos casos reais / sem Luna até GO explícito de consolidação com o orientador.
+
+**Commit da tag:** `af24849`
