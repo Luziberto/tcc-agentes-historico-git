@@ -23,6 +23,7 @@ Configuração: teto contábil US$ 35 + reserva US$ 6 (aspiracional). Pool **vis
 |---------|------|-----|-----------------|
 | Freeze v1.0 | US$ 20 | ~1% | ~US$ 19.80 |
 | Pós A-exp-001 | US$ 20 | ~1% | ~US$ 19.80 |
+| Pós A-rep1 (v1.2) | US$ 20 | ~**1%** (pesquisador) | ~US$ 19.80 |
 
 Reserva obrigatória US$ 6 permanece.
 
@@ -41,12 +42,64 @@ Reserva obrigatória US$ 6 permanece.
 
 Estimativa de lista Luna conservadora sugere que o teto de US$ 2,50/job provavelmente não foi estourado em dólares; o **painel** continua sendo a fonte final do saldo.
 
-## Correção de limiar (baseline v1.2)
+## Correção de limiar e métrica
 
-| Baseline | `token_stop_threshold` |
-|----------|------------------------|
-| v1.0 | 250 000 (não aplicado) |
-| v1.1 | 250 000 (aplicado; inadequado pós A-exp-001 ≈1,40M SDK) |
-| **v1.2** | **2 000 000** (aplicado; guarda de runaway; ≈US$2,40 no bound conservador de lista &lt; US$2,50) |
+| Baseline | Threshold | Métrica |
+|----------|----------:|---------|
+| v1.0 | 250 000 | documentado, não aplicado |
+| v1.1 | 250 000 | SDK `total_tokens` (duplicava cache) |
+| v1.2 | 2 000 000 | SDK `total_tokens` (mesmo problema de métrica) |
+| **v1.3** | **2 000 000** | **`input_plus_output`** (canônico = painel) |
 
-Saldo do pool: **confirmar no painel imediatamente antes do A contado**. Último relatório do pesquisador pós-A-exp-001: ainda ~1% / ~US$19,80 — **não substitui** a consulta atual.
+A-rep1 (v1.2): service **651 216**; SDK audit 1 296 624; stop não acionado → permanece válido.
+
+Estimativa lista Luna (A-rep1): uncached input 42·0,20/M + CW 57 558·0,25/M + CR 587 850·0,02/M + out 5 766·1,20/M ≈ **US$0,0331** (explica ~1% no pool).
+
+Não usar razão fixa 2×. Pool: ~1% / ~US$19,80 (pesquisador).
+
+## A-rep1 — export detalhado do painel (pesquisador)
+
+Colunas: Input (w/ Cache Write) · Input (w/o Cache Write) · Cache Read · Output · Total · Cost=Included · Model=`gpt-5.6-luna-medium` · Max Mode=No.
+
+| Ordem (aprox. 03:10→03:12) | In+CW | In−CW | Cache Read | Output | Total |
+|----------------------------|------:|------:|-----------:|-------:|------:|
+| fase ~1 | 51984 | 15 | 92803 | 2441 | 147243 |
+| fase ~2 | 968 | 3 | 51984 | 588 | 53543 |
+| fase ~3 | 1460 | 6 | 106811 | 1209 | 109486 |
+| fase ~4 | 3146 | 18 | 336252 | 1528 | 340944 |
+| **Soma** | **57558** | **42** | **587850** | **5766** | **651216** |
+
+### Alinhamento com SDK (mesmo job)
+
+| Campo painel (soma) | Campo SDK | Match |
+|---------------------|-----------|-------|
+| Input (w/ Cache Write) = 57 558 | `cache_write_tokens` | **exato** |
+| Cache Read = 587 850 | `cache_read_tokens` | **exato** |
+| Output = 5 766 | `output_tokens` | **exato** |
+| In+CW + In−CW + Cache Read = 645 450 | `input_tokens` | **exato** |
+| Total painel = 651 216 | — | total “Included” do serviço |
+| — | `sdk_total_tokens` = 1 296 624 | = service + cache_write + cache_read (auditoria; **não** canônico) |
+
+Conclusão: total canônico = **input+output** (= painel). Cache é decomposição do input. Não assumir 2× fixo. Pool UI: ainda **~1%** / ~US$19,80.
+
+## Consumo acumulado no painel (luna only; pesquisador)
+
+Export detalhado em 2026-08-21. **Ignorar** linha `auto` (781 585 Total Tokens) — fora do protocolo Luna do piloto.
+
+| Unidade | Linhas painel | Total Tokens (painel) | Notas |
+|---------|---------------|----------------------:|-------|
+| tool-probe-001 | 1 | 12 772 | Match exato SDK (`cache_write/read/output`) |
+| A-pilot-e2e-001 (`toy-path-policy`) | 4 | 73 272 | 4 fases; match exato por fase |
+| A-exp-001 (excluída) | 4 | 705 343 | Match SDK componentes |
+| A-rep1 contado (v1.2) | 4 | 651 216 | Match SDK componentes; 1 linha (147 243) omitida no último paste parcial, já reconciliada antes |
+| **Soma Luna atribuída** | **13** | **1 442 603** | Tudo Included · Max Mode=No |
+| Smoke A (`020136Z…`) | — | *(não aparece neste export)* | SDK 91 851; pode ter saído da janela do UI |
+| Linha `auto` | 1 | 781 585 | **excluída** da conta do estudo |
+
+### Blocos do paste (ordem UI)
+
+1. A-rep1 (3 de 4 linhas visíveis no paste): 340 944 + 109 486 + 53 543 (= 503 973); falta 147 243.
+2. A-exp-001: 489 339 + 46 508 + 45 040 + 124 456 = **705 343**.
+3. Piloto: e2e 4 fases + tool-probe 12 772 = **86 044** (coincide com o “~86K / 5 rows” antigo).
+
+Pool UI: ainda **~1%** / ~US$19,80. Não converter Total Tokens do painel em dólares sem tarifa oficial; crédito Included.

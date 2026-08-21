@@ -267,4 +267,84 @@ Preserve artifacts under `results/raw/...`. May appear in article as calibration
 - Does not move: `experiment-baseline-v1.0`, `experiment-baseline-v1.1`
 - A-exp-001 remains `excluded_protocol_deviation` / `counted_experimental_repetition=null`
 - model_calls: 0
-- Counted A/rep1: **not run** (await panel balance + explicit spend confirm)
+- Counted A/rep1: **executed** — see A-rep1-v1.2 below
+
+## A-rep1 (real-case-01 / A / experimental_repetition=1) — COUNTED
+
+- Baseline: `experiment-baseline-v1.2` (`acc5d53`)
+- Run id: `20260821T151008Z-real-case-01-A-luna-r1-6a20a6b2`
+- Window: 2026-08-21T15:10:08Z → 15:13:41Z (~3.5 min)
+- Condition: A (single + snapshot)
+- Model: `gpt-5.6-luna`
+- `token_stop_threshold`: 2_000_000; `token_stop_triggered`: **false**
+- Prompts sha256: `c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c` (unchanged)
+
+### Dual classification
+
+| Field | Value |
+|-------|-------|
+| `model_outcome` | `valid_success` |
+| `failure_category` | `success` |
+| `experimental_unit_status` | **`included`** |
+| `analysis_inclusion` | **true** |
+| `budget_inclusion` | **true** |
+| `planned_experimental_repetition` | 1 |
+| `counted_experimental_repetition` | **1** (this is A/rep1 for A–D comparison) |
+
+Behavioral: test generated; V fail×2 (behavioral); F pass×2; no production edits; deterministic.
+
+### Tokens and cost
+
+| Metric | Value |
+|--------|-------|
+| service_total (input+output, canônico) | **651 216** |
+| SDK total (audit) | **1 296 624** |
+| input / output / cache_read / cache_write | 645 450 / 5 766 / 587 850 / 57 558 |
+| reasoning (subset) | 1 561 |
+| Phase totals (SDK) | 292 030 + 106 495 + 217 757 + 680 342 |
+| `settled` | false |
+| raw/charged | null — **not** US$0; panel is authoritative |
+| vs A-exp-001 SDK | 1.30M vs 1.40M (same order of magnitude) |
+
+Generated test: `generated_tests/test_ecdsa_ssh_key_not_accepted_as_hmac_secret.py`
+
+### Panel reconcile (researcher, detailed export)
+
+| ~phase | In+CW | In−CW | Cache Read | Output | Total | Cost |
+|--------|------:|------:|-----------:|-------:|------:|------|
+| 1 | 51984 | 15 | 92803 | 2441 | 147243 | Included |
+| 2 | 968 | 3 | 51984 | 588 | 53543 | Included |
+| 3 | 1460 | 6 | 106811 | 1209 | 109486 | Included |
+| 4 | 3146 | 18 | 336252 | 1528 | 340944 | Included |
+| **Sum** | **57558** | **42** | **587850** | **5766** | **651216** | Included |
+
+Exact matches vs SDK: cache_write, cache_read, output, and (In+CW+In−CW+CacheRead)=input_tokens. sdk_total_tokens 1 296 624 = service + cache (audit only; canonical = input+output = panel). Pool UI still ~**1%** / ~US$19.80.
+
+- **STOP:** B/C/D not started. Await researcher review + panel reconcile after this spend.
+
+## Panel cumulative (luna; ignore auto)
+
+Researcher detailed export 2026-08-21. Auto line (781 585) excluded.
+
+| Unit | Panel Total | Lines |
+|------|------------:|------:|
+| tool-probe-001 | 12 772 | 1 |
+| A-pilot-e2e-001 | 73 272 | 4 |
+| A-exp-001 (excluded) | 705 343 | 4 |
+| A-rep1 counted | 651 216 | 4 |
+| **Luna attributed sum** | **1 442 603** | **13** |
+| Smoke A `020136Z` | not in this export | — |
+| `auto` | 781 585 ignored | 1 |
+
+Pool UI still ~1% / ~US$19.80.
+
+## harness-token-metric-001 / experiment-baseline-v1.3
+
+- Change: `token_stop_metric=input_plus_output`; stop uses input+output only
+- Preserve `sdk_total_tokens` for audit; do not use fixed 2× ratio
+- Threshold remains 2_000_000 on canonical metric
+- Tests: A-rep1 numbers expect service_total **651216** exactly
+- Tags: `pilot-harness-v0.5`, `experiment-baseline-v1.3` (does not move v1.0–v1.2)
+- A/rep1 remains included / not re-run
+- model_calls: 0
+- Next: B/rep1 after explicit spend; stop before C

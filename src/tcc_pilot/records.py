@@ -70,14 +70,22 @@ class JobRecord:
     total_cost: CostRecord = field(default_factory=CostRecord)
     budget_exceeded: bool = False
     token_stop_threshold: int | None = None
+    token_stop_metric: str = "input_plus_output"
     token_stop_triggered: bool = False
     cancelled_at_phase: int | None = None
+    service_total_tokens: int = 0
+    sdk_total_tokens: int = 0
     analysis_inclusion: bool | None = None
     experimental_unit_status: str | None = None
     modified_outside_tests: list[str] = field(default_factory=list)
     generated_test_files: list[str] = field(default_factory=list)
     evaluation: dict[str, Any] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
+
+
+def service_total_tokens(tokens: TokenRecord) -> int:
+    """Canonical panel-comparable total: input + output (cache is inside input)."""
+    return int(tokens.input_tokens) + int(tokens.output_tokens)
 
 
 def sum_tokens(phases: list[PhaseRecord]) -> TokenRecord:
