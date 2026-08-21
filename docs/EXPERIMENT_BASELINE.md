@@ -30,3 +30,16 @@ Não usar razão fixa 2× (depende do cache).
 
 1. Autorização explícita de gasto → somente **B/rep1**
 2. Avaliar → **parar antes de C**
+
+## B/rep1 result (counted)
+
+| Field | Value |
+|-------|-------|
+| Run | `20260821T153257Z-real-case-01-B-luna-r1-099cfb59` |
+| Outcome | **valid_failure** (`generated_test_fails_fixed_revision`) |
+| service_total_tokens | **812 563** |
+| sdk_total_tokens | 1 618 106 |
+| token_stop_triggered | false |
+| Inclusion | analysis=true, counted_experimental_repetition=1 |
+
+**STOP** — do not start C; do not auto-retry B.

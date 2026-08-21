@@ -24,6 +24,7 @@ Configuração: teto contábil US$ 35 + reserva US$ 6 (aspiracional). Pool **vis
 | Freeze v1.0 | US$ 20 | ~1% | ~US$ 19.80 |
 | Pós A-exp-001 | US$ 20 | ~1% | ~US$ 19.80 |
 | Pós A-rep1 (v1.2) | US$ 20 | ~**1%** (pesquisador) | ~US$ 19.80 |
+| Pós B-rep1 (v1.3) | US$ 20 | **reconfirmar %** (linhas Included OK) | **reconfirmar** |
 
 Reserva obrigatória US$ 6 permanece.
 
@@ -103,3 +104,7 @@ Export detalhado em 2026-08-21. **Ignorar** linha `auto` (781 585 Total Tokens
 3. Piloto: e2e 4 fases + tool-probe 12 772 = **86 044** (coincide com o “~86K / 5 rows” antigo).
 
 Pool UI: ainda **~1%** / ~US$19,80. Não converter Total Tokens do painel em dólares sem tarifa oficial; crédito Included.
+
+## B-rep1 — painel (pesquisador)
+
+Soma Total Tokens = **812 563** (= service_total). Match exato por componente com o harness. sdk_total 1 618 106 só auditoria.
