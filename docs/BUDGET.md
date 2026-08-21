@@ -25,7 +25,7 @@ Configuração: teto contábil US$ 35 + reserva US$ 6 (aspiracional). Pool **vis
 | Pós A-exp-001 | US$ 20 | ~1% | ~US$ 19.80 |
 | Pós A-rep1 (v1.2) | US$ 20 | ~**1%** (pesquisador) | ~US$ 19.80 |
 | Pós B-rep1 (v1.3) | US$ 20 | **reconfirmar %** (linhas Included OK) | **reconfirmar** |
-| Pós C-rep1 (v1.4) | US$ 20 | **reconfirmar no painel** | **reconfirmar** |
+| Pós C-rep1 (v1.4) | US$ 20 | **reconfirmar %** (linhas Included OK · 478 399) | **reconfirmar** |
 
 Reserva obrigatória US$ 6 permanece.
 
@@ -109,3 +109,7 @@ Pool UI: ainda **~1%** / ~US$19,80. Não converter Total Tokens do painel em dó
 ## B-rep1 — painel (pesquisador)
 
 Soma Total Tokens = **812 563** (= service_total). Match exato por componente com o harness. sdk_total 1 618 106 só auditoria.
+
+## C-rep1 — painel (pesquisador)
+
+Soma Total Tokens = **478 399** (= service_total). Match exato por componente. sdk_total 945 803 só auditoria.
