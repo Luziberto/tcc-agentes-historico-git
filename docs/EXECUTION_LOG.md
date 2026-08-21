@@ -542,3 +542,12 @@ Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
 - Doc: `docs/PANEL_RECONCILE_POLICY.md`
 - model_calls: 0
 - real-case-02 B already counted under harness; detailed panel for B deferred to case-02 close unless anomaly
+
+## real-case-02 / C-rep1 — COUNTED
+
+- Run: `20260821T165718Z-real-case-02-C-luna-r1-5399097d` @ `fd988e3`
+- Outcome: **valid_failure** (`generated_test_fails_fixed_revision`) — V fail×2, F fail×2
+- Test: `test_svg_animation_security.py`
+- service_total **587570**; stop=false; accounting valid; no anomaly
+- analysis_inclusion=true
+- **STOP:** D not started. Panel deferred to case-02 close.
