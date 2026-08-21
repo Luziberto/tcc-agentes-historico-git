@@ -28,7 +28,7 @@ Configuração: teto contábil US$ 35 + reserva US$ 6 (aspiracional). Pool **vis
 | Pós C-rep1 (v1.4) | US$ 20 | **reconfirmar %** (linhas Included OK · 478 399) | **reconfirmar** |
 | Pós D-rep1 (v1.4) | US$ 20 | **~0.5%** (pesquisador; 3.3M tokens UI) | ~US$ 19.90 |
 | Pós rc02-B | US$ 20 | (harness; painel no fechamento) | — |
-| Pós rc02 B–C–D–A | US$ 20 | **snapshot pool pendente** | **pendente** |
+| Pós rc02 B–C–D–A | US$ 20 | **painel tokens 2 505 364 reconciliado; %/saldo pendente** | **pendente (1 linha do pesquisador)** |
 
 Reserva obrigatória US$ 6 permanece.
 
@@ -135,3 +135,14 @@ Soma Total Tokens = **478 399** (= service_total). Match exato por componente.
 Soma Total Tokens = **474882** (= service_total). Match exato por componente. sdk_total 939965 só auditoria.
 
 Pool UI: **3.3M** tokens · **0.5%** · `gpt-5.6-luna-medium`.
+
+## real-case-02 B–C–D–A — fechamento de painel
+
+| Campo | Valor |
+|-------|-------|
+| Σ Total Tokens (harness = painel) | **2 505 364** |
+| Match | **exato** (809 796+587 570+481 272+626 726) |
+| Status | **Included** (esperado; CSV B/rep1 Exact match nas 4 fases) |
+| Modelo UI | **gpt-5.6-luna-medium** |
+| Max Mode | **No** |
+| Pool % / residual | **pendente** — necessário para tag `real-case-02-complete-v1.0` |

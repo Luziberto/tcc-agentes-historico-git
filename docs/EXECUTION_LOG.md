@@ -573,9 +573,19 @@ Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
 
 ## ops-batch-supervisor-freeze-v1.0
 
-- Tag target: `pilot-batch-supervisor-v1.0`
+- Tag: `pilot-batch-supervisor-v1.0` @ `5d6fa67` (pushed)
 - Adds: skip already-completed units (default); `case_completed` stop reason; `--force-rerun`
 - Tests: simulated advance, stop-without-retry, skip-completed (no Luna)
 - Doc: `docs/BATCH_SUPERVISOR_CHECKPOINT_v1.0.md`
 - model_calls: 0 at freeze commit
 - Note: Luna spend for D→A already occurred under `88792a6`; freeze does not re-run
+
+## real-case-02 panel close — tokens reconciliados; pool pendente
+
+- Σ service_total / Total Tokens esperado: **2505364** (exact)
+- Invariants 4/4: analysis_inclusion, rep1, token_stop=false, accounting valid, 1m/medium/false, no prod/policy
+- Commits: B=`2e9fe89` · C=`fd988e3` · D/A=`88792a6`
+- Hashes B–C–D–A registered in `docs/REAL_CASE_02_B_C_D_A_SUMMARY.md`
+- B CSV smoke: Exact match 4 phases
+- Pool % / residual: **awaiting researcher one-liner** before `real-case-02-complete-v1.0`
+- **STOP:** real-case-03 blocked
