@@ -48,7 +48,7 @@
 
 Fases (service): [146120, 178346, 58058, 95875]
 
-Painel: reconciliar por componente quando as linhas Included aparecerem (Total esperado ≈ 478399).
+Painel: **reconciliado** — Total **478399** Exact match por componente (Included · gpt-5.6-luna-medium · Max Mode=No).
 
 ## Decisão
 

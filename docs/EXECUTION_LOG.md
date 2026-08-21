@@ -476,4 +476,16 @@ Exact match vs harness: service_total, cache_write, cache_read, output, and (In+
 | sdk_total (audit) | 945803 |
 | accounting | valid (478399+100542+366862=945803) |
 
-- **STOP:** D not started. Do not auto-retry. Await panel reconcile.
+### Panel reconcile (researcher, detailed export) — EXACT
+
+| ~phase | role | In+CW | In−CW | Cache Read | Output | Total | Cost |
+|--------|------|------:|------:|-----------:|-------:|------:|------|
+| 1 | architecture_analyst | 36396 | 18 | 106502 | 3204 | 146120 | Included |
+| 2 | security_analyst | 37329 | 21 | 137965 | 3031 | 178346 | Included |
+| 3 | test_designer | 15757 | 15 | 39511 | 2775 | 58058 | Included |
+| 4 | coordinator | 11060 | 30 | 82884 | 1901 | 95875 | Included |
+| **Sum** |  | **100542** | **84** | **366862** | **10911** | **478399** | Included |
+
+Exact match vs harness service_total **478399**. sdk_total 945803 audit-only.
+
+- **STOP:** D not started. Do not auto-retry.
