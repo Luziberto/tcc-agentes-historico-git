@@ -45,7 +45,7 @@
 
 Fases service: [144657, 164072, 79478, 86675]
 
-Painel: Total esperado ≈ **474882** (reconciliar quando as linhas Included aparecerem).
+Painel: **reconciliado** — Total **474882** Exact match (Included · gpt-5.6-luna-medium · Max Mode=No). Pool UI: 3.3M · 0.5%.
 
 ## Artefatos (sha256)
 

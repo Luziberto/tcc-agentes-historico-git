@@ -25,3 +25,5 @@ Todas as quatro unidades: `analysis_inclusion=true`, rep 1 contada. A-exp-001 ex
 | B | `20260821T153257Z-real-case-01-B-luna-r1-099cfb59` | `d31bb2d5a5eb571a0896c4b2b219528c17478c228895abfc2d0a5f88f7fb48e3` |
 | C | `20260821T160412Z-real-case-01-C-luna-r1-2a58af00` | `bd8dca4ad5e30d9faa85028695daee45619e60bd39b3c664e14d47d33b4bab2c` |
 | D | `20260821T162233Z-real-case-01-D-luna-r1-460604c6` | `fcd96583004733f8b75fe4f2ef8736e9b66e280e5bbaba318db182d9c677f322` |
+
+Pool UI pós-D (pesquisador): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%** do pool incluído.
