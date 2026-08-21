@@ -2,6 +2,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from tcc_pilot.cursor_runner import _execute_phase
 from tcc_pilot.records import PhaseRecord
@@ -40,17 +41,21 @@ class SendCallTests(unittest.TestCase):
         agent = FakeAgent()
         phase = PhaseRecord(index=1, role="explorer")
         with tempfile.TemporaryDirectory() as directory:
-            report, raw, charged = _execute_phase(
-                agent,
-                "prompt body",
-                phase,
-                Path(directory),
-                0.0,
-                0.0,
-            )
+            with patch("tcc_pilot.cursor_runner.time.sleep"):
+                report, raw, charged = _execute_phase(
+                    agent,
+                    "prompt body",
+                    phase,
+                    Path(directory),
+                    None,
+                    None,
+                )
         self.assertEqual(report, "phase report")
-        self.assertEqual(raw, 0.0)
-        self.assertEqual(charged, 0.0)
+        self.assertIsNone(raw)
+        self.assertIsNone(charged)
+        self.assertFalse(phase.cost.settled)
+        self.assertIsNone(phase.cost.raw_cost_usd)
+        self.assertIsNone(phase.cost.charged_usd)
         self.assertEqual(len(agent.send_calls), 1)
         args, kwargs = agent.send_calls[0]
         self.assertEqual(args, ("prompt body",))

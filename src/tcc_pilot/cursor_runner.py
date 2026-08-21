@@ -5,7 +5,6 @@ import json
 import shutil
 import time
 import uuid
-from contextlib import ExitStack
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -18,6 +17,11 @@ from .prompts import MULTI_PHASES, SINGLE_PHASES, base_prompt, prompt_bundle_has
 from .records import CostRecord, JobRecord, PhaseRecord, TokenRecord, sum_cost, sum_tokens, utc_now
 from .util import jsonable, sha256_file, tree_manifest, write_json
 from .workspace import materialize_workspace
+
+
+CONTROLLED_BUILTIN_TOOLS = ("read", "grep", "glob", "ls", "mcp")
+CONTROLLED_DISALLOWED_TOOLS = ("shell", "task", "webSearch")
+SETTLE_BACKOFF_SECONDS = (1, 2, 4, 8, 15)
 
 
 def _sdk_imports() -> dict[str, Any]:
@@ -56,22 +60,45 @@ def model_selection(model: ModelConfig) -> Any:
     return sdk["ModelSelection"](id=model.model_id, params=params)
 
 
-def _usage_totals(agent: Any, *, settle: bool) -> tuple[float, float, bool]:
-    attempts = 4 if settle else 1
+def build_agent_options(
+    workspace: Path,
+    model: ModelConfig,
+    custom_tools: dict[str, Any],
+    *,
+    tools: tuple[str, ...] | list[str] | None = None,
+) -> Any:
+    """Build AgentOptions for the controlled experimental harness."""
+    sdk = _sdk_imports()
+    return sdk["AgentOptions"](
+        model=model_selection(model),
+        tools=list(tools if tools is not None else CONTROLLED_BUILTIN_TOOLS),
+        disallowed_tools=list(CONTROLLED_DISALLOWED_TOOLS),
+        local=sdk["LocalAgentOptions"](
+            cwd=str(workspace),
+            custom_tools=custom_tools,
+            setting_sources=None,
+        ),
+    )
+
+
+def _usage_totals(agent: Any, *, settle: bool) -> tuple[float | None, float | None, bool]:
+    """Return cumulative (raw_cents, charged_cents, settled).
+
+    Unsettled usage is never coerced to zero: callers must store null costs.
+    """
     last = None
-    for attempt in range(attempts):
+    schedule = SETTLE_BACKOFF_SECONDS if settle else ()
+    for attempt in range(len(schedule) + 1):
         try:
             last = agent.get_usage()
         except Exception:
-            return 0.0, 0.0, False
-        if getattr(last, "cost", None) is not None:
-            break
-        if settle and attempt + 1 < attempts:
-            time.sleep(1)
-    cost = getattr(last, "cost", None)
-    if cost is None:
-        return 0.0, 0.0, False
-    return float(cost.raw_cost_cents), float(cost.charged_cents), True
+            last = None
+        if last is not None and getattr(last, "cost", None) is not None:
+            cost = last.cost
+            return float(cost.raw_cost_cents), float(cost.charged_cents), True
+        if attempt < len(schedule):
+            time.sleep(schedule[attempt])
+    return None, None, False
 
 
 def _token_record(usage: Any) -> TokenRecord:
@@ -96,14 +123,10 @@ def _truncate_words(value: str, limit: int) -> str:
 
 def _new_agent(workspace: Path, model: ModelConfig, controlled: ControlledTools) -> Any:
     sdk = _sdk_imports()
-    options = sdk["AgentOptions"](
-        model=model_selection(model),
-        tools=["read", "grep", "glob", "ls"],
-        disallowed_tools=["shell", "task", "webSearch"],
-        local=sdk["LocalAgentOptions"](
-            cwd=str(workspace),
-            custom_tools=controlled.as_cursor_custom_tools(),
-        ),
+    options = build_agent_options(
+        workspace,
+        model,
+        controlled.as_cursor_custom_tools(),
     )
     return sdk["Agent"].create(options)
 
@@ -113,14 +136,14 @@ def _execute_phase(
     prompt: str,
     phase: PhaseRecord,
     phase_dir: Path,
-    previous_raw_cents: float,
-    previous_charged_cents: float,
-) -> tuple[str, float, float]:
+    previous_raw_cents: float | None,
+    previous_charged_cents: float | None,
+) -> tuple[str, float | None, float | None]:
     phase_dir.mkdir(parents=True, exist_ok=True)
     phase.status = "running"
     phase.agent_id = str(getattr(agent, "agent_id", ""))
     try:
-        # Idempotency-Key só é suportado no cloud Send (v1); runtime local rejeita.
+        # Idempotency-Key is only supported for cloud Send (v1); local runtime rejects it.
         run = agent.send(prompt)
         phase.sdk_run_id = str(getattr(run, "id", ""))
         for message in run.messages():
@@ -143,18 +166,24 @@ def _execute_phase(
             transcript_path.write_text(str(transcript), encoding="utf-8")
             phase.transcript_file = transcript_name
         except Exception as exc:
-            phase.error_message = f"Transcrição indisponível: {type(exc).__name__}"
+            phase.error_message = f"Transcript unavailable: {type(exc).__name__}"
         report_name = f"phase_{phase.index:02d}_{phase.role}.md"
         (phase_dir / report_name).write_text(report + "\n", encoding="utf-8")
         phase.report_file = report_name
         raw_cents, charged_cents, settled = _usage_totals(agent, settle=True)
-        phase.cost = CostRecord(
-            raw_cost_usd=max(0.0, raw_cents - previous_raw_cents) / 100,
-            charged_usd=max(0.0, charged_cents - previous_charged_cents) / 100,
-            settled=settled,
-        )
+        if settled and raw_cents is not None and charged_cents is not None:
+            baseline_raw = previous_raw_cents if previous_raw_cents is not None else 0.0
+            baseline_charged = previous_charged_cents if previous_charged_cents is not None else 0.0
+            phase.cost = CostRecord(
+                raw_cost_usd=max(0.0, raw_cents - baseline_raw) / 100,
+                charged_usd=max(0.0, charged_cents - baseline_charged) / 100,
+                settled=True,
+            )
+            phase.finished_at = utc_now()
+            return report, raw_cents, charged_cents
+        phase.cost = CostRecord(raw_cost_usd=None, charged_usd=None, settled=False)
         phase.finished_at = utc_now()
-        return report, raw_cents, charged_cents
+        return report, previous_raw_cents, previous_charged_cents
     except Exception as exc:
         phase.status = "error"
         phase.error_type = type(exc).__name__
@@ -165,6 +194,10 @@ def _execute_phase(
 
 def _hash_configs(paths: ProjectPaths) -> tuple[str, str]:
     return sha256_file(paths.experiment_config), sha256_file(paths.models_config)
+
+
+def _budget_raw_exceeded(total_cost: CostRecord, limit_usd: float) -> bool:
+    return total_cost.raw_cost_usd is not None and total_cost.raw_cost_usd > limit_usd
 
 
 def run_job(
@@ -210,7 +243,8 @@ def run_job(
     common = base_prompt(paths, case, condition, experiment.reports_word_limit)
     try:
         if condition.orchestration == "single":
-            previous_raw = previous_charged = 0.0
+            previous_raw: float | None = None
+            previous_charged: float | None = None
             with _new_agent(workspace, model, controlled) as agent:
                 for index, (role, relative) in enumerate(SINGLE_PHASES, start=1):
                     if index == 4:
@@ -224,7 +258,7 @@ def run_job(
                     record.total_cost = sum_cost(record.phases)
                     record.total_tokens = sum_tokens(record.phases)
                     write_json(result_dir / "record.json", record)
-                    if record.total_cost.raw_cost_usd > experiment.max_raw_cost_usd_per_job:
+                    if _budget_raw_exceeded(record.total_cost, experiment.max_raw_cost_usd_per_job):
                         record.budget_exceeded = True
                         raise RuntimeError("Teto de custo bruto do job excedido entre fases")
         else:
@@ -241,12 +275,12 @@ def run_job(
                     designer_report=_truncate_words(reports.get("test_designer", ""), experiment.reports_word_limit),
                 )
                 with _new_agent(workspace, model, controlled) as agent:
-                    report, _, _ = _execute_phase(agent, prompt, phase, phase_dir, 0.0, 0.0)
+                    report, _, _ = _execute_phase(agent, prompt, phase, phase_dir, None, None)
                 reports[role] = report
                 record.total_cost = sum_cost(record.phases)
                 record.total_tokens = sum_tokens(record.phases)
                 write_json(result_dir / "record.json", record)
-                if record.total_cost.raw_cost_usd > experiment.max_raw_cost_usd_per_job:
+                if _budget_raw_exceeded(record.total_cost, experiment.max_raw_cost_usd_per_job):
                     record.budget_exceeded = True
                     raise RuntimeError("Teto de custo bruto do job excedido entre fases")
         record.status = "generated"

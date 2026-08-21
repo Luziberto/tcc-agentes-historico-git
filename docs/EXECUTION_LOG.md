@@ -5,10 +5,28 @@
 - Condition: A
 - Case: toy-path-policy
 - Model configured: gpt-5.6-luna
-- Classification: excluded infrastructure failure
+- Classification: excluded_harness_idempotency
 - Cause: idempotency_key unsupported by the local Cursor SDK runtime
 - Model execution completed: no
 - Generated test: no
 - Charged cost: US$ 0
 - Analytical use: excluded
 - Notes: harness failure before experimental treatment; not counted as repetition 1
+
+## A-smoke-001
+
+- Condition: A
+- Case: toy-path-policy
+- Model configured: gpt-5.6-luna
+- Harness commit: 489b6fa51b946ce6de87189b7851603065b1bb8c (`pilot-harness-v0.2`)
+- Run id: 20260821T020136Z-toy-path-policy-A-luna-r1-206a2e04
+- prompts_sha256: c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c
+- Classification: excluded_harness_tool_policy
+- Cause: custom tools `write_test_file` and `run_candidate_tests` were not offered because `tools` allowlist omitted `mcp`
+- Model execution completed: yes (4 phases finished)
+- Generated test: no
+- total_tokens: 91851
+- record total_cost: raw/charged stored as 0.0 with `settled=false` (incorrect coercion in v0.2; treat as unsettled / unknown)
+- Cursor panel cost: **manual entry pending**
+- Analytical use: excluded from A–D comparison
+- Notes: Luna correctly identified the path-traversal hypothesis and designed the test, but phase 4 could not write under `.tcc_generated_tests/`. Not a model capability failure. Do not count as valid repetition 1.

@@ -19,6 +19,7 @@ upstream/
 workspaces/
 images/
 artifacts/model_catalog.json
+artifacts/tool-probe-*.json
 
 # Resultados brutos podem conter código e transcrições
 results/raw/

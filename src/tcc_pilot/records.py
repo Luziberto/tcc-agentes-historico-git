@@ -21,8 +21,8 @@ class TokenRecord:
 
 @dataclass
 class CostRecord:
-    raw_cost_usd: float = 0.0
-    charged_usd: float = 0.0
+    raw_cost_usd: float | None = None
+    charged_usd: float | None = None
     settled: bool = False
 
 
@@ -88,9 +88,11 @@ def sum_tokens(phases: list[PhaseRecord]) -> TokenRecord:
 
 
 def sum_cost(phases: list[PhaseRecord]) -> CostRecord:
+    if not phases or not all(phase.cost.settled for phase in phases):
+        return CostRecord(raw_cost_usd=None, charged_usd=None, settled=False)
     return CostRecord(
-        raw_cost_usd=round(sum(p.cost.raw_cost_usd for p in phases), 6),
-        charged_usd=round(sum(p.cost.charged_usd for p in phases), 6),
-        settled=bool(phases) and all(p.cost.settled for p in phases),
+        raw_cost_usd=round(sum(float(phase.cost.raw_cost_usd or 0.0) for phase in phases), 6),
+        charged_usd=round(sum(float(phase.cost.charged_usd or 0.0) for phase in phases), 6),
+        settled=True,
     )
 

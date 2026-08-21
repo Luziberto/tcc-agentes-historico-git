@@ -24,6 +24,7 @@ from .cursor_runner import cursor_sdk_version, list_cursor_models, run_job
 from .docker_runner import DockerRunner
 from .domain import ProjectPaths
 from .evaluator import evaluate_result
+from .tool_probe import run_tool_probe
 from .util import write_json
 from .workspace import build_toy_images, create_toy_upstream, read_toy_commits
 
@@ -172,7 +173,13 @@ def _observed_raw_cost(paths: ProjectPaths, results_dir: str) -> float:
     for record_path in root.glob("*/record.json"):
         try:
             record = json.loads(record_path.read_text(encoding="utf-8"))
-            total += float(record.get("total_cost", {}).get("raw_cost_usd", 0.0))
+            cost = record.get("total_cost") or {}
+            if not cost.get("settled"):
+                continue
+            raw = cost.get("raw_cost_usd")
+            if raw is None:
+                continue
+            total += float(raw)
         except (OSError, ValueError, TypeError):
             continue
     return total
@@ -233,6 +240,37 @@ def cmd_evaluate(args: argparse.Namespace, paths: ProjectPaths) -> int:
     return 0 if evaluation.get("success") else 1
 
 
+def cmd_tool_probe(args: argparse.Namespace, paths: ProjectPaths) -> int:
+    if not args.confirm_spend:
+        print(
+            "Preflight recusado: use --confirm-spend após revisar o plano. "
+            "tool-probe é infraestrutura, nunca experimento.",
+            file=sys.stderr,
+        )
+        return 2
+    if not os.environ.get("CURSOR_API_KEY"):
+        print("CURSOR_API_KEY não está definida; a chave nunca deve ir no repositório.", file=sys.stderr)
+        return 2
+    model = select(load_models(paths), args.model, "Modelo")
+    if not model.enabled:
+        raise ConfigurationError(f"Modelo desabilitado em config/models.json: {model.label}")
+    if not model.configured:
+        raise ConfigurationError("ID do modelo ainda é placeholder; rode doctor --online")
+    print("Iniciando tool-probe (infrastructure preflight; não é experimento A–D).")
+    result = run_tool_probe(paths, model)
+    print(f"success={result.success}")
+    print(f"classification={result.classification}")
+    print(f"record={result.record_path}")
+    if result.cost.settled:
+        print(f"raw_cost_usd={result.cost.raw_cost_usd}")
+        print(f"charged_usd={result.cost.charged_usd}")
+    else:
+        print("cost=unsettled (null); confira o painel do Cursor")
+    if result.error:
+        print(f"error={result.error}", file=sys.stderr)
+    return 0 if result.success else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tcc-pilot", description="Controlador do piloto acadêmico")
     parser.add_argument("--version", action="version", version=__version__)
@@ -263,6 +301,13 @@ def build_parser() -> argparse.ArgumentParser:
     target = evaluate.add_mutually_exclusive_group(required=True)
     target.add_argument("--latest", action="store_true")
     target.add_argument("--result")
+
+    probe = sub.add_parser(
+        "tool-probe",
+        help="Preflight pago: verifica se custom tools são invocáveis (não é experimento)",
+    )
+    probe.add_argument("--model", required=True)
+    probe.add_argument("--confirm-spend", action="store_true")
     return parser
 
 
@@ -281,6 +326,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return cmd_run(args, paths)
         if args.command == "evaluate":
             return cmd_evaluate(args, paths)
+        if args.command == "tool-probe":
+            return cmd_tool_probe(args, paths)
         parser.error("Comando não implementado")
     except (ConfigurationError, FileNotFoundError, RuntimeError, ValueError) as exc:
         print(f"ERRO: {exc}", file=sys.stderr)
