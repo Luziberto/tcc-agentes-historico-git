@@ -597,3 +597,11 @@ Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
 - Tag: `real-case-03-complete-v1.0`
 - Methodological sample: **12/12** scientific units
 - **STOP:** no further cases without explicit GO
+
+## methodological-experiment-complete-v1.0
+
+- Offline consolidation (no Luna): CSV/JSON 12 units, figures, failure taxonomy F1–F6
+- Docs: `METHODOLOGICAL_EXPERIMENT_SUMMARY.md`, `FAILURE_TAXONOMY_METHODOLOGICAL.md`, `ADVISOR_BRIEFING_METHODOLOGICAL_PILOT.md`
+- Totals: 6/12 success · 7 779 967 service tokens · case effect PyJWT/Bleach 75% vs WebOb 0%
+- Tag: `methodological-experiment-complete-v1.0`
+- **STOP:** next GO = advisor/analysis only — no new spend
