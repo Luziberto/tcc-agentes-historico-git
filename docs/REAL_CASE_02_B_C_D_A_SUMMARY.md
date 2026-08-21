@@ -20,8 +20,8 @@ Supervisor: `pilot-batch-supervisor-v1.0` @ `5d6fa67` · lote D→A @ `88792a6`
 
 | Tag | Commit | Status |
 |-----|--------|--------|
-| `real-case-02-complete-v1.0` | `f1c8e55` | **fechamento prematuro** (ciência B–C–D–A ok; pool não reconciliado) — **preservada**; não mover / não apagar |
-| `real-case-02-complete-v1.1` | *(pendente)* | `supersedes` v1.0 — só após snapshot de pool do pesquisador |
+| `real-case-02-complete-v1.0` | `f1c8e55` | **fechamento prematuro** (ciência ok; pool não reconciliado) — **preservada** |
+| `real-case-02-complete-v1.1` | *(pendente)* | `supersedes` v1.0 — após snapshot **% pool** |
 
 ## Invariantes comuns (4/4)
 
@@ -44,22 +44,27 @@ Supervisor: `pilot-batch-supervisor-v1.0` @ `5d6fa67` · lote D→A @ `88792a6`
 | D | `20260821T170757Z-real-case-02-D-luna-r1-ed9b4422` | `e2dfa493353402a77958ceb04559c6bc37aaa782fbb5629aa57468db97c22eea` |
 | A | `20260821T171231Z-real-case-02-A-luna-r1-0432a964` | `b4bb9c0f01554e7b0a67509b5af9f87c9ca017aa5f7fd17529f1cd02491a2f61` |
 
-Classificações: `REAL_CASE_02_{B,C,D,A}_REP1_CLASSIFICATION.md`.
-
 ## Painel / pool (fechamento)
 
-Reconciliação canônica (harness = Total Tokens do painel):
+Export pesquisador (2026-08-21): janela UI com fases Luna + linhas `auto` **excluídas** do protocolo.
 
 | Checagem | Resultado |
 |----------|-----------|
-| Σ Total Tokens esperado | **2505364** |
-| Match harness | **exato** |
-| Status das linhas (esperado / protocolo) | **Included** |
+| Σ Total Tokens Luna (16 fases) | **2505364** |
+| Match harness ↔ painel | **exato** (componentes CW / Cache Read / Output / Total) |
+| Status | **Included** em todas as linhas Luna |
 | Modelo UI | **gpt-5.6-luna-medium** |
 | Max Mode | **No** |
-| Evidência parcial CSV | B/rep1 (`artifacts/usage-smoke-rc02b.csv`, gitignored): 4 fases Exact match · 809796 |
+| Linhas `auto` | **ignoradas** (fora do protocolo Luna) |
 
-### Snapshot do pool (modelo de cópia literal)
+| Cond | Fases painel (Total) | Soma |
+|------|----------------------|-----:|
+| B | 205114 + 63993 + 66206 + 474483 | 809796 |
+| C | 253530 + 200513 + 48948 + 84579 | 587570 |
+| D | 151670 + 162953 + 84215 + 82434 | 481272 |
+| A | 142899 + 58169 + 59876 + 365782 | 626726 |
+
+### Snapshot do pool (ainda necessário para v1.1)
 
 ```
 Pool observado em: <data/hora>
@@ -69,10 +74,10 @@ Tokens UI: Z, se disponível
 Modelo: gpt-5.6-luna-medium
 ```
 
-Se o painel mostrar somente o percentual: `residual ≈ 20 × (1 − X/100)`.
+Se só houver %: `residual ≈ 20 × (1 − X/100)`.
 
-| Snapshot pool (pesquisador) | Valor |
-|-----------------------------|-------|
-| % / residual / tokens UI | **pendente** — necessário para `real-case-02-complete-v1.1` |
+| Snapshot pool | Valor |
+|---------------|-------|
+| % / residual | **pendente** |
 
-**STOP** — real-case-03 bloqueado até `real-case-02-complete-v1.1` + GO explícito.
+**STOP** — real-case-03 bloqueado até `real-case-02-complete-v1.1` + GO.
