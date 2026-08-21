@@ -517,3 +517,20 @@ Exact match vs harness service_total **474882**. sdk_total 939965 audit-only.
 Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
 
 - **STOP:** real-case-02 not started. Do not auto-retry D.
+
+## real-case-01-complete-v1.0
+
+- Tag: `real-case-01-complete-v1.0` → `2e9fe89`
+- Units: 4/4 valid; success 3; valid_failure 1; panel_reconciliation complete; protocol_deviations 0
+- Pool UI at close: ~0.5% / 3.3M tokens shown
+
+## real-case-02 / B-rep1 — COUNTED
+
+- Run: `20260821T163348Z-real-case-02-B-luna-r1-21950837`
+- Order slot: first of B→C→D→A
+- Outcome: **valid_success** (V fail×2, F pass×2)
+- Test: `test_svg_xlink_javascript.py`
+- service_total **809796**; sdk 1612803; accounting valid; stop=false
+- `model_params` pinned; package hash `bb261202…` verified
+- result_dir sha256 `2decc23d06423bc0e00e91a11da89e606a485b9e01eeec5681ee2a06da4aab1b`
+- **STOP:** C not started. Await panel reconcile.
