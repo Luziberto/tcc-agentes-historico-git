@@ -1,5 +1,13 @@
 # Próximos passos com o orientador
 
+Documento autoritativo do congelamento atual:
+
+- `docs/EXPERIMENT_BASELINE.md`
+- `config/sample_freeze_v1.0.json`
+- tag `experiment-baseline-v1.0` (commit `6daa06e`)
+
+Não mover `pilot-complete-v1.0` nem `experiment-baseline-v1.0`.
+
 ## Reunião 1 — validar o instrumento
 
 Levar ao orientador:
@@ -9,41 +17,50 @@ Levar ao orientador:
 - distinção entre “um agente persistente” e “quatro agentes isolados”;
 - política de não mostrar F, patch ou advisory;
 - plano de usar Vul4Py/SEC-bench como fontes, não como resultado pronto;
-- orçamento escalonado.
+- orçamento escalonado;
+- amostra metodológica real mínima já congelada (3 casos × 4 condições × 1 rep).
 
-Decisões a registrar: número final de casos, quantidade de repetições, modelos fixos e método estatístico.
+Decisões a registrar para o **estudo principal** (rota 2): número final de casos, repetições, modelos e método estatístico — em **novo** baseline, sem mover v1.0.
 
-## Execução local imediata
+## Histórico do instrumento (já concluído)
 
 1. instalar o projeto e rodar `tcc-pilot doctor`;
-2. exportar a chave somente no terminal;
-3. rodar `doctor --online` e preencher o ID real de Luna;
-4. criar o caso sintético e as imagens;
-5. validar a política de ferramentas e executar um tool probe descartável;
-6. confirmar que a custom tool foi realmente chamada;
-7. conferir tokens e custo do probe;
-8. executar o piloto sintético ponta a ponta (`A-pilot-e2e`, `analysis_inclusion=false`);
-9. reconciliar saldo no painel do Cursor (data/hora);
-10. selecionar e congelar os casos reais da amostra mínima (V/F, digests, oráculo sem IA);
-11. ~~criar tag `experiment-baseline-v1.0`~~ → **feito** (`docs/EXPERIMENT_BASELINE.md`);
-12. somente então executar A/rep1 experimental no primeiro caso real e parar;
-13. somente após revisar tokens/custo, avançar B–D / demais casos conforme orçamento e ordem congelada;
-14. enviar ao orientador `record.json`, testes gerados e protocolo — sem chave e sem transcrição bruta não sanitizada.
+2. tool-probe e piloto sintético (`A-pilot-e2e`, `analysis_inclusion=false`);
+3. reconciliar saldo no painel do Cursor;
+4. auditar e empacotar `real-case-01`…`03` offline (sem Luna);
+5. ~~criar tag `experiment-baseline-v1.0`~~ → **feito**.
 
-## Estado após o congelamento `experiment-baseline-v1.0`
+## Estado após `experiment-baseline-v1.0`
 
-Amostra metodológica real mínima (3 casos) congelada. Harness validado no piloto. Hipótese científica ainda **não** testada até A/rep1. Tokens sintéticos ~261k entram no orçamento operacional.
+| Campo | Valor |
+|-------|-------|
+| Amostra | `real-case-01`, `real-case-02`, `real-case-03` |
+| Unidades | 12 (3 × 4 × 1) |
+| `counts_toward_article_main_n30` | false |
+| `analysis_inclusion_for_experimental_units` | true |
+| Modelo | `luna` / `gpt-5.6-luna` |
+| Primeira unidade | `real-case-01` / A / rep 1 |
 
-## Marco para escolher os quatro casos reais
+Análise desta amostra: **descritiva/metodológica**, sem alegações estatísticas definitivas.
 
-Para cada candidato, preencher uma ficha de inclusão e provar, sem IA:
+## Próxima execução (única unidade autorizada agora)
 
-- imagem V constrói;
-- imagem F constrói;
-- oráculo humano falha em V e passa em F duas vezes;
-- suíte funcional passa;
-- runtime não precisa de rede;
-- licença e reconstrução são documentadas.
+1. Checkpoint local (git limpo, testes, hashes, imagens, oráculos) — sem Luna.
+2. `tcc-pilot plan --case real-case-01 --condition A --model luna --repetition 1`.
+3. Reconfirmar painel Cursor (UTC) e carregar `CURSOR_API_KEY` só no shell.
+4. `tcc-pilot run ... --confirm-spend` **somente** A/rep1.
+5. `tcc-pilot evaluate --latest`.
+6. **Parar** — não iniciar B/C/D nem outro caso até revisar custo/tokens/validade.
 
-O piloto começa somente quando quatro fichas forem aprovadas. Esses quatro casos ficam permanentemente fora dos trinta do experimento principal.
+Roteiro detalhado: `PROXIMOS_PASSOS_EXPERIMENTO_TCC` (orientador) alinhado a este baseline.
 
+## Amostra metodológica vs estudo principal
+
+A exigência histórica de “quatro fichas antes de iniciar” foi **superada** pelo baseline atual de **três** casos GO. Esses três casos são o piloto metodológico real (`counts_toward_article_main_n30=false`).
+
+Para o artigo principal (~30 casos), escolher com o orientador:
+
+- **Rota 1** — contribuição metodológica/exploratória com esta amostra; ou
+- **Rota 2** — ampliar amostra, poder/justificativa, **novo** baseline versionado.
+
+Não reclassificar silenciosamente os 12 jobs da v1.0 como amostra principal após ver os resultados.
