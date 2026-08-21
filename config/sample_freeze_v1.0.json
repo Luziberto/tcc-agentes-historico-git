@@ -71,22 +71,51 @@
     }
   ],
   "reserves_not_in_sample": [
-    {"project": "RestrictedPython", "cwe": "CWE-913", "cve": "CVE-2023-37271"},
-    {"project": "Werkzeug", "cwe": "CWE-20", "cve": "CVE-2023-23934"}
+    {
+      "project": "RestrictedPython",
+      "cwe": "CWE-913",
+      "cve": "CVE-2023-37271"
+    },
+    {
+      "project": "Werkzeug",
+      "cwe": "CWE-20",
+      "cve": "CVE-2023-23934"
+    }
   ],
   "excluded_from_sample": [
-    {"id": "toy-path-policy", "reason": "synthetic harness validation; CWE-22; counts_toward_article=false"}
+    {
+      "id": "toy-path-policy",
+      "reason": "synthetic harness validation; CWE-22; counts_toward_article=false"
+    }
   ],
   "design": {
     "factors": {
-      "context": ["snapshot", "history"],
-      "orchestration": ["single", "multi"]
+      "context": [
+        "snapshot",
+        "history"
+      ],
+      "orchestration": [
+        "single",
+        "multi"
+      ]
     },
     "conditions": {
-      "A": {"orchestration": "single", "context": "snapshot"},
-      "B": {"orchestration": "single", "context": "history"},
-      "C": {"orchestration": "multi", "context": "snapshot"},
-      "D": {"orchestration": "multi", "context": "history"}
+      "A": {
+        "orchestration": "single",
+        "context": "snapshot"
+      },
+      "B": {
+        "orchestration": "single",
+        "context": "history"
+      },
+      "C": {
+        "orchestration": "multi",
+        "context": "snapshot"
+      },
+      "D": {
+        "orchestration": "multi",
+        "context": "history"
+      }
     },
     "model": "luna",
     "model_id": "gpt-5.6-luna",
@@ -94,9 +123,33 @@
     "repetition_expansion_rule": "Increase only after A/rep1 cost review and explicit approval; never reuse pilot_repetition indices.",
     "counterbalancing": "latin_square_by_case",
     "execution_order": [
-      {"case_id": "real-case-01", "conditions": ["A", "B", "C", "D"]},
-      {"case_id": "real-case-02", "conditions": ["B", "C", "D", "A"]},
-      {"case_id": "real-case-03", "conditions": ["C", "D", "A", "B"]}
+      {
+        "case_id": "real-case-01",
+        "conditions": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "case_id": "real-case-02",
+        "conditions": [
+          "B",
+          "C",
+          "D",
+          "A"
+        ]
+      },
+      {
+        "case_id": "real-case-03",
+        "conditions": [
+          "C",
+          "D",
+          "A",
+          "B"
+        ]
+      }
     ],
     "seed": 20260820
   },
@@ -104,13 +157,13 @@
     "H_main": "Providing Git history reachable through V and/or distributing work across fixed specialist agents increases the rate of executable security regression tests versus a single agent with snapshot-only context.",
     "H_history": "History context (B,D) increases success odds versus snapshot (A,C), holding orchestration fixed.",
     "H_orchestration": "Multi-agent orchestration (C,D) increases success odds versus single-agent (A,B), holding context fixed.",
-    "H_interaction": "History×orchestration interaction may be non-null; estimate and report.",
+    "H_interaction": "History\u00d7orchestration interaction may be non-null; estimate and report.",
     "scope_note": "This minimal sample supports methodological calibration and first experimental cells; it is not powered for definitive article inference alone."
   },
   "metrics": {
     "primary": {
       "name": "success",
-      "definition": "1 iff collectable test; V assertion-fail ×2; F pass ×2; deterministic; no production edits; no version/hash/patch/network oracle cheats"
+      "definition": "1 iff collectable test; V assertion-fail \u00d72; F pass \u00d72; deterministic; no production edits; no version/hash/patch/network oracle cheats"
     },
     "secondary": [
       "time_to_test_seconds",
@@ -129,7 +182,7 @@
       "generated_test_loc",
       "modified_outside_tests"
     ],
-    "analysis_plan": "For this methodological sample: descriptive success rates by cell, cost/token distributions, harness failure taxonomy. Mixed-effects logistic (history, orchestration, interaction; random intercepts by case) reserved for larger sample; do not overclaim from n_cases=3 × reps=1."
+    "analysis_plan": "For this methodological sample: descriptive success rates by cell, cost/token distributions, harness failure taxonomy. Mixed-effects logistic (history, orchestration, interaction; random intercepts by case) reserved for larger sample; do not overclaim from n_cases=3 \u00d7 reps=1."
   },
   "limits": {
     "max_raw_cost_usd_per_job": 2.5,
@@ -153,7 +206,7 @@
     "cursor_included_pool_usd": 20,
     "cursor_pool_used_fraction_approx": 0.01,
     "cursor_pool_remaining_usd_approx": 19.8,
-    "panel_reconciled_at": "2026-08-21 (panel window 02:15–02:22)",
+    "panel_reconciled_at": "2026-08-21 (panel window 02:15\u201302:22)",
     "panel_model_label": "gpt-5.6-luna-medium",
     "panel_line_status": "Included",
     "synthetic_path_tokens_sdk_approx": 261063,
@@ -169,11 +222,10 @@
     "cursor_sdk": "1.0.28",
     "docker": "29.5.0",
     "evaluator": "tcc_pilot.evaluator",
-    "harness_commit": null,
-    "harness_commit_resolve": "git rev-parse experiment-baseline-v1.0^{}"
+    "harness_commit": "234b23b771a8d2c6ad39a630af910edbd4cb1e5e"
   },
   "exclusion_rules": [
-    "Harness/infrastructure failures excluded from A–D comparison (record classification).",
+    "Harness/infrastructure failures excluded from A\u2013D comparison (record classification).",
     "Synthetic toy-path-policy excluded from article and from this sample.",
     "Units with settled=false must not treat charged=0 as free.",
     "Do not count pilot_repetition or run_id rN as experimental_repetition.",
