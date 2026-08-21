@@ -2,7 +2,7 @@
 
 O orçamento é tratado como teto, não como meta de gasto. O SDK registra tokens e dois valores: custo bruto equivalente e valor efetivamente cobrado. Créditos incluídos no plano podem aparecer com cobrança zero; por isso ambos são preservados.
 
-**Não forçar igualdade SDK ↔ painel.** O SDK soma input+output+cache (e raciocínio como subset); o painel reflete a contabilização do serviço (Included / on-demand).
+**Não forçar igualdade SDK ↔ painel no total bruto.** Após a correção `input_plus_output`, o painel **Total Tokens** coincide com `service_total_tokens` do harness; `sdk_total_tokens` permanece maior porque recontabiliza cache. Política operacional atual: `docs/PANEL_RECONCILE_POLICY.md` (harness por job; painel no fechamento do caso).
 
 ## Etapas
 
@@ -30,6 +30,19 @@ Configuração: teto contábil US$ 35 + reserva US$ 6 (aspiracional). Pool **vis
 | Pós rc02-B | US$ 20 | **reconfirmar no painel** | **reconfirmar** |
 
 Reserva obrigatória US$ 6 permanece.
+
+## Emenda operacional (pós real-case-01)
+
+Calibração: 4 jobs × 4 fases (16) com match exato harness ↔ painel. A partir do real-case-02:
+
+| Momento | Ação |
+|---------|------|
+| Por job | Tokens científicos = **harness** (não exigir linhas do painel) |
+| Início/fim de cada caso | Snapshot do **% / residual** do pool no painel |
+| Fim de cada caso | Uma reconciliação/export do painel (opcional CSV) |
+| Imediato | Só se anomalia (stop, Max Mode, não-Included, mudança de modelo, accounting inválido) |
+
+Detalhe: `docs/PANEL_RECONCILE_POLICY.md`.
 
 ## A-exp-001 — orçamento vs protocolo
 
