@@ -198,3 +198,16 @@
 - model_calls: 0
 - First authorized unit: real-case-01 / A / luna / experimental_repetition=1 (not executed at freeze)
 - Stop after that unit for cost review
+
+## pre-A-checkpoint-001
+
+- Baseline used: `experiment-baseline-v1.0` (`6daa06e`)
+- Working tree: clean after NEXT_STEPS doc commit `df8d83d` (+ plan CLI display patch pending commit)
+- Tests: 15/15 passed
+- prompts_sha256: c0127406… (match)
+- Package hashes: 3/3 match freeze
+- Docker image Ids: 6/6 match freeze
+- oracles.json: mode 600, gitignored, not in ls-files; mirrors present
+- `tcc-pilot plan` A/rep1: real-case-01, single+snapshot, luna, no model call
+- model_calls: 0
+- A/rep1 run: **not executed** (await panel reconcile + explicit --confirm-spend)
