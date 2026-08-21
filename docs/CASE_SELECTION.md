@@ -131,12 +131,49 @@ Saldo inicial reconciliado. Empacotar `real-case-01` pode seguir. **Não** criar
 
 ## Pré-seleção atual
 
-Candidatos ainda **não** foram escolhidos. Próximos passos operacionais:
+Candidatos levantados em **2026-08-21** a partir de Vul4Py (`https://github.com/tabudz/vul4py`, `dataset/vul4py.csv`), com `V = parent(F)` via API do GitHub. **Ainda não auditados** (oráculo ×2 / digests / Docker). Nenhum congelado como `real-case-01`.
 
-1. registrar saldo atual no bloco acima;
-2. listar 3–5 candidatos Vul4Py/SEC-bench com CWE **diferente** de path traversal;
-3. auditar um deles como `real-case-01` (oráculo ×2, digests, manifesto);
-4. usar esse pacote como **modelo de empacotamento**;
-5. só depois congelar a amostra completa e a tag `experiment-baseline-v1.0`.
+Fonte complementar SEC-bench permanece secundária aqui: o corpus verificado público é predominantemente **C/C++ com sanitizers**, enquanto o piloto exige Python + teste comportamental.
+
+### Critérios usados neste levantamento
+
+- público + licença aberta;
+- `fix_commit` canônico Vul4Py e `V` = primeiro pai de `F`;
+- CWE **≠** path traversal (CWE-22);
+- evitar ReDoS/DoS só por limiar de tempo (CWE-400/770 fracos);
+- preferir bibliotecas menores (menor custo de contexto);
+- execução isolável sem rede na hipótese de teste unitário.
+
+### Shortlist recomendada (priorizada para `real-case-01`)
+
+| Prioridade | ID | CWE | Projeto | Por que encaixa | V (full) | F (full) | Atenção |
+|---|---|---|---|---|---|---|---|
+| 1 | CVE-2022-29217 | CWE-327 | [jpadilla/pyjwt](https://github.com/jpadilla/pyjwt) MIT | Lib pequena; falha criptográfica determinística (algoritmo/chave); ótimo modelo de empacotamento | `24b29adfebcb4f057a3cef5aaf35653bc0c1c8cc` | `9c528670c455b8d948aff95ed50e22940d1ad3fc` | Confirmar que o oráculo Vul4Py não depende de rede |
+| 2 | CVE-2018-7753 | CWE-79 (URI/XSS) | [mozilla/bleach](https://github.com/mozilla/bleach) | Sanitização HTML; teste de string determinístico; repo pequeno | `e7f83b82b023e4956f99e9316fc7a621f6f507af` | `c5df5789ec3471a31311f42c2d19fc2cf21b35ef` | Validar CWE oficial; evitar confundir com path issues |
+| 3 | CVE-2023-37271 | CWE-913 | [zopefoundation/RestrictedPython](https://github.com/zopefoundation/RestrictedPython) | Escape de sandbox; propriedade de segurança clara | `b82d5821d1669ff56b4264c39b01e658a62875e9` | `c8eca66ae49081f0016d2e1f094c3d72095ef531` | Ambiente de execução RestrictedPython pode ser mais delicado |
+| 4 | CVE-2024-42353 | CWE-601 | [Pylons/webob](https://github.com/Pylons/webob) | Open redirect; asserção de Location determinística | `7bf29f1f9a0e90e1fee3cc4110c1a37d942101f2` | `f689bcf4f0a1f64f1735b1d5069aef5be6974b5b` | Licença GitHub API = null — conferir LICENSE no tree |
+| 5 | CVE-2023-23934 | CWE-20 | [pallets/werkzeug](https://github.com/pallets/werkzeug) BSD-3-Clause | Cookies/`__Host-` bypass; parsing determinístico | `7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5` | `cf275f42acad1b5950c50ffe8ef58fe62cdce028` | Repo maior → mais tokens de contexto |
+
+### Reserva (úteis, porém piores para o *primeiro* caso)
+
+| ID | CWE | Projeto | Motivo de adiar |
+|---|---|---|---|
+| CVE-2024-22195 | CWE-79 | pallets/jinja | Bom, mas Jinja é maior que PyJWT/Bleach |
+| CVE-2023-32681 | CWE-200 | psf/requests | Clássico e determinístico; contexto/histórico maiores |
+| CVE-2025-24359 | CWE-134 | lmfit/asteval | Escape via format string; validar isolamento |
+| CVE-2024-35195 | CWE-670 | psf/requests | Semântica de `verify=False`; cuidado com falsos positivos |
+
+### Explicitamente fora deste shortlist
+
+- qualquer CWE-22 / path traversal / path confinement;
+- DoS/ReDoS predominantemente temporais (ex.: vários CWE-400/770 de multipart/cookie flood);
+- casos que exigem clone remoto, fuzzers ou sanitizers nativos C/C++ (perfil SEC-bench).
+
+### Próximo passo operacional
+
+1. Escolher **um** da prioridade 1–3 (recomendação: **CVE-2022-29217 / PyJWT**).
+2. Baixar artefatos Vul4Py do ID e reproduzir oráculo **sem IA** (exploit falha em V ×2 / passa em F ×2; suíte funcional).
+3. Materializar imagens Docker + digests e preencher a ficha `real-case-01`.
+4. Só então usar o pacote como modelo e expandir a amostra — **sem** Luna / **sem** A/rep1.
 
 Não “travar” CVEs somente por parecerem simples no advisory. Execute o par de oráculos na máquina do pesquisador antes de escrever `cases/private/oracles.json`.
