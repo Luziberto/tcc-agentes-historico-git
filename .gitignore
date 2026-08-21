@@ -18,9 +18,8 @@ cases/private/oracles.json
 upstream/
 workspaces/
 images/
-artifacts/model_catalog.json
-artifacts/tool-probe-*.json
-artifacts/real-case-*-audit/
+# Local operational dumps (panel logs, catalog, audit trees, run consoles)
+artifacts/
 
 # Resultados brutos podem conter código e transcrições
 results/raw/
