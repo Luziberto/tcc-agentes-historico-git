@@ -534,3 +534,11 @@ Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
 - `model_params` pinned; package hash `bb261202…` verified
 - result_dir sha256 `2decc23d06423bc0e00e91a11da89e606a485b9e01eeec5681ee2a06da4aab1b`
 - **STOP:** C not started. Await panel reconcile.
+
+## ops-panel-policy-001
+
+- Operational amendment only (not experimental): after real-case-01 A–D exact panel↔harness match on 16 phases, adopt harness as scientific token source per job
+- Panel: pool snapshot before/after each case; case-end reconcile; immediate reconcile only on anomaly
+- Doc: `docs/PANEL_RECONCILE_POLICY.md`
+- model_calls: 0
+- real-case-02 B already counted under harness; detailed panel for B deferred to case-02 close unless anomaly

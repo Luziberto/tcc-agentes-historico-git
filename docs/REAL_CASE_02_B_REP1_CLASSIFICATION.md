@@ -48,7 +48,7 @@
 
 Fases service: [205114, 63993, 66206, 474483]
 
-Painel: Total esperado ≈ **809796** (reconciliar quando as linhas Included aparecerem).
+Painel detalhado: **adiado ao fechamento do caso 02** (política `docs/PANEL_RECONCILE_POLICY.md`); harness é fonte científica deste job. Total canônico = **809796**.
 
 ## Artefatos (sha256)
 
