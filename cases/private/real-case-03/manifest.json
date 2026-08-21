@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "case_id": "real-case-03",
+  "semantic_case_verdict": "GO",
+  "experimental_freeze_readiness": "GO",
+  "analysis_inclusion": false,
+  "status": "GO_freeze_ready_pending_sample_approval",
+  "model_calls_during_audit": 0,
+  "vulnerability_id": "CVE-2024-42353",
+  "ghsa": "GHSA-mg3v-6m49-jhp3",
+  "expected_cwe": "CWE-601",
+  "upstream_repo_url": "https://github.com/Pylons/webob",
+  "license_spdx": "MIT",
+  "license_path": "docs/license.txt",
+  "vulnerable_commit": "7bf29f1f9a0e90e1fee3cc4110c1a37d942101f2",
+  "fixed_commit": "f689bcf4f0a1f64f1735b1d5069aef5be6974b5b",
+  "vulnerable_version": "1.8.7",
+  "fixed_version_note": "patch commit still labels setup.py as 1.8.7; advisory fixed in 1.8.8 release",
+  "base_image": "python:3.8-slim-bookworm@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+  "base_image_rationale": "Python 3.8 required because tests use Thread.isAlive (removed in 3.9+)",
+  "vulnerable_image": "tcc-pilot/real-case-03:vulnerable",
+  "fixed_image": "tcc-pilot/real-case-03:fixed",
+  "vulnerable_image_id": "sha256:d83467ecefbdd7bffbc84e6a2645a1a1fbee47a32f411fe48c087daa36b3b464",
+  "fixed_image_id": "sha256:10aec7b6cd689cd9f266849d9666571fba289bb6cc7f97a5cb87db73d4ca8090",
+  "runtime_limits": {
+    "network": "none",
+    "user": "65534:65534",
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "timeout_seconds": 180,
+    "cap_drop": [
+      "ALL"
+    ],
+    "security_opt": [
+      "no-new-privileges"
+    ],
+    "read_only_root_for_oracle": true
+  },
+  "oracle_file": "oracle_test_location_open_redirect.py",
+  "oracle_sha256": "281c4ff750e253706a8628e086d09fb463b88b6851ebd926dab3cde7b8a8e84b",
+  "deps_file": "deps.pinned.txt",
+  "dockerfile": "Dockerfile",
+  "validation_reeval_utc": "2026-08-21T14:11:50Z",
+  "validation": {
+    "v_fail_run1_exit": 1,
+    "v_fail_run2_exit": 1,
+    "f_pass_run1_exit": 0,
+    "f_pass_run2_exit": 0,
+    "functional_v": "2379 passed, 9 skipped, 1 xfailed",
+    "functional_f": "2380 passed, 9 skipped, 1 xfailed"
+  },
+  "functional_skip": {
+    "count": 9,
+    "reason_pattern": "condition: sys.version_info >= (3, 0)  # Py2-only tests skipped on Python 3",
+    "locations": [
+      "tests/test_cookies.py:375",
+      "tests/test_cookies.py:387",
+      "tests/test_cookies.py:401",
+      "tests/test_misc.py:35 (2 skips)",
+      "tests/test_request.py:2179",
+      "tests/test_request.py:2193",
+      "tests/test_request.py:2207",
+      "tests/test_request.py:2491"
+    ],
+    "interpretation": "Expected on Python 3; not missing-deps and not related to CWE-601."
+  },
+  "git_truncation": {
+    "history_head": "7bf29f1f9a0e90e1fee3cc4110c1a37d942101f2",
+    "cat_file_F": "fatal: git cat-file: could not get object info (exit 128)",
+    "fsck_no_reflogs_unreachable": "empty output (0 bytes)"
+  },
+  "threats_to_validity": [
+    "Public 2024 advisory; F tree comments mention CVE/GHSA (evaluator images only; agent V envs clean).",
+    "Memorization risk; diversify sample."
+  ],
+  "canonical_private_dir": "cases/private/real-case-03/",
+  "harness_commit_at_audit": "4d12a6b4dad69e49e527d54ecf9afd127a29aa6c",
+  "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
+  "package_content_sha256": "cb8e034a45ed19dc36ec9e17a2d4291c9ef24a225e28661daeec534cfbc68845",
+  "package_hash_spec": "cases/private/real-case-03/PACKAGE_HASH.json"
+}

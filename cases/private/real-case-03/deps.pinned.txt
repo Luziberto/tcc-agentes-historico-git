@@ -1,0 +1,8 @@
+# Pinned dependency set used when building real-case-03 images.
+# The project itself is installed from the V or F tree (`pip install .`).
+# WebOb 1.8.7 has no required runtime third-party deps beyond the stdlib.
+# Runtime base: python:3.8-slim-bookworm@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f
+pip==24.2
+setuptools==75.1.0
+wheel==0.44.0
+pytest==8.3.3

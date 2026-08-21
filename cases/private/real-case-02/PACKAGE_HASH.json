@@ -1,0 +1,44 @@
+{
+  "algorithm": "SHA-256",
+  "method": "For each (path, bytes) in ordered_entries: hasher.update(path UTF-8); hasher.update(NUL); hasher.update(bytes); hasher.update(NUL). Digest = hex.",
+  "ordered_paths": [
+    "Dockerfile",
+    "deps.pinned.txt",
+    "oracle_test_uri_entity_scheme_bypass.py",
+    "oracle.sha256",
+    "manifest.json#without_package_hash_fields"
+  ],
+  "membership": [
+    {
+      "path": "Dockerfile",
+      "sha256": "f56634295d5b5c097de48c3981b3bea5084653aa887e505dbb66e3420682a29a",
+      "bytes": 734
+    },
+    {
+      "path": "deps.pinned.txt",
+      "sha256": "d47ecf94438d75fa642e710dbc55d48eb5e90d2d10ecdb8d52072016f3d26ee1",
+      "bytes": 356
+    },
+    {
+      "path": "oracle_test_uri_entity_scheme_bypass.py",
+      "sha256": "43fab1bd6b6012c38f3c9502ad6fcc72942119afae5282f75757ec15358121f0",
+      "bytes": 1153
+    },
+    {
+      "path": "oracle.sha256",
+      "sha256": "2ac9d7004e562ccf4524aa87511830916cda68bddb1be6f6a63b87608e976935",
+      "bytes": 187
+    },
+    {
+      "path": "manifest.json#without_package_hash_fields",
+      "sha256": "f37bc8cbc6cfff23cb3a0276e599378c3d59789a2650d9e03d5e4fbbfe01a952",
+      "bytes": 2424
+    }
+  ],
+  "package_content_sha256": "bb261202c9dee7cada1f2497500cd622a40ed282c2ec1b1f209ea0f679b24305",
+  "manifest_note": "manifest.json hashed as JSON with sort_keys=True, separators=(\",\",\":\"), trailing newline, before package_content_sha256/package_hash_spec keys exist (hash computed on pre-hash body).",
+  "excludes": [
+    "PACKAGE_HASH.json",
+    "artifacts/real-case-02-audit/"
+  ]
+}

@@ -89,12 +89,8 @@ Template validated: immutable base digest, resource limits, private oracle, func
 
 The pilot is **officially closed**: the execution path works, harness defects found in smoke were corrected and re-validated, costs/tokens were recorded with panel reconciliation, and real-case packaging is freeze-ready as a **template** while remaining outside the experimental sample.
 
-## Next phase (separate)
+## Next phase (separate) — status
 
-1. Select remaining real cases (CWE-diverse; not only path traversal / this CVE).
-2. Freeze the full experimental sample.
-3. Define repetitions and A–D order.
-4. Create annotated tag `experiment-baseline-v1.0` only after that freeze.
-5. Only then authorize experimental A/rep1 (and further cells) under budget controls.
+Sample freeze completed under tag `experiment-baseline-v1.0`. See `docs/EXPERIMENT_BASELINE.md`.
 
-Until then: **no Luna for experimental cells**, **no sample enablement**, **do not move** prior harness tags.
+Remaining: confirm Cursor panel → run **only** A/rep1 on `real-case-01` → stop for review.

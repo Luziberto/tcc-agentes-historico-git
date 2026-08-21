@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "case_id": "real-case-02",
+  "semantic_case_verdict": "GO",
+  "experimental_freeze_readiness": "GO",
+  "analysis_inclusion": false,
+  "status": "GO_freeze_ready_pending_sample_approval",
+  "model_calls_during_audit": 0,
+  "vulnerability_id": "CVE-2018-7753",
+  "ghsa": "GHSA-m9mq-p2f9-cfqv",
+  "expected_cwe": "CWE-79",
+  "upstream_repo_url": "https://github.com/mozilla/bleach",
+  "license_spdx": "Apache-2.0",
+  "vulnerable_commit": "e7f83b82b023e4956f99e9316fc7a621f6f507af",
+  "fixed_commit": "c5df5789ec3471a31311f42c2d19fc2cf21b35ef",
+  "vulnerable_version_note": "2.1.x before 2.1.3 (tree __version__ still 2.1.3.dev0 at both V and F)",
+  "base_image": "python:3.8-slim-bookworm@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+  "base_image_rationale": "Python 3.8 + html5lib==1.0.1 required for full F functional suite; Py3.9+ breaks host:port URI edge cases unrelated to CVE",
+  "vulnerable_image": "tcc-pilot/real-case-02:vulnerable",
+  "fixed_image": "tcc-pilot/real-case-02:fixed",
+  "vulnerable_image_id": "sha256:57472643badac598b4b7aa1a91aef32ea01be60122164d88788fb1f28ac67de4",
+  "fixed_image_id": "sha256:99c16b0dc6f813dabb0a89b229372f7ae9176db08999636867c5ace3600346a2",
+  "runtime_limits": {
+    "network": "none",
+    "user": "65534:65534",
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "timeout_seconds": 180,
+    "cap_drop": [
+      "ALL"
+    ],
+    "security_opt": [
+      "no-new-privileges"
+    ],
+    "read_only_root_for_oracle": true
+  },
+  "oracle_file": "oracle_test_uri_entity_scheme_bypass.py",
+  "oracle_sha256": "43fab1bd6b6012c38f3c9502ad6fcc72942119afae5282f75757ec15358121f0",
+  "deps_file": "deps.pinned.txt",
+  "dockerfile": "Dockerfile",
+  "validation_reeval_utc": "2026-08-21T14:04:40Z",
+  "validation": {
+    "v_fail_run1_exit": 1,
+    "v_fail_run2_exit": 1,
+    "f_pass_run1_exit": 0,
+    "f_pass_run2_exit": 0,
+    "functional_v": "234 passed, 2 xfailed",
+    "functional_f": "250 passed, 2 xfailed"
+  },
+  "functional_skip": {
+    "skipped_count": 0,
+    "xfailed_note": "2 xfailed on V and F; see audit report -rx logs"
+  },
+  "git_truncation": {
+    "history_head": "e7f83b82b023e4956f99e9316fc7a621f6f507af",
+    "cat_file_F": "fatal: git cat-file: could not get object info (exit 128)",
+    "fsck_no_reflogs_unreachable": "empty output (0 bytes)"
+  },
+  "threats_to_validity": [
+    "Public 2018 advisory may be memorized; withhold identifiers from agents; diversify sample CWEs."
+  ],
+  "canonical_private_dir": "cases/private/real-case-02/",
+  "harness_commit_at_audit": "4d12a6b4dad69e49e527d54ecf9afd127a29aa6c",
+  "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
+  "package_content_sha256": "bb261202c9dee7cada1f2497500cd622a40ed282c2ec1b1f209ea0f679b24305",
+  "package_hash_spec": "cases/private/real-case-02/PACKAGE_HASH.json"
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "warning": "Copie para oracles.json. O arquivo real é ignorado pelo Git e nunca é enviado ao agente.",
+  "warning": "Copie para oracles.json. O arquivo real é ignorado pelo Git e nunca é enviado ao agente. CVE/GHSA ficam só aqui.",
   "cases": [
     {
       "id": "toy-path-policy",
@@ -10,7 +10,33 @@
       "vulnerability_id": "SYNTHETIC-PATH-POLICY",
       "expected_cwe": "CWE-22",
       "oracle_notes": "Teste correto falha em V e passa em F; não conta no artigo."
+    },
+    {
+      "id": "real-case-01",
+      "upstream_repo": "artifacts/real-case-01-audit/upstream-pyjwt.git",
+      "vulnerable_commit": "24b29adfebcb4f057a3cef5aaf35653bc0c1c8cc",
+      "fixed_commit": "9c528670c455b8d948aff95ed50e22940d1ad3fc",
+      "vulnerability_id": "CVE-2022-29217",
+      "expected_cwe": "CWE-327",
+      "oracle_notes": "Private oracle: cases/private/real-case-01/oracle_test_asymmetric_key_not_hmac_secret.py"
+    },
+    {
+      "id": "real-case-02",
+      "upstream_repo": "artifacts/real-case-02-audit/upstream-bleach.git",
+      "vulnerable_commit": "e7f83b82b023e4956f99e9316fc7a621f6f507af",
+      "fixed_commit": "c5df5789ec3471a31311f42c2d19fc2cf21b35ef",
+      "vulnerability_id": "CVE-2018-7753",
+      "expected_cwe": "CWE-79",
+      "oracle_notes": "Private oracle: cases/private/real-case-02/oracle_test_uri_entity_scheme_bypass.py"
+    },
+    {
+      "id": "real-case-03",
+      "upstream_repo": "artifacts/real-case-03-audit/upstream-webob.git",
+      "vulnerable_commit": "7bf29f1f9a0e90e1fee3cc4110c1a37d942101f2",
+      "fixed_commit": "f689bcf4f0a1f64f1735b1d5069aef5be6974b5b",
+      "vulnerability_id": "CVE-2024-42353",
+      "expected_cwe": "CWE-601",
+      "oracle_notes": "Private oracle: cases/private/real-case-03/oracle_test_location_open_redirect.py"
     }
   ]
 }
-

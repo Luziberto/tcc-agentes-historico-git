@@ -141,5 +141,60 @@
 - `real_case_01_freeze_readiness`: GO
 - `experimental_sample_frozen`: false
 - Summary: `docs/PILOT_SUMMARY.md`
-- Tag: `pilot-complete-v1.0` (does not move prior harness tags)
+- Tag: `pilot-complete-v1.0` (**immutable**; does not move prior harness tags)
 - Next phase (separate): remaining cases → full sample freeze → A–D order/reps → `experiment-baseline-v1.0`
+
+## real-case-02-audit-001
+
+- Candidate: CVE-2018-7753 / Bleach
+- Opaque id: real-case-02
+- expected_cwe: CWE-79
+- semantic_case_verdict: **GO**
+- experimental_freeze_readiness: **GO**
+- analysis_inclusion: false
+- model_calls: 0
+- V: `e7f83b82b023e4956f99e9316fc7a621f6f507af`
+- F: `c5df5789ec3471a31311f42c2d19fc2cf21b35ef` (`V = F^1`, merge commit)
+- Base: `python:3.8-slim-bookworm@sha256:1d52838a…` + `html5lib==1.0.1`
+- deps.pinned exact: `six==1.16.0`, `webencodings==0.5.1` (confirmed; no follow-up action)
+- Oracle: V fail×2 (exit 1), F pass×2 (exit 0); URI entity scheme bypass
+- Functional: V 234 passed / 2 xfailed; F 250 passed / 2 xfailed; 0 skipped
+- Leakage: snapshot/history clean; `cat-file` F fail; `fsck --unreachable` empty
+- Canonical: `cases/private/real-case-02/`; `package_content_sha256=bb261202…`
+- Report: `docs/REAL_CASE_02_AUDIT.md`
+- Stop: no Luna / no A/rep1; PyJWT not re-run; sample still unfrozen
+
+## real-case-03-audit-001
+
+- Candidate: CVE-2024-42353 / WebOb
+- Opaque id: real-case-03
+- expected_cwe: CWE-601
+- semantic_case_verdict: **GO**
+- experimental_freeze_readiness: **GO**
+- analysis_inclusion: false
+- model_calls: 0
+- V: `7bf29f1f9a0e90e1fee3cc4110c1a37d942101f2`
+- F: `f689bcf4f0a1f64f1735b1d5069aef5be6974b5b` (`V = F^1`)
+- Base: `python:3.8-slim-bookworm@sha256:1d52838a…` (Thread.isAlive suite compatibility)
+- Oracle: V fail×2 (exit 1), F pass×2 (exit 0); `//` Location hostname stay on localhost
+- Functional: V 2379 passed / 9 skipped / 1 xfailed; F 2380 passed / 9 skipped / 1 xfailed (skips = Py2-only)
+- Leakage: agent V envs clean; F evaluator tree comments name CVE/GHSA; `fsck --unreachable` empty
+- Canonical: `cases/private/real-case-03/`; `package_content_sha256=cb8e034a…`
+- Report: `docs/REAL_CASE_03_AUDIT.md`
+- Minimal sample packaging: **3× GO**; `experimental_sample_frozen=false`
+- Next phase: sample freeze docs → reps/A–D order → budget reconcile → `experiment-baseline-v1.0` (no Luna until then)
+
+## experiment-baseline-001
+
+- Tag: `experiment-baseline-v1.0`
+- `experimental_sample_frozen`: true
+- Sample: real-case-01, real-case-02, real-case-03 (methodological-real-min-v1)
+- `experimental_repetitions`: 1
+- Order: Latin square A–D by case (see `config/sample_freeze_v1.0.json`)
+- Limits: max_raw_cost_usd_per_job=2.5; max_total_tokens_per_job=250000; docker as experiment.json
+- Hypotheses/metrics: pre-registered in freeze file + `docs/EXPERIMENT_BASELINE.md`
+- Budget: panel ~US$20 included / ~1% used; reconfirm before A/rep1
+- `prompts_sha256`: c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c
+- model_calls: 0
+- First authorized unit: real-case-01 / A / luna / experimental_repetition=1 (not executed at freeze)
+- Stop after that unit for cost review
