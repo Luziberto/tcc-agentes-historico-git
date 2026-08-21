@@ -231,10 +231,9 @@
     "cursor_sdk": "1.0.28",
     "docker": "29.5.0",
     "evaluator": "tcc_pilot.evaluator",
-    "harness_commit": null,
+    "harness_commit": "b74758d84956cd158cbabb1253007d7df3daa6f6",
     "sample_freeze": "config/sample_freeze_v1.2.json",
-    "pilot_harness_tag": "pilot-harness-v0.4",
-    "harness_commit_resolve": "git rev-parse experiment-baseline-v1.2^{}"
+    "pilot_harness_tag": "pilot-harness-v0.4"
   },
   "exclusion_rules": [
     "Harness/infrastructure failures excluded from A\u2013D comparison (record classification).",
