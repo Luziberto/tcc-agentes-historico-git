@@ -177,4 +177,6 @@ Fonte complementar SEC-bench permanece secundária aqui: o corpus verificado pú
 4. Empacotar demais casos reais (CWE diversificados); **não** iniciar Luna/A/rep1.
 5. Só depois congelar a amostra completa e a tag `experiment-baseline-v1.0`.
 
-Estado do candidato #1: `GO_pending_sample_freeze` (`analysis_inclusion=false`, `enabled=false`).
+Estado do candidato #1: `semantic_case_verdict=GO`, `experimental_freeze_readiness=GO`, `analysis_inclusion=false`, `enabled=false` (pacote pronto; amostra completa ainda não congelada).
+
+Piloto formal: **encerrado** (`docs/PILOT_SUMMARY.md`, tag `pilot-complete-v1.0`). `experimental_sample_frozen=false`.

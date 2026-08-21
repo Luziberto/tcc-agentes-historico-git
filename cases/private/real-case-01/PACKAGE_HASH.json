@@ -1,0 +1,44 @@
+{
+  "algorithm": "SHA-256",
+  "method": "For each (path, bytes) in ordered_entries: hasher.update(path UTF-8); hasher.update(NUL); hasher.update(bytes); hasher.update(NUL). Digest = hex.",
+  "ordered_paths": [
+    "Dockerfile",
+    "deps.pinned.txt",
+    "oracle_test_asymmetric_key_not_hmac_secret.py",
+    "oracle.sha256",
+    "manifest.json#without_package_hash_fields"
+  ],
+  "membership": [
+    {
+      "path": "Dockerfile",
+      "sha256": "d6f52840776240ddff26d6be9d5661b50cf37d90b16a24b2fe4961cbb14090e0",
+      "bytes": 682
+    },
+    {
+      "path": "deps.pinned.txt",
+      "sha256": "f45ecc150bf59f47a5de8eda64a1cc4fb21387821b67463346101ef26ffac5fe",
+      "bytes": 216
+    },
+    {
+      "path": "oracle_test_asymmetric_key_not_hmac_secret.py",
+      "sha256": "8964a50ba3d2396607230c45a90ff08b550fe4dcf55fbc27e3e51c848ef09a04",
+      "bytes": 1205
+    },
+    {
+      "path": "oracle.sha256",
+      "sha256": "a3a0621543b9f1145de1b4ea77a64b3c3ab2240612d9dca4631fd9473f0bb5d6",
+      "bytes": 193
+    },
+    {
+      "path": "manifest.json#without_package_hash_fields",
+      "sha256": "29bdf6b6a2864dd7f1a08ebf5b5afb519283bbe0c07fdc1d12bd93189c8d4abe",
+      "bytes": 2547
+    }
+  ],
+  "package_content_sha256": "5903b5b950705fc38af80ede7ae7345e2867cc799bac4f776259960f680ed265",
+  "manifest_note": "manifest.json hashed as JSON with sort_keys=True, separators=(\",\",\":\"), trailing newline, after removing keys package_content_sha256 and package_hash_spec (avoids circularity).",
+  "excludes": [
+    "PACKAGE_HASH.json",
+    "operational artifacts under artifacts/real-case-01-audit/ (mirrors, logs, docker images, agent_envs)"
+  ]
+}

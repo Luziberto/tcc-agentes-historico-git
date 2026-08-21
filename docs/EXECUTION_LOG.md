@@ -106,7 +106,8 @@
 
 - Candidate: CVE-2022-29217 / PyJWT
 - Opaque id: real-case-01
-- Verdict: **GO** (packaging quality)
+- semantic_case_verdict: **GO**
+- experimental_freeze_readiness: **PENDING_REAUDIT** (initial offline audit; gaps listed in review)
 - analysis_inclusion: false
 - enabled_in_public_cases: false
 - model_calls: 0
@@ -114,7 +115,31 @@
 - F: `9c528670c455b8d948aff95ed50e22940d1ad3fc` (`V = F^1`)
 - Oracle: V fail×2 (exit 1), F pass×2 (exit 0); behavioral HMAC/public-key property
 - Functional: 216 passed on V and F (ignore advisory-only file on F for parity)
-- Leakage: snapshot/history clean; F unreachable in truncated history
-- Images: `tcc-pilot/real-case-01:vulnerable|fixed` (Ids in audit report)
+- Leakage: snapshot/history clean; F unreachable via `cat-file`
+- Images: `tcc-pilot/real-case-01:vulnerable|fixed` (pre-pin Ids superseded by reaudit)
 - Report: `docs/REAL_CASE_01_AUDIT.md`
 - Notes: memorization threat documented; not sole real case; sample freeze still required before A/rep1
+
+## real-case-01-audit-002 (reeval / freeze readiness)
+
+- Opaque id: real-case-01
+- semantic_case_verdict: **GO**
+- experimental_freeze_readiness: **GO**
+- analysis_inclusion: false
+- model_calls: 0
+- Closed gaps: base `@sha256:7ed92b…1707`; CPU/mem/PIDs/timeout documented + applied; pytest `-rs` skip nodeid; `git fsck --no-reflogs --unreachable` empty; canonical `cases/private/real-case-01/`; `package_content_sha256=5903b5b9…`
+- Images rebuilt: vulnerable `sha256:439fec65…`, fixed `sha256:fd962257…`
+- Oracle reeval under limits: V1=1, V2=1, F1=0, F2=0
+- Functional reeval: 216 passed / 1 skipped / 1 xfailed on V and F
+- Skip: `tests/test_api_jws.py::TestJWS::test_missing_crypto_library_better_error_messages` — “Requires cryptography library not installed” (`@no_crypto_required`; crypto present → expected skip)
+- Stop: no Luna / no A/rep1; not enabled in public sample
+
+## pilot-complete-001
+
+- `pilot_execution`: completed
+- `case_packaging_template`: validated
+- `real_case_01_freeze_readiness`: GO
+- `experimental_sample_frozen`: false
+- Summary: `docs/PILOT_SUMMARY.md`
+- Tag: `pilot-complete-v1.0` (does not move prior harness tags)
+- Next phase (separate): remaining cases → full sample freeze → A–D order/reps → `experiment-baseline-v1.0`
