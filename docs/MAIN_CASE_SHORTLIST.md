@@ -17,12 +17,12 @@ As 12 unidades metodológicas **não** entram nas 180.
 
 ## Shortlist (15 projetos distintos)
 
-Slots 02–15: `PENDING` / `NOGO`. Slot 01: pacote GO; ainda fora do freeze da amostra.
+Slots 03–15: `PENDING` / `NOGO`. Slot 01: pacote GO; slot 02: **NO-GO** por oráculo não compatível; amostra ainda fora do freeze.
 
 | Slot | Projeto | CVE | Repo | Fix (Vul4Py) |
 |------|---------|-----|------|----------------|
 | 01 | urllib3 | CVE-2021-28363 | urllib3/urllib3 | `8d65ea1ecf6e2cdc27d42124e587c1b83a3118b0` |
-| 02 | sqlparse | CVE-2021-32839 | andialbrecht/sqlparse | `8238a9e450ed1524e40cb3a8b0b3c00606903aeb` |
+| 02 | sqlparse | CVE-2021-32839 | andialbrecht/sqlparse | `8238a9e450ed1524e40cb3a8b0b3c00606903aeb` | **NO-GO** (`docs/MAIN_CASE_02_AUDIT.md`) |
 | 03 | GitPython | CVE-2022-24439 | gitpython-developers/GitPython | `2625ed9fc074091c531c27ffcba7902771130261` |
 | 04 | jwcrypto | CVE-2022-3102 | latchset/jwcrypto | `f4e912f83cb578e2cd47f8a9398bf15f680bf558` |
 | 05 | Werkzeug | CVE-2023-23934 | pallets/werkzeug | `cf275f42acad1b5950c50ffe8ef58fe62cdce028` |
