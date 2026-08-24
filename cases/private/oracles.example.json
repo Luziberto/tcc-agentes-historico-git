@@ -118,6 +118,15 @@
       "vulnerability_id": "CVE-2023-29483",
       "expected_cwe": "CWE-400",
       "oracle_notes": "Private oracle: cases/private/main-case-15/test_udp_mismatched_response_ignored.py"
+    },
+    {
+      "id": "main-case-13",
+      "upstream_repo": "artifacts/main-case-13-audit/repo",
+      "vulnerable_commit": "94036d0324d09cd6a4eb5e2a5707062c1e409cd1",
+      "fixed_commit": "fdffddb31fd2b46344dfa317531ff155e7999f77",
+      "vulnerability_id": "CVE-2022-24065",
+      "expected_cwe": "CWE-78",
+      "oracle_notes": "Private oracle: cases/private/main-case-13/test_hg_checkout_option_injection_sanitized.py"
     }
   ]
 }
