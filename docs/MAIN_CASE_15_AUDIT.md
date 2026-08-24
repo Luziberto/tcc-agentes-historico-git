@@ -6,12 +6,12 @@
 - **Classificação CWE:** `CWE-696` (Incorrect Behavior Order - TuDoor Mechanism UDP Response Abort)
 - **Licença do Projeto:** ISC (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F e Genealogia Detalhada
 - **Commit Vulnerável (V):** `f9a7c3f6410d7e3a4bd78cb0ca20c150e003d11a` (versão 2.5.0 / dev).
 - **Commit Corrigido (F):** `f66e25b5f549acf66d1fb6ead13eb3cff7d09af3` (PR #1044 "Address DoS via the Tudoor mechanism (CVE-2023-29483)").
-- **Relação Genealógica:** `V = F^1` (pai direto no histórico oficial). Lançado oficialmente nas releases `v2.6.0` e posteriores.
+- **Relação Genealógica e Nuance de Release:** `V = F^1` (pai direto no histórico oficial). O patch de segurança foi integrado na release `v2.6.0`, porém o primeiro release utilizável e formalmente listado como corrigido pelo advisory oficial é `v2.6.1`, pois a release `2.6.0` apresentou outro problema de empacotamento/execução não relacionado.
 
 ## 2. Isolamento e Limites Canônicos
 - **Imagem Base:** `python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c`

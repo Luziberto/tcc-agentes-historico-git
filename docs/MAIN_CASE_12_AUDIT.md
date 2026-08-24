@@ -6,7 +6,7 @@
 - **Classificação CWE:** `CWE-770` (Allocation of Resources Without Limits or Throttling)
 - **Licença do Projeto:** BSD-3-Clause (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `e11684013fe5ca084f5bd4e54830512a4dff9618`

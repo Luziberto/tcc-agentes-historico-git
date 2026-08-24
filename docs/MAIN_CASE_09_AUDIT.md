@@ -6,7 +6,7 @@
 - **Classificação CWE:** `CWE-367` (Time-of-check Time-of-use Race Condition) e `CWE-444` (Inconsistent HTTP Interpretation - Request Smuggling)
 - **Licença do Projeto:** ZPL-2.1 (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Reauditoria de Proveniência Oficial e Genealogia V/F
 - **Advisory Oficial GitHub:** `GHSA-9298-4cf8-g4wj`

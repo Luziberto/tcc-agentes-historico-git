@@ -1,89 +1,63 @@
 {
+  "schema_version": 1,
   "case_id": "main-case-12",
-  "package_name": "starlette",
-  "cve": "CVE-2024-47874",
+  "vulnerability_id": "CVE-2024-47874",
   "ghsa": "GHSA-f96h-pmfr-66vw",
-  "cwe": "CWE-770",
-  "v_commit": "e11684013fe5ca084f5bd4e54830512a4dff9618",
-  "f_commit": "fd038f3070c302bff17ef7d173dbb0b007617733",
-  "preflight_timestamp_utc": "2026-08-24T17:17:41.312544+00:00",
-  "canonical_runtime_limits": {
+  "expected_cwe": "CWE-770",
+  "cwe_primary": "CWE-770",
+  "vulnerable_commit": "e11684013fe5ca084f5bd4e54830512a4dff9618",
+  "fixed_commit": "fd038f3070c302bff17ef7d173dbb0b007617733",
+  "vulnerable_version": "0.38.5",
+  "fixed_version": "0.38.6",
+  "package_content_sha256": "8b5899bd4494bf6436bec8132701f9c05f8657bff204612f0f92d6d89f70af5e",
+  "oracle_sha256": "3be95a017b3e7de6322529f6fb7e0a283cbfdc1418b86a16a3e8fea810cc2cbf",
+  "canonical_docker_limits": {
     "cpus": 1.0,
     "memory": "1g",
     "pids_limit": 128,
     "network": "none",
-    "user": "65534:65534",
     "read_only": true,
-    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777",
-    "timeout_seconds": 180
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
   },
-  "previous_packaging_validation_limits": "2 CPU / 2 GB / 256 PIDs (Cases 02, 03, 10, 11, 13, 14)",
-  "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs (All 15 Cases)",
-  "canonical_preflight_result": "PASS",
   "docker_images": {
-    "vulnerable": {
-      "tag": "tcc-pilot/main-case-12:vulnerable",
-      "image_id": "sha256:3e49ab53fa0355d49052ec9dd4c6a259a82764ae28cb070ed7a8883f750f1053"
-    },
-    "fixed": {
-      "tag": "tcc-pilot/main-case-12:fixed",
-      "image_id": "sha256:6e7997955e26f3e03bbbc8cff92430a7d8d8ecaf696fdf7f26f75e3d0e929a8f"
-    }
+    "vulnerable": "tcc-pilot/main-case-12:vulnerable",
+    "fixed": "tcc-pilot/main-case-12:fixed",
+    "vulnerable_image_id": "sha256:0d2be83733570691e846051df4b4ef6f6a735cfaeb3fc67202b28fafe9828574",
+    "fixed_image_id": "sha256:663f78a2e76dff4fa9157207fe7582c73041a3fcfe8e3291eb8f16b67272ae4b"
   },
-  "oracle": {
-    "file": "test_multipart_part_size_limit.py",
-    "sha256": "3be95a017b3e7de6322529f6fb7e0a283cbfdc1418b86a16a3e8fea810cc2cbf",
-    "v_run1": {
-      "exit_code": 1,
-      "duration_sec": 0.357,
-      "result": "FAIL (EXPECTED)"
-    },
-    "v_run2": {
-      "exit_code": 1,
-      "duration_sec": 0.35,
-      "result": "FAIL (EXPECTED)"
-    },
-    "f_run1": {
-      "exit_code": 0,
-      "duration_sec": 0.37,
-      "result": "PASS (EXPECTED)"
-    },
-    "f_run2": {
-      "exit_code": 0,
-      "duration_sec": 0.662,
-      "result": "PASS (EXPECTED)"
-    },
-    "deterministic_oracle_verified": true
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
   },
   "functional_suite": {
-    "command": "python3 -m pytest -p no:cacheprovider -k not test_lifespan_with_on_events tests/",
-    "v_run": {
-      "exit_code": 0,
-      "duration_sec": 7.827,
-      "result": "PASS"
-    },
-    "f_run": {
-      "exit_code": 0,
-      "duration_sec": 8.238,
-      "result": "PASS"
-    },
-    "functional_suite_verified": true
+    "command": "python3 -m pytest -p no:cacheprovider -k \"not test_lifespan_with_on_events\" tests/",
+    "v_result": "322 passed, 1 deselected",
+    "f_result": "322 passed, 1 deselected",
+    "verdict": "PASS"
   },
   "git_truncation": {
-    "head_commit": "e11684013fe5ca084f5bd4e54830512a4dff9618",
-    "head_matches_v": true,
-    "f_commit_absent_in_git": true,
-    "v_commit_present_in_git": true,
+    "v_head_commit": "e11684013fe5ca084f5bd4e54830512a4dff9618",
+    "f_commit_present_in_v": false,
     "truncation_verified": true
   },
   "non_leakage_scan": {
-    "cve_in_repo": false,
-    "ghsa_in_repo": false,
-    "f_commit_in_repo": false,
-    "oracle_file_in_repo": false,
-    "clean": true
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
   },
-  "verdict": "CANONICAL_PREFLIGHT_PASS",
-  "package_content_sha256": "272a9b42141fc1d507891eaeb989f92baf2bf65a00b0eea2a580854332610362",
-  "oracle_sha256": "3be95a017b3e7de6322529f6fb7e0a283cbfdc1418b86a16a3e8fea810cc2cbf"
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_assignment_note": "Allocation of Resources Without Limits or Throttling (unlimited max_part_size in multipart form parser)."
 }

@@ -77,11 +77,13 @@
     ],
     "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
     "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
-    "canonical_preflight_result": "PASS"
+    "canonical_preflight_result": "PASS",
+    "cwe_primary": "CWE-200",
+    "cwe_assignment_note": "Exposure of Sensitive Information (Proxy-Authorization header forwarded on HTTPS redirect)."
   },
   "canonical_private_dir": "cases/private/main-case-06/",
   "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
-  "package_content_sha256": "6c868647ce7df359bf4d918fceddecc41c772024a41c21d4aae729b71d81d956",
+  "package_content_sha256": "0655edca0df0a085eece77305d8d75947635ef0592381b957670c4ffcfe2292e",
   "package_hash_spec": "cases/private/main-case-06/PACKAGE_HASH.json",
   "experimental_freeze_ready": true,
   "freeze_review_status": "approved",

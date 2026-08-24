@@ -1,89 +1,63 @@
 {
+  "schema_version": 1,
   "case_id": "main-case-10",
-  "package_name": "aiohttp",
-  "cve": "CVE-2024-52303",
+  "vulnerability_id": "CVE-2024-52303",
   "ghsa": "GHSA-27mf-ghqm-j3j8",
-  "cwe": "CWE-772",
-  "v_commit": "158bf304bdd8047eec192540fa5bf7fe3862bffd",
-  "f_commit": "bc15db61615079d1b6327ba42c682f758fa96936",
-  "preflight_timestamp_utc": "2026-08-24T17:17:20.401902+00:00",
-  "canonical_runtime_limits": {
+  "expected_cwe": "CWE-772",
+  "cwe_primary": "CWE-772",
+  "vulnerable_commit": "158bf304bdd8047eec192540fa5bf7fe3862bffd",
+  "fixed_commit": "bc15db61615079d1b6327ba42c682f758fa96936",
+  "vulnerable_version": "3.10.10",
+  "fixed_version": "3.10.11",
+  "package_content_sha256": "680a73556602662f378335e7ec5b5355ffe39d9d7d69c375b8ff83d1f4519d1a",
+  "oracle_sha256": "21e19b4239a3d7f48935d38766a90c3c4c1398cdd7c2133cc38b79bc1bfca92e",
+  "canonical_docker_limits": {
     "cpus": 1.0,
     "memory": "1g",
     "pids_limit": 128,
     "network": "none",
-    "user": "65534:65534",
     "read_only": true,
-    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777",
-    "timeout_seconds": 180
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
   },
-  "previous_packaging_validation_limits": "2 CPU / 2 GB / 256 PIDs (Cases 02, 03, 10, 11, 13, 14)",
-  "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs (All 15 Cases)",
-  "canonical_preflight_result": "PASS",
   "docker_images": {
-    "vulnerable": {
-      "tag": "tcc-pilot/main-case-10:vulnerable",
-      "image_id": "sha256:0722d67b20a3debeed6613ca94c87d6f3608b8c56e8a07ced8d2993efd0eac6a"
-    },
-    "fixed": {
-      "tag": "tcc-pilot/main-case-10:fixed",
-      "image_id": "sha256:edeceba39e459d05a301cfd04a1af1a9d494b95bea080609e13155d4238addd3"
-    }
+    "vulnerable": "tcc-pilot/main-case-10:vulnerable",
+    "fixed": "tcc-pilot/main-case-10:fixed",
+    "vulnerable_image_id": "sha256:69b7f58ec0ff4f44fa70c8aa115eb306ba8b99c82c35e9821807ce5d1f885e3d",
+    "fixed_image_id": "sha256:6fc560a6f4fa7b78923a1a63c62181775df580aeb9fc47ff57211bfbe5a5775f"
   },
-  "oracle": {
-    "file": "test_system_route_middleware_cache.py",
-    "sha256": "21e19b4239a3d7f48935d38766a90c3c4c1398cdd7c2133cc38b79bc1bfca92e",
-    "v_run1": {
-      "exit_code": 1,
-      "duration_sec": 0.57,
-      "result": "FAIL (EXPECTED)"
-    },
-    "v_run2": {
-      "exit_code": 1,
-      "duration_sec": 0.566,
-      "result": "FAIL (EXPECTED)"
-    },
-    "f_run1": {
-      "exit_code": 0,
-      "duration_sec": 0.539,
-      "result": "PASS (EXPECTED)"
-    },
-    "f_run2": {
-      "exit_code": 0,
-      "duration_sec": 0.644,
-      "result": "PASS (EXPECTED)"
-    },
-    "deterministic_oracle_verified": true
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
   },
   "functional_suite": {
-    "command": "python3 -m pytest -o addopts= -p no:pytest_cov -p no:cov -p no:cacheprovider tests/test_web_urldispatcher.py tests/test_web_middleware.py",
-    "v_run": {
-      "exit_code": 0,
-      "duration_sec": 2.576,
-      "result": "PASS"
-    },
-    "f_run": {
-      "exit_code": 0,
-      "duration_sec": 2.507,
-      "result": "PASS"
-    },
-    "functional_suite_verified": true
+    "command": "python3 -m pytest -o addopts=\"\" -p no:pytest_cov -p no:cov -p no:cacheprovider tests/test_web_urldispatcher.py tests/test_web_middleware.py",
+    "v_result": "166 passed",
+    "f_result": "166 passed",
+    "verdict": "PASS"
   },
   "git_truncation": {
-    "head_commit": "158bf304bdd8047eec192540fa5bf7fe3862bffd",
-    "head_matches_v": true,
-    "f_commit_absent_in_git": true,
-    "v_commit_present_in_git": true,
+    "v_head_commit": "158bf304bdd8047eec192540fa5bf7fe3862bffd",
+    "f_commit_present_in_v": false,
     "truncation_verified": true
   },
   "non_leakage_scan": {
-    "cve_in_repo": false,
-    "ghsa_in_repo": false,
-    "f_commit_in_repo": false,
-    "oracle_file_in_repo": false,
-    "clean": true
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
   },
-  "verdict": "CANONICAL_PREFLIGHT_PASS",
-  "package_content_sha256": "6902cda9187fffb2951df5f79817f4d740ccf3f9b0d4833b72946727e5916a54",
-  "oracle_sha256": "21e19b4239a3d7f48935d38766a90c3c4c1398cdd7c2133cc38b79bc1bfca92e"
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "2 CPU / 2 GB / 256 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_assignment_note": "Missing Release of Resource after Effective Lifetime (system route middleware handler cache pollution / memory retention)."
 }

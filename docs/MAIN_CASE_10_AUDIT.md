@@ -6,7 +6,7 @@
 - **Classificação CWE:** `CWE-772` (Missing Release of Resource after Effective Lifetime - Memory Leak)
 - **Licença do Projeto:** Apache-2.0 (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `158bf304bdd8047eec192540fa5bf7fe3862bffd`

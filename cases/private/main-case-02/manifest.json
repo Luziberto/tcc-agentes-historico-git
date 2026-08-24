@@ -66,7 +66,9 @@
     "fixed_version": "2.5.0",
     "previous_packaging_validation_limits": "2 CPU / 2 GB / 256 PIDs",
     "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
-    "canonical_preflight_result": "PASS"
+    "canonical_preflight_result": "PASS",
+    "cwe_primary": "CWE-79",
+    "cwe_study_assignment": "CWE-79"
   },
   "experimental_freeze_ready": true,
   "freeze_review_status": "approved",
@@ -86,6 +88,6 @@
       "non_leakage"
     ]
   },
-  "package_content_sha256": "98a61667f06aec223c244efbd313c233ec8aa25aea0f3fe4e1d3d035f071025e",
+  "package_content_sha256": "76bf04541bffe7291c1b449f99de07c26b9e02832c0cef28755d39ace35c64d8",
   "package_hash_spec": "cases/private/main-case-02/PACKAGE_HASH.json"
 }

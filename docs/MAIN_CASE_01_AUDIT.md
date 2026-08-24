@@ -3,8 +3,8 @@
 - case_id: `main-case-01`
 - candidate: CVE-2021-28363 / urllib3
 - semantic_case_verdict: **GO**
-- experimental_freeze_readiness: **CONDITIONAL_GO** (`experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`)
-- analysis_inclusion: **false** (amostra de 15 aguarda congelamento oficial)
+- experimental_freeze_readiness: **GO** (`experimental_freeze_ready: true`, `freeze_review_status: approved`)
+- analysis_inclusion: **false** (amostra de 15 aguarda congelamento oficial e execução controlada)
 - experimental_model_calls: 0
 - experimental_model_calls_by_model:
 ```json
@@ -18,7 +18,7 @@
   "packaging_assistance_model": "gemini-3.7-flash",
   "usage_purpose": "case_packaging_pre_experiment",
   "experimental_model_call": false,
-  "human_validation": "pending"
+  "human_validation": true
 }
 ```
 - prompts_sha256: `c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c`
@@ -31,8 +31,8 @@ Pacote GO ≠ autorização experimental. Sem Luna. Sem `main-experiment-baselin
 | Campo | Valor |
 |---|---|
 | `semantic_case_verdict` | GO — oráculo comportamental determinístico |
-| `experimental_freeze_ready` | false (aguardando aprovação formal de revisão humana) |
-| `freeze_review_status` | pending_human_validation |
+| `experimental_freeze_ready` | true (aprovado em revisão formal) |
+| `freeze_review_status` | approved |
 | `analysis_inclusion` | false |
 
 ## 2. Proveniência e Genealogia V/F

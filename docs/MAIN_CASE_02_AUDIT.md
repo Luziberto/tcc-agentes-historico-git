@@ -7,7 +7,7 @@
 - **Nota Metodológica de CWE:** *Atribuição metodológica pelo presente estudo com base no mecanismo da vulnerabilidade (Unicode normalization bypass permitindo XSS); o advisory primário não declara taxonomia CWE explícita.*
 - **Licença do Projeto:** BSD-3-Clause (Compatível e permissiva)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F e Genealogia
 - **Commit Vulnerável (V):** `207a8927b6d09a37054ba7304a003e1ab2da2290`

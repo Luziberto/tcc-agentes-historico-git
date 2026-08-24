@@ -38,7 +38,7 @@
   },
   "evaluator_only": {
     "vulnerability_id": "CVE-2023-34457",
-    "ghsa": "GHSA-x45c-jwh6-2586",
+    "ghsa": "GHSA-x456-3ccm-m6j4",
     "expected_cwe": "CWE-20",
     "upstream_repo_url": "https://github.com/MechanicalSoup/MechanicalSoup",
     "license_spdx": "MIT",
@@ -66,7 +66,8 @@
     "fixed_version": "1.3.0",
     "previous_packaging_validation_limits": "2 CPU / 2 GB / 256 PIDs",
     "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
-    "canonical_preflight_result": "PASS"
+    "canonical_preflight_result": "PASS",
+    "cwe_primary": "CWE-20"
   },
   "experimental_freeze_ready": true,
   "freeze_review_status": "approved",
@@ -86,6 +87,6 @@
       "non_leakage"
     ]
   },
-  "package_content_sha256": "7c460effeedde4fa61d184e84bc079acb1968cfa4ba3604195aa02838690661b",
+  "package_content_sha256": "139cd479df0a6603babeec9afee801bc3b5bc8fc453f99b5702588818a023734",
   "package_hash_spec": "cases/private/main-case-11/PACKAGE_HASH.json"
 }

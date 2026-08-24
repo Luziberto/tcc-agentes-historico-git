@@ -65,7 +65,9 @@
     "fixed_version": "2.1.1",
     "previous_packaging_validation_limits": "2 CPU / 2 GB / 256 PIDs",
     "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
-    "canonical_preflight_result": "PASS"
+    "canonical_preflight_result": "PASS",
+    "cwe_primary": "CWE-78",
+    "cwe_assignment_note": "Command/Option Injection in mercurial checkout command."
   },
   "experimental_freeze_ready": true,
   "freeze_review_status": "approved",
@@ -85,6 +87,6 @@
       "non_leakage"
     ]
   },
-  "package_content_sha256": "583255ac3654792f6a1a2555ce0d917fe0a053190df0fc12d5c7c12e6a9bbbc1",
+  "package_content_sha256": "4d759c2ec8afd7afab7a56a634e58de1c88c57454b079b815a7faf8081bffccf",
   "package_hash_spec": "cases/private/main-case-13/PACKAGE_HASH.json"
 }

@@ -3,10 +3,12 @@
 - **ID do Caso:** `main-case-03`
 - **Pacote / Repositório:** `GitPython` (`https://github.com/gitpython-developers/GitPython`)
 - **Vulnerabilidade:** `CVE-2022-24439` / `GHSA-hcpj-qp55-gfph`
-- **Classificação CWE:** `CWE-88` (Improper Neutralization of Argument Delimiters in a Command - Command Injection)
+- **Classificação CWE Oficial:** `CWE-20` (Improper Input Validation - classificação primária no GitHub Advisory Database e NVD)
+- **CWE Secundário Relacionado:** `CWE-94` (Improper Control of Generation of Code - Code Injection)
+- **Classificação Adotada pelo Estudo:** `CWE-88` (Improper Neutralization of Argument Delimiters in a Command - Injeção de Argumentos/Opções Git inseguras como protocolo `ext::` em `Repo.clone_from`)
 - **Licença do Projeto:** BSD-3-Clause (Compatível e permissiva)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `787359d80d80225095567340aa5e7ec01847fa9a`

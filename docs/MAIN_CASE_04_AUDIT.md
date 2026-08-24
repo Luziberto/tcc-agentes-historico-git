@@ -7,7 +7,7 @@
 - **Nota Metodológica de CWE:** *Atribuição metodológica pelo presente estudo com base no mecanismo da vulnerabilidade (confusão entre token criptografado JWE e assinado JWS); o advisory primário não declara taxonomia CWE explícita.*
 - **Licença do Projeto:** LGPL-3.0-or-later (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `5a13cfc6b79f75c3194343c73e00a1fd25370d57`

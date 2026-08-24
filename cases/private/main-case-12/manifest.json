@@ -78,11 +78,12 @@
     "cwe_assignment_note": "Allocation of Resources Without Limits or Throttling (unlimited max_part_size in multipart form parser).",
     "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
     "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
-    "canonical_preflight_result": "PASS"
+    "canonical_preflight_result": "PASS",
+    "cwe_primary": "CWE-770"
   },
   "canonical_private_dir": "cases/private/main-case-12/",
   "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
-  "package_content_sha256": "272a9b42141fc1d507891eaeb989f92baf2bf65a00b0eea2a580854332610362",
+  "package_content_sha256": "8b5899bd4494bf6436bec8132701f9c05f8657bff204612f0f92d6d89f70af5e",
   "package_hash_spec": "cases/private/main-case-12/PACKAGE_HASH.json",
   "experimental_freeze_ready": true,
   "freeze_review_status": "approved",

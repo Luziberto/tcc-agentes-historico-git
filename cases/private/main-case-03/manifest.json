@@ -39,7 +39,7 @@
   "evaluator_only": {
     "vulnerability_id": "CVE-2022-24439",
     "ghsa": "GHSA-hcpj-qp55-gfph",
-    "expected_cwe": "CWE-88",
+    "expected_cwe": "CWE-20",
     "upstream_repo_url": "https://github.com/gitpython-developers/GitPython",
     "license_spdx": "BSD-3-Clause",
     "fixed_commit": "2625ed9fc074091c531c27ffcba7902771130261",
@@ -65,7 +65,15 @@
     "fixed_version": "3.1.30",
     "previous_packaging_validation_limits": "2 CPU / 2 GB / 256 PIDs",
     "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
-    "canonical_preflight_result": "PASS"
+    "canonical_preflight_result": "PASS",
+    "cwe_primary": "CWE-20",
+    "cwe_secondary": [
+      "CWE-94"
+    ],
+    "cwe_source": "GitHub Advisory Database",
+    "cwe_study_assignment": "CWE-88",
+    "cwe_rationale": "Argument injection through unsafe Git options and protocols (ext::)",
+    "cwe_assignment_note": "Primary advisory CWE is CWE-20 (Improper Input Validation); GitHub Advisory Database also relates CWE-94 (Code Injection); study adopts CWE-88 (Command/Argument Injection) as specific classification."
   },
   "experimental_freeze_ready": true,
   "freeze_review_status": "approved",
@@ -85,6 +93,6 @@
       "non_leakage"
     ]
   },
-  "package_content_sha256": "bc74c16f53d837112c28f637a8506067fe5525f01e97fd18d9d6bfdb430eec74",
+  "package_content_sha256": "3ddad612f196e83e88656c2a8f4d65ddb855b6b91f059c2a5904c06f5ffb32a0",
   "package_hash_spec": "cases/private/main-case-03/PACKAGE_HASH.json"
 }

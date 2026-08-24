@@ -2,11 +2,11 @@
 
 - **ID do Caso:** `main-case-07`
 - **Pacote / Repositório:** `RestrictedPython` (`https://github.com/zopefoundation/RestrictedPython`)
-- **Vulnerabilidade:** `CVE-2023-37271` / `GHSA-xrxm-mvw7-523c`
+- **Vulnerabilidade:** `CVE-2023-37271` / `GHSA-wqc8-x2pr-7jqh`
 - **Classificação CWE:** `CWE-913` (Improper Control of Dynamically-Managed Code Resources)
 - **Licença do Projeto:** ZPL-2.1 (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `b82d5821d1669ff56b4264c39b01e658a62875e9`

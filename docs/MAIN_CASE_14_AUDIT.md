@@ -6,7 +6,7 @@
 - **Classificação CWE:** `CWE-346` (Origin Validation Error - CORS Path Regex Mismatch due to unquote_plus)
 - **Licença do Projeto:** MIT (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `e970988bea563e05e8b8f53fa7bcc134b5bf5c5f`

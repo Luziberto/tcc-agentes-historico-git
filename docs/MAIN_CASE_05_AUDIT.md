@@ -3,10 +3,11 @@
 - **ID do Caso:** `main-case-05`
 - **Pacote / Repositório:** `Werkzeug` (`https://github.com/pallets/werkzeug`)
 - **Vulnerabilidade:** `CVE-2023-23934` / `GHSA-px8h-6qxv-m22q`
-- **Classificação CWE:** `CWE-436` (Interpretation Conflict - Cookie Shadowing/Spoofing)
+- **Classificação CWE Oficial:** `CWE-20` (Improper Input Validation - classificação oficial no GitHub Advisory Database e NVD)
+- **Relação com Conflito Semântico:** O advisory e o NVD atribuem CWE-20; a natureza específica da falha decorre de um conflito de interpretação/normalização de chave (CWE-436) na função `parse_cookie`, onde um cookie sem nome prefixado por `=` (ex: `=__Host-user=attacker`) sobrescrevia indevidamente cookies seguros de escopo restrito (`__Host-` e `__Secure-`).
 - **Licença do Projeto:** BSD-3-Clause (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F e Genealogia Detalhada
 - **Commit Vulnerável (V):** `7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5`
