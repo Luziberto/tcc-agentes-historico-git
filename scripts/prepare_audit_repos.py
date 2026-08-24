@@ -94,6 +94,42 @@ SETUP = [
         "v": "f9a7c3f6410d7e3a4bd78cb0ca20c150e003d11a",
         "f": "f66e25b5f549acf66d1fb6ead13eb3cff7d09af3",
     },
+    {
+        "audit_dir": "artifacts/main-case-16-audit",
+        "repo_src": "artifacts/main-case-16-audit/repo",
+        "v": "1b0a1d988842bff7347c4ec0a70e45c3ba55504e",
+        "f": "b9bb2b25bf8b7e01512d847a95c1749646eaa72b",
+    },
+    {
+        "audit_dir": "artifacts/main-case-17-audit",
+        "repo_src": "artifacts/main-case-17-audit/repo",
+        "v": "9462006f6ce4941661888228cbd4ac1ea80689b0",
+        "f": "114803a29ce50116dc47951c690ad4892b1a36ed",
+    },
+    {
+        "audit_dir": "artifacts/main-case-18-audit",
+        "repo_src": "artifacts/main-case-18-audit/repo",
+        "v": "860d5867cd2c1752bfdf4734e0c00ce564dd966f",
+        "f": "78f67d51965db11cb1ed0003f1eb7926458b5c2c",
+    },
+    {
+        "audit_dir": "artifacts/main-case-19-audit",
+        "repo_src": "artifacts/main-case-19-audit/repo",
+        "v": "b07fe7b0745e62be5ef9bce1bee9e7d7a8878552",
+        "f": "e9b0c85dd4f4e4469c57c4b38e5101fd12081b5c",
+    },
+    {
+        "audit_dir": "artifacts/main-case-20-audit",
+        "repo_src": "artifacts/main-case-20-audit/repo",
+        "v": "55aca7830c41af8d6b66ce2ba71fb9aac35085ec",
+        "f": "acc40fdaf7bb09aafc912a687ca6ed063ecaface",
+    },
+    {
+        "audit_dir": "artifacts/main-case-21-audit",
+        "repo_src": "artifacts/main-case-21-audit/repo",
+        "v": "9532cba45d2339e90ebf04f178b1e4f2064e7328",
+        "f": "8705dd39c4fa563ea0fe0bf84c85da8fcc98b88d",
+    },
 ]
 
 def prepare_case(cfg):

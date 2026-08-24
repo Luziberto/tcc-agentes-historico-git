@@ -1,0 +1,44 @@
+{
+  "algorithm": "SHA-256",
+  "method": "For each (path, bytes) in ordered_entries: hasher.update(path UTF-8); hasher.update(NUL); hasher.update(bytes); hasher.update(NUL). Digest = hex.",
+  "ordered_paths": [
+    "Dockerfile",
+    "deps.pinned.txt",
+    "test_authlib_oidc_hash_fail_close.py",
+    "oracle.sha256",
+    "manifest.json#without_package_hash_fields"
+  ],
+  "membership": [
+    {
+      "path": "Dockerfile",
+      "sha256": "4e50f4e0aec83deb0920c8953a941b1ffece1497b24e66fb3773e91d9d8f0692",
+      "bytes": 342
+    },
+    {
+      "path": "deps.pinned.txt",
+      "sha256": "b03f815fe208cdc23243f40825342e594f9bdd76ea7206606afbf03b2731a27f",
+      "bytes": 50
+    },
+    {
+      "path": "test_authlib_oidc_hash_fail_close.py",
+      "sha256": "0c75421996633fa8f9f0c3015e0ad7f9037bdc2eced7285039f532451507b4d5",
+      "bytes": 1541
+    },
+    {
+      "path": "oracle.sha256",
+      "sha256": "34ec92813d7da967b7e963cc2f780341755f53f8ae58921206b0007954144211",
+      "bytes": 103
+    },
+    {
+      "path": "manifest.json#without_package_hash_fields",
+      "sha256": "3786ef3a2c0d12db162791a02626312a1c35a4db66b7b482e3ac4e43477fbaeb",
+      "bytes": 2924
+    }
+  ],
+  "package_content_sha256": "e2e605312bda0c6ac1119938cbf0dd9fd26b5ce0fce35b0836c89537584f7395",
+  "manifest_note": "manifest.json hashed as JSON with sort_keys=True, indent=2, trailing newline, after removing keys package_content_sha256 and package_hash_spec (strictly non-circular).",
+  "excludes": [
+    "PACKAGE_HASH.json",
+    "CANONICAL_PREFLIGHT.json"
+  ]
+}

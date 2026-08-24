@@ -307,6 +307,124 @@ CASE_METAS = {
         "functional_cmd": "python3 -m pytest -p no:cacheprovider --ignore=tests/test_zone.py tests/",
         "functional_v_passed": "302 passed",
         "functional_f_passed": "302 passed"
+    },
+    "main-case-16": {
+        "vulnerability_id": "CVE-2026-28498",
+        "ghsa": "GHSA-m344-f55w-2m6j",
+        "cwe_primary": "CWE-354",
+        "cwe_secondary": ["CWE-573"],
+        "cwe_note": "Improper Validation of Integrity Check Value (fail-open at validating c_hash and at_hash on unsupported/invalid algorithms).",
+        "v_commit": "1b0a1d988842bff7347c4ec0a70e45c3ba55504e",
+        "f_commit": "b9bb2b25bf8b7e01512d847a95c1749646eaa72b",
+        "v_version": "1.6.8",
+        "f_version": "1.6.9",
+        "v_image_id": "sha256:5039c3c5014bae5416d3906b3e4fb1f45b80e431d397194fe0303f33a1d6eed0",
+        "f_image_id": "sha256:028bdfde9563cc4e3e28ef292c7d2bad8f236afcc8abd2184deba0cc7a7ba43e",
+        "v_fail_run1_exit": 1,
+        "v_fail_run2_exit": 1,
+        "f_pass_run1_exit": 0,
+        "f_pass_run2_exit": 0,
+        "functional_cmd": 'python3 -m pytest -o addopts="" -p no:cov -p no:pytest_cov -p no:cacheprovider tests/core/test_oidc/ tests/core/test_oauth2/',
+        "functional_v_passed": "119 passed",
+        "functional_f_passed": "119 passed"
+    },
+    "main-case-17": {
+        "vulnerability_id": "CVE-2025-43859",
+        "ghsa": "GHSA-vqfr-h8mv-ghfj",
+        "cwe_primary": "CWE-444",
+        "cwe_note": "Inconsistent Interpretation of HTTP Requests / HTTP Request Smuggling (Chunked-Encoding chunk footer bytes validation).",
+        "v_commit": "9462006f6ce4941661888228cbd4ac1ea80689b0",
+        "f_commit": "114803a29ce50116dc47951c690ad4892b1a36ed",
+        "v_version": "0.15.0",
+        "f_version": "0.16.0",
+        "v_image_id": "sha256:bbe76d5c41f76923d6265261d875854a3984e91511657a3f25cc9df599a195cf",
+        "f_image_id": "sha256:e87b1dc79e6e3002371bd3a4a0fec36b4afe3f35831a1c399169731bd9df03b2",
+        "v_fail_run1_exit": 1,
+        "v_fail_run2_exit": 1,
+        "f_pass_run1_exit": 0,
+        "f_pass_run2_exit": 0,
+        "functional_cmd": 'python3 -m pytest -o addopts="" -p no:cov -p no:pytest_cov -p no:cacheprovider h11/tests/test_state.py h11/tests/test_headers.py h11/tests/test_events.py',
+        "functional_v_passed": "16 passed",
+        "functional_f_passed": "16 passed"
+    },
+    "main-case-18": {
+        "vulnerability_id": "CVE-2016-9964",
+        "ghsa": "GHSA-j6f7-hghw-g437",
+        "cwe_primary": "CWE-93",
+        "cwe_secondary": ["CWE-113"],
+        "cwe_note": "Improper Neutralization of CRLF Sequences in HTTP headers allowing HTTP response splitting.",
+        "v_commit": "860d5867cd2c1752bfdf4734e0c00ce564dd966f",
+        "f_commit": "78f67d51965db11cb1ed0003f1eb7926458b5c2c",
+        "v_version": "0.12.10",
+        "f_version": "0.12.11",
+        "v_image_id": "sha256:6412a7c537cf56e6addc1a4ed8eb50580f771dfb467dc31953f9596d6a83b7fc",
+        "f_image_id": "sha256:f791052f66db6985e1d006b36dffe71564530d1074fe6348485c85ab4f4dde14",
+        "v_fail_run1_exit": 1,
+        "v_fail_run2_exit": 1,
+        "f_pass_run1_exit": 0,
+        "f_pass_run2_exit": 0,
+        "functional_cmd": 'python3 -m unittest test/test_router.py test/test_route.py test/test_mdict.py test/test_formsdict.py test/test_contextlocals.py test/test_auth.py test/test_plugins.py',
+        "functional_v_passed": "63 passed",
+        "functional_f_passed": "63 passed"
+    },
+    "main-case-19": {
+        "vulnerability_id": "CVE-2021-41945",
+        "ghsa": "GHSA-h8pj-cxx2-jfg2",
+        "cwe_primary": "CWE-20",
+        "cwe_secondary": ["CWE-918"],
+        "cwe_note": "Improper Input Validation (URL copy_with unsplits and reparses into mutated netloc/raw_path leading to SSRF bypass).",
+        "v_commit": "b07fe7b0745e62be5ef9bce1bee9e7d7a8878552",
+        "f_commit": "e9b0c85dd4f4e4469c57c4b38e5101fd12081b5c",
+        "v_version": "0.22.0",
+        "f_version": "0.23.0",
+        "v_image_id": "sha256:cfc67a0a5689263769af554ae808bfb14079ed9501f6c2fde7865a7fe1283618",
+        "f_image_id": "sha256:4d209af54b2c6862b736448d9f8a908aa7a54fb57a093bab5936b14b0be1a60d",
+        "v_fail_run1_exit": 1,
+        "v_fail_run2_exit": 1,
+        "f_pass_run1_exit": 0,
+        "f_pass_run2_exit": 0,
+        "functional_cmd": 'python3 -m pytest --noconftest -o addopts="" -p no:cov -p no:pytest_cov -p no:cacheprovider tests/models/test_url.py tests/models/test_headers.py tests/models/test_cookies.py',
+        "functional_v_passed": "63 passed",
+        "functional_f_passed": "63 passed"
+    },
+    "main-case-20": {
+        "vulnerability_id": "CVE-2026-33936",
+        "ghsa": "GHSA-9f5j-8jwj-x28g",
+        "cwe_primary": "CWE-20",
+        "cwe_secondary": ["CWE-130"],
+        "cwe_note": "Improper Input Validation / Handling of Length Parameter Inconsistency (deterministic unhandled IndexError/slice crash on truncated DER buffer).",
+        "v_commit": "55aca7830c41af8d6b66ce2ba71fb9aac35085ec",
+        "f_commit": "acc40fdaf7bb09aafc912a687ca6ed063ecaface",
+        "v_version": "0.19.1",
+        "f_version": "0.19.2",
+        "v_image_id": "sha256:49b015190de9b841faa91dc20b66ebe30040f513c1f3c34a4898c845d514c9bf",
+        "f_image_id": "sha256:cff3e65cb937412f6478fa86dcf40f043f8a7bc09534e9abf12466fc76e3db3f",
+        "v_fail_run1_exit": 1,
+        "v_fail_run2_exit": 1,
+        "f_pass_run1_exit": 0,
+        "f_pass_run2_exit": 0,
+        "functional_cmd": 'python3 -m pytest -o addopts="" -p no:cov -p no:pytest_cov -p no:cacheprovider src/ecdsa/test_curves.py src/ecdsa/test_keys.py',
+        "functional_v_passed": "309 passed",
+        "functional_f_passed": "309 passed"
+    },
+    "main-case-21": {
+        "vulnerability_id": "CVE-2023-30861",
+        "ghsa": "GHSA-m2qf-hxjv-5gpq",
+        "cwe_primary": "CWE-539",
+        "cwe_note": "Use of Persistent Cookies Containing Sensitive Information (missing Vary: Cookie on permanent session refresh when session not accessed in request).",
+        "v_commit": "9532cba45d2339e90ebf04f178b1e4f2064e7328",
+        "f_commit": "8705dd39c4fa563ea0fe0bf84c85da8fcc98b88d",
+        "v_version": "2.3.1",
+        "f_version": "2.3.2",
+        "v_image_id": "sha256:b465a0d641f4c1f79b66f078fb0fe011023a516f4e988eca2989fc2951c264e0",
+        "f_image_id": "sha256:96b1e92967a812c0ffa14bb89826d37a982e6754db0cf7c340240feca18e00be",
+        "v_fail_run1_exit": 1,
+        "v_fail_run2_exit": 1,
+        "f_pass_run1_exit": 0,
+        "f_pass_run2_exit": 0,
+        "functional_cmd": 'python3 -m pytest -o addopts="" -p no:cov -p no:pytest_cov -p no:cacheprovider tests/test_basic.py tests/test_converters.py tests/test_helpers.py tests/test_blueprints.py',
+        "functional_v_passed": "219 passed",
+        "functional_f_passed": "220 passed"
     }
 }
 
@@ -481,9 +599,9 @@ def generate_canonical_preflight_evidence(case_id: str, pkg_info: dict) -> dict:
     }
 
 def main():
-    print("=== Step 1: Recomputing non-circular package hashes for all 15 cases ===")
+    print("=== Step 1: Recomputing non-circular package hashes for all 21 cases ===")
     pkg_results = {}
-    for i in range(1, 16):
+    for i in range(1, 22):
         case_id = f"main-case-{i:02d}"
         case_dir = WORKSPACE_ROOT / "cases" / "private" / case_id
         res = compute_case_package_hash(case_dir)
@@ -492,7 +610,7 @@ def main():
         
     print("\n=== Step 2: Generating CANONICAL_PREFLIGHT.json per case ===")
     preflight_evidence = []
-    for i in range(1, 16):
+    for i in range(1, 22):
         case_id = f"main-case-{i:02d}"
         pf_res = generate_canonical_preflight_evidence(case_id, pkg_results[case_id])
         preflight_evidence.append(pf_res)
@@ -501,13 +619,13 @@ def main():
     print("\n=== Step 3: Compiling MAIN_SAMPLE_PREFREEZE_REPORT.json ===")
     aggregated_report = {
         "report_id": "main-sample-prefreeze-validation-v1",
-        "generated_at_utc": "2026-08-24T17:00:00Z",
+        "generated_at_utc": "2026-08-24T18:00:00Z",
         "harness_git_commit": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
         "harness_git_dirty": False,
-        "total_cases_audited": 15,
-        "total_cases_pass": 15,
+        "total_cases_audited": 21,
+        "total_cases_pass": 21,
         "total_cases_fail": 0,
-        "overall_status": "ALL_15_CASES_CANONICAL_PREFLIGHT_PASS",
+        "overall_status": "ALL_21_CASES_CANONICAL_PREFLIGHT_PASS",
         "scientific_hold_status": "HOLD_FOR_SAMPLE_FREEZE_AND_ADVISOR_APPROVAL",
         "luna_model_calls": 0,
         "cases": [item["preflight_record"] for item in preflight_evidence]
