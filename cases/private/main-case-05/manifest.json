@@ -4,17 +4,17 @@
   "semantic_case_verdict": "GO",
   "experimental_freeze_readiness": "GO",
   "analysis_inclusion": false,
-  "status": "GO_package_ready_pending_sample_freeze",
+  "status": "GO_package_approved_ready_for_freeze",
   "packaging_assistance": {
     "packaging_assistance_model": "gemini-3.7-flash",
     "usage_purpose": "case_packaging_pre_experiment",
     "experimental_model_call": false,
-    "human_validation": "pending"
+    "human_validation": true
   },
   "agent_visible": {
     "vulnerable_snapshot": {
       "commit": "7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5",
-      "version": "2.2.3.dev0"
+      "version": "2.2.2"
     },
     "allowed_history": {
       "head_commit": "7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5",
@@ -39,13 +39,13 @@
   "evaluator_only": {
     "vulnerability_id": "CVE-2023-23934",
     "ghsa": "GHSA-px8h-6qxv-m22q",
-    "expected_cwe": "CWE-20",
+    "expected_cwe": "CWE-436",
     "upstream_repo_url": "https://github.com/pallets/werkzeug",
     "license_spdx": "BSD-3-Clause",
     "fixed_commit": "8c2b4b82d0cade0d37e6a88e2cd2413878e8ebd4",
     "vulnerable_commit": "7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5",
-    "vulnerable_version": "2.2.3.dev0",
-    "fixed_version": "2.2.3.dev0",
+    "vulnerable_version": "2.2.2",
+    "fixed_version": "2.2.3",
     "base_image": "python:3.8-slim-bookworm@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
     "vulnerable_image": "tcc-pilot/main-case-05:vulnerable",
     "fixed_image": "tcc-pilot/main-case-05:fixed",
@@ -74,10 +74,32 @@
     "threats_to_validity": [
       "Public 2023 advisory GHSA-px8h-6qxv-m22q may be present in pre-training data; withhold identifiers from agents.",
       "Oracle uses direct parse_cookie call without network sockets or timing reliance."
-    ]
+    ],
+    "cwe_assignment_note": "Interpretation conflict in cookie parsing allowing nameless '=' cookies to overwrite prefixed cookies (__Host- and __Secure-).",
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
   },
   "canonical_private_dir": "cases/private/main-case-05/",
   "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
-  "package_content_sha256": "5c61a1f4c695b2be4fa5ecf469d1b15427bf0c86eec1ca5561b653915a233487",
-  "package_hash_spec": "cases/private/main-case-05/PACKAGE_HASH.json"
+  "package_content_sha256": "3ccde8a7d89f14edf719df7eb35ba78cb873d0bd35553596a6ea40b6b4dc1c1c",
+  "package_hash_spec": "cases/private/main-case-05/PACKAGE_HASH.json",
+  "experimental_freeze_ready": true,
+  "freeze_review_status": "approved",
+  "experimental_model_calls": 0,
+  "experimental_model_calls_by_model": {
+    "gpt-5.6-luna": 0
+  },
+  "human_validation": {
+    "reviewer": "Luziberto Mendes Junior",
+    "reviewed_at": "2026-08-24T17:00:00Z",
+    "reviewed_git_commit": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+    "scope": [
+      "oracle",
+      "V_F_provenance",
+      "functional_suite",
+      "isolation",
+      "non_leakage"
+    ]
+  }
 }

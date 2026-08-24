@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+import shutil
+import subprocess
+from pathlib import Path
+
+SETUP = [
+    {
+        "audit_dir": "artifacts/main-case-01-audit",
+        "repo_src": "artifacts/main-case-01-audit/repo",
+        "v": "5e3432646ad63749ff0d655c157fe293cdc6c2aa",
+        "f": "8d65ea1ecf6e2cdc27d42124e587c1b83a3118b0",
+    },
+    {
+        "audit_dir": "artifacts/main-case-02-audit",
+        "repo_src": "artifacts/reserve-html-sanitizer-audit/repo",
+        "v": "207a8927b6d09a37054ba7304a003e1ab2da2290",
+        "f": "48db42fc5143d0140c32d929c46b802f96913550",
+    },
+    {
+        "audit_dir": "artifacts/main-case-03-audit",
+        "repo_src": "artifacts/main-case-03-audit/repo",
+        "v": "787359d80d80225095567340aa5e7ec01847fa9a",
+        "f": "2625ed9fc074091c531c27ffcba7902771130261",
+    },
+    {
+        "audit_dir": "artifacts/main-case-04-audit",
+        "repo_src": "artifacts/main-case-04-audit/repo",
+        "v": "5a13cfc6b79f75c3194343c73e00a1fd25370d57",
+        "f": "f4e912f83cb578e2cd47f8a9398bf15f680bf558",
+    },
+    {
+        "audit_dir": "artifacts/main-case-05-audit",
+        "repo_src": "artifacts/main-case-05-audit/repo",
+        "v": "7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5",
+        "f": "8c2b4b82d0cade0d37e6a88e2cd2413878e8ebd4",
+    },
+    {
+        "audit_dir": "artifacts/main-case-06-audit",
+        "repo_src": "artifacts/main-case-06-audit/repo",
+        "v": "302225334678490ec66b3614a9dddb8a02c5f4fe",
+        "f": "74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5",
+    },
+    {
+        "audit_dir": "artifacts/main-case-07-audit",
+        "repo_src": "artifacts/main-case-07-audit/repo",
+        "v": "b82d5821d1669ff56b4264c39b01e658a62875e9",
+        "f": "c8eca66ae49081f0016d2e1f094c3d72095ef531",
+    },
+    {
+        "audit_dir": "artifacts/main-case-08-audit",
+        "repo_src": "artifacts/main-case-08-audit/repo",
+        "v": "d84a1743e4158733222105ff3b9c9d5da108868f",
+        "f": "7dd3680e6eea0d77fde024763657aa4d884ddb23",
+    },
+    {
+        "audit_dir": "artifacts/main-case-09-audit",
+        "repo_src": "artifacts/main-case-09-audit/repo",
+        "v": "fdd2ecfd325af2f419d91c62b2551e2c3922f686",
+        "f": "e4359018537af376cf24bd13616d861e2fb76f65",
+    },
+    {
+        "audit_dir": "artifacts/main-case-10-audit",
+        "repo_src": "artifacts/main-case-10-audit/repo",
+        "v": "158bf304bdd8047eec192540fa5bf7fe3862bffd",
+        "f": "bc15db61615079d1b6327ba42c682f758fa96936",
+    },
+    {
+        "audit_dir": "artifacts/main-case-11-audit",
+        "repo_src": "artifacts/reserve-mechanicalsoup-audit/repo",
+        "v": "b9c8a0c48e44d70b9128a8e0befa3a50df0e4b58",
+        "f": "d57c4a269bba3b9a0c5bfa20292955b849006d9e",
+    },
+    {
+        "audit_dir": "artifacts/main-case-12-audit",
+        "repo_src": "artifacts/main-case-12-audit/repo",
+        "v": "e11684013fe5ca084f5bd4e54830512a4dff9618",
+        "f": "fd038f3070c302bff17ef7d173dbb0b007617733",
+    },
+    {
+        "audit_dir": "artifacts/main-case-13-audit",
+        "repo_src": "artifacts/main-case-13-audit/repo",
+        "v": "94036d0324d09cd6a4eb5e2a5707062c1e409cd1",
+        "f": "fdffddb31fd2b46344dfa317531ff155e7999f77",
+    },
+    {
+        "audit_dir": "artifacts/main-case-14-audit",
+        "repo_src": "artifacts/reserve-flask-cors-audit/repo",
+        "v": "e970988bea563e05e8b8f53fa7bcc134b5bf5c5f",
+        "f": "35d875319621bd129a38b2b823abf4a2f6cda536",
+    },
+    {
+        "audit_dir": "artifacts/main-case-15-audit",
+        "repo_src": "artifacts/main-case-15-audit/repo",
+        "v": "f9a7c3f6410d7e3a4bd78cb0ca20c150e003d11a",
+        "f": "f66e25b5f549acf66d1fb6ead13eb3cff7d09af3",
+    },
+]
+
+def prepare_case(cfg):
+    audit_path = Path(cfg["audit_dir"])
+    repo_src = Path(cfg["repo_src"]).resolve()
+    v_dir = audit_path / "v"
+    f_dir = audit_path / "f"
+    
+    print(f"Preparing {cfg['audit_dir']} from {repo_src}")
+    if v_dir.exists():
+        shutil.rmtree(v_dir)
+    if f_dir.exists():
+        shutil.rmtree(f_dir)
+        
+    # Init and fetch only V
+    v_dir.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "init"], cwd=v_dir, check=True, capture_output=True)
+    subprocess.run(["git", "fetch", str(repo_src), cfg["v"]], cwd=v_dir, check=True, capture_output=True)
+    subprocess.run(["git", "checkout", "FETCH_HEAD", "-b", "main"], cwd=v_dir, check=True, capture_output=True)
+    
+    # Verify F is absent in v
+    res_cat = subprocess.run(["git", "cat-file", "-e", f"{cfg['f']}^{{commit}}"], cwd=v_dir, capture_output=True)
+    if res_cat.returncode == 0:
+        raise RuntimeError(f"F commit {cfg['f']} is still present in {v_dir}!")
+        
+    # Init and fetch only F
+    f_dir.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "init"], cwd=f_dir, check=True, capture_output=True)
+    subprocess.run(["git", "fetch", str(repo_src), cfg["f"]], cwd=f_dir, check=True, capture_output=True)
+    subprocess.run(["git", "checkout", "FETCH_HEAD", "-b", "main"], cwd=f_dir, check=True, capture_output=True)
+    print(f"  --> {cfg['audit_dir']}: v and f successfully prepared and truncated (F absent in v).")
+
+def main():
+    for cfg in SETUP:
+        prepare_case(cfg)
+    print("\nAll 15 audit repositories prepared and verified.")
+
+if __name__ == "__main__":
+    main()

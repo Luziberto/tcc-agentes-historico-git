@@ -1,11 +1,44 @@
 {
-  "case_id": "main-case-15",
-  "files": {
-    "Dockerfile": "d87f70a897d6eb816954c7e5858bdddfd9a2967c2ee9538d0c9b79e9a212a9c4",
-    "deps.pinned.txt": "19c058649d2d08bbf4572d87a14d9ab83edcd1a08651006afbedce91f5b4c84b",
-    "oracle.sha256": "f0e71173b0e13b5e0734896d5d68c0c627969bbf0ead00492c3b6b36ec8b08ec",
-    "test_udp_mismatched_response_ignored.py": "c3fecaf359eca731c8884f54718903de6bc90e84bc4c4a39ab46353241500148",
-    "manifest.json_normalized": "c98ebfdea747bc61aef5d30c3b16b77da374955d7bf03503113a226db81231fb"
-  },
-  "package_content_sha256": "0ea7fa8f35cc3a3376c7e6aa47efb11b3fd540a89f277722cf421c98c66958d0"
+  "algorithm": "SHA-256",
+  "method": "For each (path, bytes) in ordered_entries: hasher.update(path UTF-8); hasher.update(NUL); hasher.update(bytes); hasher.update(NUL). Digest = hex.",
+  "ordered_paths": [
+    "Dockerfile",
+    "deps.pinned.txt",
+    "test_udp_mismatched_response_ignored.py",
+    "oracle.sha256",
+    "manifest.json#without_package_hash_fields"
+  ],
+  "membership": [
+    {
+      "path": "Dockerfile",
+      "sha256": "d87f70a897d6eb816954c7e5858bdddfd9a2967c2ee9538d0c9b79e9a212a9c4",
+      "bytes": 341
+    },
+    {
+      "path": "deps.pinned.txt",
+      "sha256": "19c058649d2d08bbf4572d87a14d9ab83edcd1a08651006afbedce91f5b4c84b",
+      "bytes": 159
+    },
+    {
+      "path": "test_udp_mismatched_response_ignored.py",
+      "sha256": "c3fecaf359eca731c8884f54718903de6bc90e84bc4c4a39ab46353241500148",
+      "bytes": 1806
+    },
+    {
+      "path": "oracle.sha256",
+      "sha256": "2e2b5a8417e3b06823044c23c401e1a71ce7936d81a31527a5e137a79e87c4e0",
+      "bytes": 106
+    },
+    {
+      "path": "manifest.json#without_package_hash_fields",
+      "sha256": "c9151ae0d5c1c3b8d68880f846f1d52b09fc6ff9a259c228cae5fe0469d7b71f",
+      "bytes": 4027
+    }
+  ],
+  "package_content_sha256": "f363e003bc403bcdc46810a93b4e2b52b8fdfdc014fbe527efb6817e7f6ef828",
+  "manifest_note": "manifest.json hashed as JSON with sort_keys=True, indent=2, trailing newline, after removing keys package_content_sha256 and package_hash_spec.",
+  "excludes": [
+    "PACKAGE_HASH.json",
+    "CANONICAL_PREFLIGHT.json"
+  ]
 }

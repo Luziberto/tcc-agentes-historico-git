@@ -156,7 +156,11 @@ class WorkspaceIsolationTests(unittest.TestCase):
         self.assertIn("oracle_file", eval_only)
         self.assertIn("oracle_sha256", eval_only)
 
-        # packaging_assistance contem modelo e human_validation pending/false
+        # packaging_assistance contem modelo e registro de human_validation
         pkg_assist = manifest["packaging_assistance"]
         self.assertEqual(pkg_assist["packaging_assistance_model"], "gemini-3.7-flash")
-        self.assertIn(pkg_assist["human_validation"], ["pending", False, "false"])
+        self.assertIn(pkg_assist["human_validation"], ["pending", False, "false", True])
+        if manifest.get("freeze_review_status") == "approved":
+            self.assertIn("human_validation", manifest)
+            self.assertIn("reviewer", manifest["human_validation"])
+            self.assertIn("scope", manifest["human_validation"])

@@ -26,18 +26,19 @@
     },
     {
       "path": "oracle.sha256",
-      "sha256": "23fa6ca8c8ae97ece534b882a8e3879a43f524e6726e14b4c8f206403e5fcdce",
-      "bytes": 130
+      "sha256": "0727b42156b8db29d8246cea3f027c143d140e581b62b0bce516becfc9e19298",
+      "bytes": 103
     },
     {
       "path": "manifest.json#without_package_hash_fields",
-      "sha256": "5d020cc96f8e88fc7a10b8fe5fd9253fb90ca61e095ef8b64296450ad4ae4809",
-      "bytes": 3175
+      "sha256": "74f9f19153577fc15bd38f648aabb8f3acd7ee6bfecc2180c6cdf196e2301235",
+      "bytes": 3973
     }
   ],
-  "package_content_sha256": "5c61a1f4c695b2be4fa5ecf469d1b15427bf0c86eec1ca5561b653915a233487",
+  "package_content_sha256": "3ccde8a7d89f14edf719df7eb35ba78cb873d0bd35553596a6ea40b6b4dc1c1c",
   "manifest_note": "manifest.json hashed as JSON with sort_keys=True, indent=2, trailing newline, after removing keys package_content_sha256 and package_hash_spec.",
   "excludes": [
-    "PACKAGE_HASH.json"
+    "PACKAGE_HASH.json",
+    "CANONICAL_PREFLIGHT.json"
   ]
 }
