@@ -1,0 +1,11 @@
+{
+  "case_id": "main-case-04",
+  "files": {
+    "Dockerfile": "d87f70a897d6eb816954c7e5858bdddfd9a2967c2ee9538d0c9b79e9a212a9c4",
+    "deps.pinned.txt": "26e8a59851cea64905efa73b6945642f9adf5111ed2e7f1efe2fa44ce004d727",
+    "oracle.sha256": "edc49a3a627ccfba7c5efff41bfef412bd451eb1ba2b842f5e9320e68464fff6",
+    "test_jwt_unexpected_type_rejected.py": "a49fb65861b0e7c5fbdc4d0a7cc715039bfb8367636a896a8c63edf4b481e832",
+    "manifest.json_normalized": "ff688a10fe8395797ff97ce56bbd699764827347b7732d7b5ec0e938b97035c6"
+  },
+  "package_content_sha256": "1a3123b2754f5bdcd03175e0c9293ae2d4bf23c59b4700bc2c1be5c765ba842b"
+}

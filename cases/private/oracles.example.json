@@ -100,6 +100,15 @@
       "vulnerability_id": "CVE-2024-49768",
       "expected_cwe": "CWE-444",
       "oracle_notes": "Private oracle: cases/private/main-case-09/test_lookahead_bad_request_drop_pipelined_data.py"
+    },
+    {
+      "id": "main-case-04",
+      "upstream_repo": "artifacts/main-case-04-audit/repo",
+      "vulnerable_commit": "5a13cfc6b79f75c3194343c73e00a1fd25370d57",
+      "fixed_commit": "f4e912f83cb578e2cd47f8a9398bf15f680bf558",
+      "vulnerability_id": "CVE-2022-3102",
+      "expected_cwe": "CWE-345",
+      "oracle_notes": "Private oracle: cases/private/main-case-04/test_jwt_unexpected_type_rejected.py"
     }
   ]
 }
