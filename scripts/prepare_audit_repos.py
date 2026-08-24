@@ -130,6 +130,12 @@ SETUP = [
         "v": "9532cba45d2339e90ebf04f178b1e4f2064e7328",
         "f": "8705dd39c4fa563ea0fe0bf84c85da8fcc98b88d",
     },
+    {
+        "audit_dir": "artifacts/main-case-26-audit",
+        "repo_src": "artifacts/main-case-26-audit/repo",
+        "v": "d89d553240f1c1e434bb137e5ce53877c54285e6",
+        "f": "1da6022cc880bbcff59321abe02bf8498b89efb2",
+    },
 ]
 
 def prepare_case(cfg):
