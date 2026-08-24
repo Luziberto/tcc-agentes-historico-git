@@ -154,6 +154,15 @@
       "vulnerability_id": "CVE-2024-34078",
       "expected_cwe": "CWE-79",
       "oracle_notes": "Private oracle: cases/private/main-case-02/test_unicode_normalization_sanitization.py"
+    },
+    {
+      "id": "main-case-11",
+      "upstream_repo": "artifacts/reserve-mechanicalsoup-audit/repo",
+      "vulnerable_commit": "b9c8a0c48e44d70b9128a8e0befa3a50df0e4b58",
+      "fixed_commit": "d57c4a269bba3b9a0c5bfa20292955b849006d9e",
+      "vulnerability_id": "CVE-2023-34457",
+      "expected_cwe": "CWE-200",
+      "oracle_notes": "Private oracle: cases/private/main-case-11/test_upload_file_validation.py"
     }
   ]
 }
