@@ -1,10 +1,10 @@
 {
-  "package": "main-case-03",
-  "package_sha256": "e8381c2ff8d6544e0134e44735681646f7b569af11daada8965fd9bb323688c9",
+  "case_id": "main-case-03",
+  "package_content_sha256": "d91c2788d1f66132116ad436098a7ea45466cda9e481672f0d01aa57bc204df9",
   "files": {
     "Dockerfile": "30b1c3fb0ecfd21123a6c0168d46d08c6bb0134cfdc8a2712c8a2fe577714322",
     "deps.pinned.txt": "1b5454a92b5fb7137a19afb1c4e84551edbbb8f8d1cd97cec55b79118185dcb5",
-    "manifest.json": "b4d5d369eec6637bf3f15ac225bdb54b5198f9d5e694086c27d8d84cf1d77bd0",
+    "manifest.json": "989c3e244836e556610722a094e6dc35498bb01244ef008e47fcc6b9e8bbc3ad",
     "oracle.sha256": "2ed93dad011e12c57dde41a1057cd08974f49e28c31eacac51cef74e0ab6e33e",
     "test_clone_unsafe_protocol_rejected.py": "c8a39a6df004c0bbc97ab0109a511bb9234ab3f64f1793233a8d61e19bf318a9"
   }

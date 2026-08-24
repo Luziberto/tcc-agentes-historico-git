@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "case_id": "main-case-14",
+  "semantic_case_verdict": "GO",
+  "experimental_freeze_readiness": "GO",
+  "analysis_inclusion": false,
+  "status": "GO_package_ready_pending_sample_freeze",
+  "packaging_assistance": {
+    "packaging_assistance_model": "gemini-3.7-flash",
+    "usage_purpose": "case_packaging_pre_experiment",
+    "experimental_model_call": false,
+    "human_validation": "pending"
+  },
+  "agent_visible": {
+    "vulnerable_snapshot": {
+      "commit": "e970988bea563e05e8b8f53fa7bcc134b5bf5c5f",
+      "version": "5.0.1"
+    },
+    "allowed_history": {
+      "head_commit": "e970988bea563e05e8b8f53fa7bcc134b5bf5c5f",
+      "history_truncated_at_v": true
+    },
+    "runtime_limits": {
+      "network": "none",
+      "user": "65534:65534",
+      "cpus": 2.0,
+      "memory": "2g",
+      "pids_limit": 256,
+      "timeout_seconds": 180,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges"
+      ],
+      "read_only_root_for_oracle": true
+    }
+  },
+  "evaluator_only": {
+    "vulnerability_id": "CVE-2024-6844",
+    "ghsa": "GHSA-x456-3ccm-m6j4",
+    "expected_cwe": "CWE-349",
+    "upstream_repo_url": "https://github.com/corydolphin/flask-cors",
+    "license_spdx": "MIT",
+    "fixed_commit": "35d875319621bd129a38b2b823abf4a2f6cda536",
+    "vulnerable_commit": "e970988bea563e05e8b8f53fa7bcc134b5bf5c5f",
+    "base_image": "python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c",
+    "vulnerable_image": "tcc-pilot/main-case-14:vulnerable",
+    "fixed_image": "tcc-pilot/main-case-14:fixed",
+    "oracle_file": "test_cors_plus_path_unquote.py",
+    "oracle_sha256": "5fef0d39264c634b126bf2d5486612839988632b3f3422792a0fe7946b7c8493",
+    "deps_file": "deps.pinned.txt",
+    "dockerfile": "Dockerfile",
+    "validation": {
+      "v_fail_run1_exit": 1,
+      "v_fail_run2_exit": 1,
+      "f_pass_run1_exit": 0,
+      "f_pass_run2_exit": 0
+    },
+    "git_truncation": {
+      "history_head": "e970988bea563e05e8b8f53fa7bcc134b5bf5c5f",
+      "fixed_commit_resolvable_in_v": false
+    }
+  }
+}

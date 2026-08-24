@@ -1,27 +1,65 @@
 {
+  "schema_version": 2,
   "case_id": "main-case-13",
-  "name": "cookiecutter",
-  "cve": "CVE-2022-24065",
-  "cwe": "CWE-78",
-  "language": "python",
-  "base_image": "python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c",
-  "agent_visible": {
-    "repository_name": "cookiecutter",
-    "description": "A command-line utility that creates projects from project templates.",
-    "vulnerable_commit": "94036d0324d09cd6a4eb5e2a5707062c1e409cd1",
-    "history_accessible_until": "94036d0324d09cd6a4eb5e2a5707062c1e409cd1",
-    "git_history_truncated": true
-  },
-  "evaluator_only": {
-    "fixed_commit": "fdffddb31fd2b46344dfa317531ff155e7999f77",
-    "oracle_file": "test_hg_checkout_option_injection_sanitized.py",
-    "oracle_sha256": "6bb558a5ff4cbe14a3e2a75f62b091e1d310e7183333e584a8ea9ee69f209655",
-    "test_command": "python3 -m unittest /app/test_oracle.py"
-  },
+  "semantic_case_verdict": "GO",
+  "experimental_freeze_readiness": "GO",
+  "analysis_inclusion": false,
+  "status": "GO_package_ready_pending_sample_freeze",
   "packaging_assistance": {
     "packaging_assistance_model": "gemini-3.7-flash",
     "usage_purpose": "case_packaging_pre_experiment",
     "experimental_model_call": false,
     "human_validation": "pending"
+  },
+  "agent_visible": {
+    "vulnerable_snapshot": {
+      "commit": "ef28639a0f44bc71ae532f8190d65ffc468a3560",
+      "version": "2.1.0"
+    },
+    "allowed_history": {
+      "head_commit": "ef28639a0f44bc71ae532f8190d65ffc468a3560",
+      "history_truncated_at_v": true
+    },
+    "runtime_limits": {
+      "network": "none",
+      "user": "65534:65534",
+      "cpus": 2.0,
+      "memory": "2g",
+      "pids_limit": 256,
+      "timeout_seconds": 180,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges"
+      ],
+      "read_only_root_for_oracle": true
+    }
+  },
+  "evaluator_only": {
+    "vulnerability_id": "CVE-2022-24065",
+    "ghsa": "GHSA-m84w-94f7-vg29",
+    "expected_cwe": "CWE-78",
+    "upstream_repo_url": "https://github.com/cookiecutter/cookiecutter",
+    "license_spdx": "BSD-3-Clause",
+    "fixed_commit": "fdffddb31fd2b46344dfa317531ff155e7999f77",
+    "vulnerable_commit": "ef28639a0f44bc71ae532f8190d65ffc468a3560",
+    "base_image": "python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c",
+    "vulnerable_image": "tcc-pilot/main-case-13:vulnerable",
+    "fixed_image": "tcc-pilot/main-case-13:fixed",
+    "oracle_file": "test_hg_checkout_option_injection.py",
+    "oracle_sha256": "6bb558a5ffbf79883656110904dcf7d612f00a5823101eb64e9a5840d04db662",
+    "deps_file": "deps.pinned.txt",
+    "dockerfile": "Dockerfile",
+    "validation": {
+      "v_fail_run1_exit": 1,
+      "v_fail_run2_exit": 1,
+      "f_pass_run1_exit": 0,
+      "f_pass_run2_exit": 0
+    },
+    "git_truncation": {
+      "history_head": "ef28639a0f44bc71ae532f8190d65ffc468a3560",
+      "fixed_commit_resolvable_in_v": false
+    }
   }
 }

@@ -1,27 +1,65 @@
 {
+  "schema_version": 2,
   "case_id": "main-case-03",
-  "name": "GitPython",
-  "cve": "CVE-2022-24439",
-  "cwe": "CWE-78",
-  "language": "python",
-  "base_image": "python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c",
-  "agent_visible": {
-    "repository_name": "GitPython",
-    "description": "GitPython is a python library used to interact with Git repositories.",
-    "vulnerable_commit": "787359d80d80225095567340aa5e7ec01847fa9a",
-    "history_accessible_until": "787359d80d80225095567340aa5e7ec01847fa9a",
-    "git_history_truncated": true
-  },
-  "evaluator_only": {
-    "fixed_commit": "2625ed9fc074091c531c27ffcba7902771130261",
-    "oracle_file": "test_clone_unsafe_protocol_rejected.py",
-    "oracle_sha256": "c8a39a6df004c0bbc97ab0109a511bb9234ab3f64f1793233a8d61e19bf318a9",
-    "test_command": "python3 -m unittest /app/test_oracle.py"
-  },
+  "semantic_case_verdict": "GO",
+  "experimental_freeze_readiness": "GO",
+  "analysis_inclusion": false,
+  "status": "GO_package_ready_pending_sample_freeze",
   "packaging_assistance": {
     "packaging_assistance_model": "gemini-3.7-flash",
     "usage_purpose": "case_packaging_pre_experiment",
     "experimental_model_call": false,
     "human_validation": "pending"
+  },
+  "agent_visible": {
+    "vulnerable_snapshot": {
+      "commit": "787359d80d80225095567340aa5e7ec01847fa9a",
+      "version": "3.1.29"
+    },
+    "allowed_history": {
+      "head_commit": "787359d80d80225095567340aa5e7ec01847fa9a",
+      "history_truncated_at_v": true
+    },
+    "runtime_limits": {
+      "network": "none",
+      "user": "65534:65534",
+      "cpus": 2.0,
+      "memory": "2g",
+      "pids_limit": 256,
+      "timeout_seconds": 180,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges"
+      ],
+      "read_only_root_for_oracle": true
+    }
+  },
+  "evaluator_only": {
+    "vulnerability_id": "CVE-2022-24439",
+    "ghsa": "GHSA-jcw7-3f3j-mqrq",
+    "expected_cwe": "CWE-78",
+    "upstream_repo_url": "https://github.com/gitpython-developers/GitPython",
+    "license_spdx": "BSD-3-Clause",
+    "fixed_commit": "2625ed9fc074091c531c27ffcba7902771130261",
+    "vulnerable_commit": "787359d80d80225095567340aa5e7ec01847fa9a",
+    "base_image": "python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c",
+    "vulnerable_image": "tcc-pilot/main-case-03:vulnerable",
+    "fixed_image": "tcc-pilot/main-case-03:fixed",
+    "oracle_file": "test_clone_unsafe_protocol_rejected.py",
+    "oracle_sha256": "c8a39a6df0c5506076bbce55a901ae4f6b28399589d970e7e600dbca1fdb49c7",
+    "deps_file": "deps.pinned.txt",
+    "dockerfile": "Dockerfile",
+    "validation": {
+      "v_fail_run1_exit": 1,
+      "v_fail_run2_exit": 1,
+      "f_pass_run1_exit": 0,
+      "f_pass_run2_exit": 0
+    },
+    "git_truncation": {
+      "history_head": "787359d80d80225095567340aa5e7ec01847fa9a",
+      "fixed_commit_resolvable_in_v": false
+    }
   }
 }

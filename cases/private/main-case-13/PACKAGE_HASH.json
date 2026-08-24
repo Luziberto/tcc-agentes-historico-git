@@ -1,10 +1,10 @@
 {
-  "package": "main-case-13",
-  "package_sha256": "1c356dbb8000b8fd2913890ef9b07f473df2308fae2293ea24a254ade2dc5534",
+  "case_id": "main-case-13",
+  "package_content_sha256": "8d531dbac5aa71f5a6cad1915f74ca3813c15f4c10845e6085db0525cf35e5c2",
   "files": {
     "Dockerfile": "d87f70a897d6eb816954c7e5858bdddfd9a2967c2ee9538d0c9b79e9a212a9c4",
     "deps.pinned.txt": "08edfe0e16e6fe6a06bfe3825aad607e22d98c4022f3c0c02063a729e7808ed2",
-    "manifest.json": "fd18f401fb0d4d1a98c005e3905317a968ec04a7b75fceb8a4853ebe479b06f2",
+    "manifest.json": "338131c6cc251c689e407b9c9db922be64101fe5f048b2a9744607fae2d3203a",
     "oracle.sha256": "802d5ca5c461fb91363952b78155681a14ef10799a33b5daddac11a2889d18e9",
     "test_hg_checkout_option_injection_sanitized.py": "6bb558a5ff4cbe14a3e2a75f62b091e1d310e7183333e584a8ea9ee69f209655"
   }
