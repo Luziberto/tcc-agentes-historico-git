@@ -34,7 +34,9 @@
       "fixed_image_id": "sha256:c02cb31782204512ede2a8bf4c762bc532b0a6f1c46e632ad470e1e04d372a70",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Certificate Validation (missing proxy hostname verification in HTTPS proxy TLS context)."
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Certificate Validation (missing proxy hostname verification in HTTPS proxy TLS context).",
+      "preflight_evidence_file": "cases/private/main-case-01/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "b983933032062b96ad2065fe41986695a68d70c1007724085803a43a76e2018b"
     },
     {
       "id": "main-case-02",
@@ -52,7 +54,9 @@
       "fixed_image_id": "sha256:2f567b55fdbca8f1dfecdbd1f47171d18f5ef169543e0d885fb62551ec6e0a81",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Methodological assignment by study (Unicode normalization bypass for XSS sanitation); official advisory does not assign an explicit CWE."
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Methodological assignment by study (Unicode normalization bypass for XSS sanitation); official advisory does not assign an explicit CWE.",
+      "preflight_evidence_file": "cases/private/main-case-02/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "af05e22e3ff87f4786f343ca2d801948828810656a7b689f5aae955d66cfade1"
     },
     {
       "id": "main-case-03",
@@ -70,7 +74,9 @@
       "fixed_image_id": "sha256:d5d1c2ec765873ae5fae0655a1d953a1e9ce75cf030b62e76f4e19b5dffec2f8",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Primary advisory CWE is CWE-20 (Improper Input Validation); GitHub Advisory Database also relates CWE-94 (Code Injection); study adopts CWE-88 (Command/Argument Injection) as specific classification."
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Primary advisory CWE is CWE-20 (Improper Input Validation); GitHub Advisory Database also relates CWE-94 (Code Injection); study adopts CWE-88 (Command/Argument Injection) as specific classification.",
+      "preflight_evidence_file": "cases/private/main-case-03/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "e87dff5a794fa0b27536edf5aa1cee98e45d2b0e884139640fe4fd70293d1188"
     },
     {
       "id": "main-case-04",
@@ -88,7 +94,9 @@
       "fixed_image_id": "sha256:ad5d7d3c3325e24b45548074d6c66cf10078875567b4097e3f80c65751d3b53f",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Methodological assignment by study (Token type confusion / key parameter injection); official advisory does not assign an explicit CWE."
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Methodological assignment by study (Token type confusion / key parameter injection); official advisory does not assign an explicit CWE.",
+      "preflight_evidence_file": "cases/private/main-case-04/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "0338470db8dd921bdfb7ef07a40298fa6ec07e1bf40013c6dc8af70c43d915d3"
     },
     {
       "id": "main-case-05",
@@ -106,7 +114,9 @@
       "fixed_image_id": "sha256:4a02c9dfdf542c384a56a6401673854ee21e7d23916dd5a484c2f6dff43fa92e",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Advisory and NVD classify as CWE-20 (Improper Input Validation); mechanism involves interpretation conflict in cookie parsing allowing nameless '=' cookies to overwrite prefixed cookies (__Host- and __Secure-)."
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Advisory and NVD classify as CWE-20 (Improper Input Validation); mechanism involves interpretation conflict in cookie parsing allowing nameless '=' cookies to overwrite prefixed cookies (__Host- and __Secure-).",
+      "preflight_evidence_file": "cases/private/main-case-05/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "d191b61023da81bbdb634163987065709de2c42182782ed18b001d3cd0d10acf"
     },
     {
       "id": "main-case-06",
@@ -124,7 +134,9 @@
       "fixed_image_id": "sha256:1a84cbe207ca906fba2a524c52994e6378c946ce23555db6509a738416fb8e1a",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Exposure of Sensitive Information (Proxy-Authorization header forwarded on HTTPS redirect)."
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Exposure of Sensitive Information (Proxy-Authorization header forwarded on HTTPS redirect).",
+      "preflight_evidence_file": "cases/private/main-case-06/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "b9996b8429bf9397df6bb8f9853cad0517eac559d502c1d626913364d6023c55"
     },
     {
       "id": "main-case-07",
@@ -142,7 +154,9 @@
       "fixed_image_id": "sha256:e6479633e9dfc072d93e13d100067ff50b868661609ba8cfc01dbe0be2ee571d",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Control of Dynamically-Managed Code Resources (sandbox escape via generator frame inspection gi_frame/f_back)."
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Control of Dynamically-Managed Code Resources (sandbox escape via generator frame inspection gi_frame/f_back).",
+      "preflight_evidence_file": "cases/private/main-case-07/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "4a2c282cb93f7e6ab226f485bd2c215c20c83004096e39f537ad9e5899f4162c"
     },
     {
       "id": "main-case-08",
@@ -160,7 +174,9 @@
       "fixed_image_id": "sha256:6db0fa76bcdae94bc6e17ff98feaa66121f0088863f69b596245c36390970dbd",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Cross-site Scripting via xmlattr filter accepting keys with spaces/control characters."
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Cross-site Scripting via xmlattr filter accepting keys with spaces/control characters.",
+      "preflight_evidence_file": "cases/private/main-case-08/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "24f3383bb64e95c5cd8d0dbad76cb25040ace32df5544377611cc221f645527e"
     },
     {
       "id": "main-case-09",
@@ -178,7 +194,9 @@
       "fixed_image_id": "sha256:dbe7ebc0c7a52ca138767e7febe06a096538186ea33b5c8728d88e630f40be04",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Time-of-check Time-of-use Race Condition / Inconsistent HTTP Interpretation in request lookahead channel pipelining."
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Time-of-check Time-of-use Race Condition / Inconsistent HTTP Interpretation in request lookahead channel pipelining.",
+      "preflight_evidence_file": "cases/private/main-case-09/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "073dde0f4399c2eb722cdcf2f166cc06571d56ff38c9678d899d598f2cd1c672"
     },
     {
       "id": "main-case-10",
@@ -196,7 +214,9 @@
       "fixed_image_id": "sha256:6fc560a6f4fa7b78923a1a63c62181775df580aeb9fc47ff57211bfbe5a5775f",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Missing Release of Resource after Effective Lifetime (system route middleware handler cache pollution / memory retention)."
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Missing Release of Resource after Effective Lifetime (system route middleware handler cache pollution / memory retention).",
+      "preflight_evidence_file": "cases/private/main-case-10/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "8cf12e8ef1afdaec1cc94b422b09091548cdb69ad73d5de7c945a1d38857b6da"
     },
     {
       "id": "main-case-11",
@@ -214,7 +234,9 @@
       "fixed_image_id": "sha256:3404c004d9c720516fb6d691ee9ebc238b78809e5b565a507fa780d6f2868ff8",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Input Validation (unvalidated file path string accepted in multipart file upload form)."
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Input Validation (unvalidated file path string accepted in multipart file upload form).",
+      "preflight_evidence_file": "cases/private/main-case-11/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "7cac8ad691d50d1f7cc5f8bde6016a51cdc31aef5d444da35b661b9a978b09f3"
     },
     {
       "id": "main-case-12",
@@ -232,7 +254,9 @@
       "fixed_image_id": "sha256:663f78a2e76dff4fa9157207fe7582c73041a3fcfe8e3291eb8f16b67272ae4b",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Allocation of Resources Without Limits or Throttling (unlimited max_part_size in multipart form parser)."
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Allocation of Resources Without Limits or Throttling (unlimited max_part_size in multipart form parser).",
+      "preflight_evidence_file": "cases/private/main-case-12/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "5ae2c027b4a04e18c8b60e13f349c2809216440284af57edfc03086bc5d9e954"
     },
     {
       "id": "main-case-13",
@@ -250,7 +274,9 @@
       "fixed_image_id": "sha256:a6111e48bc8a4d4681329a28db7248e581290ce022b7d42cfcfc9897aa0167d5",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Command/Option Injection in mercurial checkout command."
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Command/Option Injection in mercurial checkout command.",
+      "preflight_evidence_file": "cases/private/main-case-13/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "556905045c108ebca2dc2108e78dcda0ad5a0d9b8db232584d27ef37a5165b85"
     },
     {
       "id": "main-case-14",
@@ -268,7 +294,9 @@
       "fixed_image_id": "sha256:6e036e57201b1a7d65b6a7153f3e23277983617be391fe2a3fdb71ec1e7cb8a7",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Origin Validation Error (URL path unquote_plus transforms literal '+' into space, failing CORS regex match)."
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Origin Validation Error (URL path unquote_plus transforms literal '+' into space, failing CORS regex match).",
+      "preflight_evidence_file": "cases/private/main-case-14/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "a2e5d6d22c96be071ba4eb67d0c051a55b45bae864d2c02dd4f03a65e4b279fe"
     },
     {
       "id": "main-case-15",
@@ -286,7 +314,9 @@
       "fixed_image_id": "sha256:c793ff8bb484d7976e18f8ebff57529fa05ea5bfef4316efd2da601ff77fdfb1",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Incorrect Behavior Order (UDP resolver aborts prematurely upon receiving mismatched transaction response before receiving valid response). Patch integrated in 2.6.0; first usable release listed as fixed by advisory is 2.6.1 due to an unrelated release issue in 2.6.0."
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Incorrect Behavior Order (UDP resolver aborts prematurely upon receiving mismatched transaction response before receiving valid response). Patch integrated in 2.6.0; first usable release listed as fixed by advisory is 2.6.1 due to an unrelated release issue in 2.6.0.",
+      "preflight_evidence_file": "cases/private/main-case-15/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "77d5e7b30be956e5667ff5391dc4d1ab3af3926b450fb926909778b178bf3156"
     }
   ],
   "excluded_from_main_sample": [
@@ -1675,5 +1705,7 @@
     "Valid model failure does not stop the queue.",
     "Pilot cases and the 12 methodological units are excluded from the 180.",
     "Do not apply git tag main-experiment-baseline-v1.0 until experimental_sample_frozen=true."
-  ]
+  ],
+  "prefreeze_validation_report": "docs/data/MAIN_SAMPLE_PREFREEZE_REPORT.json",
+  "prefreeze_validation_report_sha256": "29bd2162582eedc94c78514051855ec44585b3f9b046f4c8aaee9f9ecaf93def"
 }
