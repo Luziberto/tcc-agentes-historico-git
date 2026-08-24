@@ -1,0 +1,27 @@
+{
+  "case_id": "main-case-11",
+  "name": "MechanicalSoup",
+  "cve": "CVE-2023-34457",
+  "cwe": "CWE-200",
+  "language": "python",
+  "base_image": "python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c",
+  "agent_visible": {
+    "repository_name": "MechanicalSoup",
+    "description": "A Python library for automating interaction with websites.",
+    "vulnerable_commit": "b9c8a0c48e44d70b9128a8e0befa3a50df0e4b58",
+    "history_accessible_until": "b9c8a0c48e44d70b9128a8e0befa3a50df0e4b58",
+    "git_history_truncated": true
+  },
+  "evaluator_only": {
+    "fixed_commit": "d57c4a269bba3b9a0c5bfa20292955b849006d9e",
+    "oracle_file": "test_upload_file_validation.py",
+    "oracle_sha256": "8a1354c820df5e1d2e8fa232afa7442acf4b56dddda28410efb74ee25217e9b9",
+    "test_command": "python3 -m unittest /app/test_oracle.py"
+  },
+  "packaging_assistance": {
+    "packaging_assistance_model": "gemini-3.7-flash",
+    "usage_purpose": "case_packaging_pre_experiment",
+    "experimental_model_call": false,
+    "human_validation": "pending"
+  }
+}

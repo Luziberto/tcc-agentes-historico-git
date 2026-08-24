@@ -27,6 +27,7 @@ Critérios fixos:
 | 14 | 2026-08-24 | aiohttp | CVE-2024-52303 | aio-libs/aiohttp | **GO** | Poluição de cache de middleware via rotas de erro do sistema (SystemRoute / 405). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_10_AUDIT.md` |
 | 15 | 2026-08-24 | tornado | CVE-2024-52804 | tornadoweb/tornado | **NO-GO** | Vulnerabilidade de consumo de CPU / complexidade quadrática em parsing de cookie com escape. Diferenciação depende exclusivamente de limiar de tempo de execução/CPU, violando o critério de determinismo estrito. | `docs/MAIN_CASE_11_TORNADO_NO_GO_AUDIT.md` |
 | 16 | 2026-08-24 | html-sanitizer | CVE-2024-34078 | matthiask/html-sanitizer | **GO** | Bypass de sanitização XSS via tags em Unicode fullwidth normalizadas após o parser. Substituto do slot 02. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_02_AUDIT.md` |
+| 17 | 2026-08-24 | MechanicalSoup | CVE-2023-34457 | MechanicalSoup/MechanicalSoup | **GO** | Divulgação não autorizada de informações locais via aceitação de strings de caminho de arquivo em campos file input de formulários multipart. Substituto do slot 11. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_11_AUDIT.md` |
 
 ---
 
@@ -36,8 +37,7 @@ Critérios fixos:
 - **Lote B**: Concluído (Jinja [GO], starlette [GO], python-multipart [NO-GO], waitress [GO])
 - **Lote C**: Concluído (jwcrypto [GO], dnspython [GO], cookiecutter [GO])
 - **Lote D**: Concluído (GitPython [GO], aiohttp [GO], tornado [NO-GO])
-- **Reservas (para slots 02 [preenchido por html-sanitizer], 11 e 14 com NO-GO — faltam 2 GOs)**:
-  - 1ª opção: MechanicalSoup (CVE-2023-34457)
-  - 2ª opção: flask-cors (CVE-2024-6844)
-  - 3ª opção: h11 (CVE-2025-43859)
-  - 4ª opção: authlib (CVE-2025-59420)
+- **Reservas (para slots 02 [preenchido por html-sanitizer], 11 [preenchido por MechanicalSoup] e 14 com NO-GO — falta 1 GO para 15/15)**:
+  - 1ª opção para slot 14: flask-cors (CVE-2024-6844 / CVE-2020-25032)
+  - 2ª opção: h11 (CVE-2025-43859)
+  - 3ª opção: authlib (CVE-2025-59420)
