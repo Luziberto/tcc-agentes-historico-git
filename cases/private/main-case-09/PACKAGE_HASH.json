@@ -1,0 +1,11 @@
+{
+  "case_id": "main-case-09",
+  "files": {
+    "Dockerfile": "0c2230fb5e9d58b071f234f05332c40332fcb2b32c2325a64f40656761c1a395",
+    "deps.pinned.txt": "e3969825d5d0c2c8d6492d3ea8854ba2868d2fb02771079375e3103fb336da4f",
+    "oracle.sha256": "e8e016872515664c96fd5851ec2623be2a86c85daa3a7f23f33752bd2f6a7324",
+    "test_lookahead_bad_request_drop_pipelined_data.py": "5079b86b406bf6f8591b559fc533bb12b7dd231058c0d778bf3983d5aae27ad7",
+    "manifest.json_normalized": "8309be6a8fbd94130541dd5b838db80687784b07b85f2f6c4a36cc277a126c7c"
+  },
+  "package_content_sha256": "c0765406b0e7b97073c579a708069546ddd81115701a251e8bc825def2840143"
+}

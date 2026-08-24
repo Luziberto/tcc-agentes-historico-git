@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "case_id": "main-case-09",
+  "semantic_case_verdict": "GO",
+  "experimental_freeze_readiness": "GO",
+  "analysis_inclusion": false,
+  "status": "GO_package_ready_pending_sample_freeze",
+  "packaging_assistance": {
+    "packaging_assistance_model": "gemini-3.7-flash",
+    "usage_purpose": "case_packaging_pre_experiment",
+    "experimental_model_call": false,
+    "human_validation": "pending"
+  },
+  "agent_visible": {
+    "vulnerable_snapshot": {
+      "commit": "8aaeb4952506aad92b84340f0f76bcaae0ec7a10",
+      "version": "3.0.1"
+    },
+    "allowed_history": {
+      "head_commit": "8aaeb4952506aad92b84340f0f76bcaae0ec7a10",
+      "history_truncated_at_v": true
+    },
+    "runtime_limits": {
+      "network": "none",
+      "user": "65534:65534",
+      "cpus": 1.0,
+      "memory": "1g",
+      "pids_limit": 128,
+      "timeout_seconds": 180,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges"
+      ],
+      "read_only_root_for_oracle": true
+    }
+  },
+  "evaluator_only": {
+    "vulnerability_id": "CVE-2024-49768",
+    "ghsa": "GHSA-3f84-cmd9-kw8x",
+    "expected_cwe": "CWE-444",
+    "upstream_repo_url": "https://github.com/Pylons/waitress",
+    "license_spdx": "ZPL-2.1",
+    "fixed_commit": "cba1570535e9f85c184e9c5db2cf47cf5a8406f3",
+    "vulnerable_commit": "8aaeb4952506aad92b84340f0f76bcaae0ec7a10",
+    "vulnerable_version": "3.0.1",
+    "fixed_version": "3.0.1",
+    "base_image": "python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c",
+    "vulnerable_image": "tcc-pilot/main-case-09:vulnerable",
+    "fixed_image": "tcc-pilot/main-case-09:fixed",
+    "vulnerable_image_id": "sha256:148f670f6421bf3828d40a87005d01d0291934017e0bcbb75b7d077bfae0a89a",
+    "fixed_image_id": "sha256:7782e8653fd3ae569aaf231a97654be880c9766847c381ceb574d22781ace246",
+    "oracle_file": "test_lookahead_bad_request_drop_pipelined_data.py",
+    "oracle_sha256": "5079b86b406bf6f8591b559fc533bb12b7dd231058c0d778bf3983d5aae27ad7",
+    "deps_file": "deps.pinned.txt",
+    "dockerfile": "Dockerfile",
+    "validation_reeval_utc": "2026-08-24T16:15:00Z",
+    "validation": {
+      "v_fail_run1_exit": 1,
+      "v_fail_run2_exit": 1,
+      "f_pass_run1_exit": 0,
+      "f_pass_run2_exit": 0,
+      "functional_v_exit": 0,
+      "functional_f_exit": 0
+    },
+    "functional_failures_expected": [],
+    "functional_summary": "660 passed on V and 661 passed on F (test_wasyncore deselected due to read-only filesystem socket creation) under strict runtime limits.",
+    "git_truncation": {
+      "history_head": "8aaeb4952506aad92b84340f0f76bcaae0ec7a10",
+      "cat_file_F": "git cat-file -e F exit 128 (object absent)",
+      "fsck_no_reflogs_unreachable": "empty output (0 bytes)"
+    },
+    "threats_to_validity": [
+      "Public 2024 advisory GHSA-3f84-cmd9-kw8x may be present in pre-training data; withhold identifiers from agents.",
+      "Oracle simulates socket feed directly without network or timing dependency."
+    ]
+  },
+  "canonical_private_dir": "cases/private/main-case-09/",
+  "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
+  "package_content_sha256": "c0765406b0e7b97073c579a708069546ddd81115701a251e8bc825def2840143",
+  "package_hash_spec": "cases/private/main-case-09/PACKAGE_HASH.json"
+}
