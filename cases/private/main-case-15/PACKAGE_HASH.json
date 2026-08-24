@@ -1,0 +1,11 @@
+{
+  "case_id": "main-case-15",
+  "files": {
+    "Dockerfile": "d87f70a897d6eb816954c7e5858bdddfd9a2967c2ee9538d0c9b79e9a212a9c4",
+    "deps.pinned.txt": "19c058649d2d08bbf4572d87a14d9ab83edcd1a08651006afbedce91f5b4c84b",
+    "oracle.sha256": "f0e71173b0e13b5e0734896d5d68c0c627969bbf0ead00492c3b6b36ec8b08ec",
+    "test_udp_mismatched_response_ignored.py": "c3fecaf359eca731c8884f54718903de6bc90e84bc4c4a39ab46353241500148",
+    "manifest.json_normalized": "c98ebfdea747bc61aef5d30c3b16b77da374955d7bf03503113a226db81231fb"
+  },
+  "package_content_sha256": "0ea7fa8f35cc3a3376c7e6aa47efb11b3fd540a89f277722cf421c98c66958d0"
+}

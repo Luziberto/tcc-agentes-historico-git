@@ -1,6 +1,6 @@
 # Shortlist offline — 15 casos da amostra principal
 
-**Status:** 8/15 pacotes GO (`main-case-01` urllib3, `main-case-05` Werkzeug, `main-case-07` RestrictedPython, `main-case-06` requests, `main-case-08` Jinja, `main-case-12` starlette, `main-case-09` waitress, `main-case-04` jwcrypto). Amostra **não** congelada. Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
+**Status:** 9/15 pacotes GO (`main-case-01` urllib3, `main-case-05` Werkzeug, `main-case-07` RestrictedPython, `main-case-06` requests, `main-case-08` Jinja, `main-case-12` starlette, `main-case-09` waitress, `main-case-04` jwcrypto, `main-case-15` dnspython). Amostra **não** congelada. Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
 **Fonte:** Vul4Py `dataset/vul4py.csv` (https://github.com/tabudz/vul4py).  
 **Regra:** 1 vulnerabilidade por projeto; excluir PyJWT, Bleach e WebOb (id, pacote, CVE, GHSA).
 
@@ -35,7 +35,7 @@ Slots 03, 04, 06, 08–15: `PENDING`. Slot 01: pacote GO; slot 02: **NO-GO** (`d
 | 12 | starlette | CVE-2024-47874 | encode/starlette | `fd038f3070c302bff17ef7d173dbb0b007617733` | **GO** (`docs/MAIN_CASE_12_AUDIT.md`) |
 | 13 | cookiecutter | CVE-2022-24065 | cookiecutter/cookiecutter | `fdffddb31fd2b46344dfa317531ff155e7999f77` | PENDING |
 | 14 | python-multipart | CVE-2024-53981 | Kludex/python-multipart | `c4fe4d3cebc08c660e57dd709af1ffa7059b3177` | **NO-GO** (`docs/MAIN_CASE_14_PYTHON_MULTIPART_NO_GO_AUDIT.md`) |
-| 15 | dnspython | CVE-2023-29483 | rthalley/dnspython | `0ea5ad0a4583e1f519b9bcc67cfac381230d9cf2` | PENDING |
+| 15 | dnspython | CVE-2023-29483 | rthalley/dnspython | `f66e25b5f549acf66d1fb6ead13eb3cff7d09af3` | **GO** (`docs/MAIN_CASE_15_AUDIT.md`) |
 
 Reservas se algum slot falhar na auditoria (mesmo projeto não duplicar na amostra):
 
