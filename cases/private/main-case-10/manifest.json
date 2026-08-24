@@ -1,0 +1,27 @@
+{
+  "case_id": "main-case-10",
+  "name": "aiohttp",
+  "cve": "CVE-2024-52303",
+  "cwe": "CWE-400",
+  "language": "python",
+  "base_image": "python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c",
+  "agent_visible": {
+    "repository_name": "aiohttp",
+    "description": "Async http client/server framework for asyncio and Python.",
+    "vulnerable_commit": "158bf304bdd8047eec192540fa5bf7fe3862bffd",
+    "history_accessible_until": "158bf304bdd8047eec192540fa5bf7fe3862bffd",
+    "git_history_truncated": true
+  },
+  "evaluator_only": {
+    "fixed_commit": "bc15db61615079d1b6327ba42c682f758fa96936",
+    "oracle_file": "test_system_route_middleware_cache.py",
+    "oracle_sha256": "e8d46698bde075775410529b295089bc2a913ee9607b92848b583816032f357c",
+    "test_command": "python3 -m unittest /app/test_oracle.py"
+  },
+  "packaging_assistance": {
+    "packaging_assistance_model": "gemini-3.7-flash",
+    "usage_purpose": "case_packaging_pre_experiment",
+    "experimental_model_call": false,
+    "human_validation": "pending"
+  }
+}
