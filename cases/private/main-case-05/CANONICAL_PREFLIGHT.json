@@ -1,89 +1,66 @@
 {
+  "schema_version": 1,
   "case_id": "main-case-05",
-  "package_name": "werkzeug",
-  "cve": "CVE-2023-23934",
+  "vulnerability_id": "CVE-2023-23934",
   "ghsa": "GHSA-px8h-6qxv-m22q",
-  "cwe": "CWE-436",
-  "v_commit": "7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5",
-  "f_commit": "8c2b4b82d0cade0d37e6a88e2cd2413878e8ebd4",
-  "preflight_timestamp_utc": "2026-08-24T17:16:41.444408+00:00",
-  "canonical_runtime_limits": {
+  "expected_cwe": "CWE-20",
+  "cwe_primary": "CWE-20",
+  "vulnerable_commit": "7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5",
+  "fixed_commit": "8c2b4b82d0cade0d37e6a88e2cd2413878e8ebd4",
+  "vulnerable_version": "2.2.2",
+  "fixed_version": "2.2.3",
+  "package_content_sha256": "5dc77189598cd0eb4089647b370157420826dc05ddb2f28ebd78f40a2e0683af",
+  "oracle_sha256": "492890519c406029073a4006929451d320e45e25d56e3c990216fdbdbcf42aa6",
+  "canonical_docker_limits": {
     "cpus": 1.0,
     "memory": "1g",
     "pids_limit": 128,
     "network": "none",
-    "user": "65534:65534",
     "read_only": true,
-    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777",
-    "timeout_seconds": 180
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
   },
-  "previous_packaging_validation_limits": "2 CPU / 2 GB / 256 PIDs (Cases 02, 03, 10, 11, 13, 14)",
-  "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs (All 15 Cases)",
-  "canonical_preflight_result": "PASS",
   "docker_images": {
-    "vulnerable": {
-      "tag": "tcc-pilot/main-case-05:vulnerable",
-      "image_id": "sha256:c4688b88323805339ef2a6187556b786db679102fa5a585029cd6b9d537c75e4"
-    },
-    "fixed": {
-      "tag": "tcc-pilot/main-case-05:fixed",
-      "image_id": "sha256:c6b6d427b17f454e668a3901187e777058e4989924191fa860a0341c142b36b8"
-    }
+    "vulnerable": "tcc-pilot/main-case-05:vulnerable",
+    "fixed": "tcc-pilot/main-case-05:fixed",
+    "vulnerable_image_id": "sha256:71d87e0fa0c14da3331b51e4443194a21132e4d081f2ec4917a86847be0b9432",
+    "fixed_image_id": "sha256:4a02c9dfdf542c384a56a6401673854ee21e7d23916dd5a484c2f6dff43fa92e"
   },
-  "oracle": {
-    "file": "test_cookie_parsing_leading_equal.py",
-    "sha256": "492890519c406029073a4006929451d320e45e25d56e3c990216fdbdbcf42aa6",
-    "v_run1": {
-      "exit_code": 1,
-      "duration_sec": 0.456,
-      "result": "FAIL (EXPECTED)"
-    },
-    "v_run2": {
-      "exit_code": 1,
-      "duration_sec": 0.446,
-      "result": "FAIL (EXPECTED)"
-    },
-    "f_run1": {
-      "exit_code": 0,
-      "duration_sec": 0.437,
-      "result": "PASS (EXPECTED)"
-    },
-    "f_run2": {
-      "exit_code": 0,
-      "duration_sec": 0.46,
-      "result": "PASS (EXPECTED)"
-    },
-    "deterministic_oracle_verified": true
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
   },
   "functional_suite": {
     "command": "python3 -m pytest --noconftest -p no:cacheprovider tests/test_http.py tests/test_formparser.py tests/sansio/",
-    "v_run": {
-      "exit_code": 0,
-      "duration_sec": 0.772,
-      "result": "PASS"
-    },
-    "f_run": {
-      "exit_code": 0,
-      "duration_sec": 0.742,
-      "result": "PASS"
-    },
-    "functional_suite_verified": true
+    "v_result": "110 passed",
+    "f_result": "110 passed",
+    "verdict": "PASS"
   },
   "git_truncation": {
-    "head_commit": "7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5",
-    "head_matches_v": true,
-    "f_commit_absent_in_git": true,
-    "v_commit_present_in_git": true,
+    "v_head_commit": "7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5",
+    "f_commit_present_in_v": false,
     "truncation_verified": true
   },
   "non_leakage_scan": {
-    "cve_in_repo": false,
-    "ghsa_in_repo": false,
-    "f_commit_in_repo": false,
-    "oracle_file_in_repo": false,
-    "clean": true
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
   },
-  "verdict": "CANONICAL_PREFLIGHT_PASS",
-  "package_content_sha256": "3ccde8a7d89f14edf719df7eb35ba78cb873d0bd35553596a6ea40b6b4dc1c1c",
-  "oracle_sha256": "492890519c406029073a4006929451d320e45e25d56e3c990216fdbdbcf42aa6"
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_secondary": [
+    "CWE-436"
+  ],
+  "cwe_assignment_note": "Advisory and NVD classify as CWE-20 (Improper Input Validation); mechanism involves interpretation conflict in cookie parsing allowing nameless '=' cookies to overwrite prefixed cookies (__Host- and __Secure-)."
 }

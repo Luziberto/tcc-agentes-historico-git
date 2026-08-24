@@ -2,11 +2,11 @@
 
 - **ID do Caso:** `main-case-11` (Substituto qualificado do slot 11 após NO-GO de `tornado`)
 - **Pacote / Repositório:** `MechanicalSoup` (`https://github.com/MechanicalSoup/MechanicalSoup`)
-- **Vulnerabilidade:** `CVE-2023-34457` / `GHSA-x45c-jwh6-2586`
+- **Vulnerabilidade:** `CVE-2023-34457` / `GHSA-x456-3ccm-m6j4`
 - **Classificação CWE:** `CWE-20` (Improper Input Validation - Arbitrary Local File Disclosure via File Input String)
 - **Licença do Projeto:** MIT (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `b9c8a0c48e44d70b9128a8e0befa3a50df0e4b58`

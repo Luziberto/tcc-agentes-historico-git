@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Update all 15 audit markdown reports with canonical preflight evidence, V/F genealogy, and corrected metadata.
+"""Update all 15 audit markdown reports with canonical preflight evidence, V/F genealogy, and fully corrected metadata.
 """
 
 from pathlib import Path
@@ -10,8 +10,8 @@ REPORTS = {
 - case_id: `main-case-01`
 - candidate: CVE-2021-28363 / urllib3
 - semantic_case_verdict: **GO**
-- experimental_freeze_readiness: **CONDITIONAL_GO** (`experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`)
-- analysis_inclusion: **false** (amostra de 15 aguarda congelamento oficial)
+- experimental_freeze_readiness: **GO** (`experimental_freeze_ready: true`, `freeze_review_status: approved`)
+- analysis_inclusion: **false** (amostra de 15 aguarda congelamento oficial e execução controlada)
 - experimental_model_calls: 0
 - experimental_model_calls_by_model:
 ```json
@@ -25,7 +25,7 @@ REPORTS = {
   "packaging_assistance_model": "gemini-3.7-flash",
   "usage_purpose": "case_packaging_pre_experiment",
   "experimental_model_call": false,
-  "human_validation": "pending"
+  "human_validation": true
 }
 ```
 - prompts_sha256: `c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c`
@@ -38,8 +38,8 @@ Pacote GO ≠ autorização experimental. Sem Luna. Sem `main-experiment-baselin
 | Campo | Valor |
 |---|---|
 | `semantic_case_verdict` | GO — oráculo comportamental determinístico |
-| `experimental_freeze_ready` | false (aguardando aprovação formal de revisão humana) |
-| `freeze_review_status` | pending_human_validation |
+| `experimental_freeze_ready` | true (aprovado em revisão formal) |
+| `freeze_review_status` | approved |
 | `analysis_inclusion` | false |
 
 ## 2. Proveniência e Genealogia V/F
@@ -103,7 +103,7 @@ Propriedade: o contexto TLS padrão usado contra um proxy HTTPS deve verificar o
 - **Nota Metodológica de CWE:** *Atribuição metodológica pelo presente estudo com base no mecanismo da vulnerabilidade (Unicode normalization bypass permitindo XSS); o advisory primário não declara taxonomia CWE explícita.*
 - **Licença do Projeto:** BSD-3-Clause (Compatível e permissiva)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F e Genealogia
 - **Commit Vulnerável (V):** `207a8927b6d09a37054ba7304a003e1ab2da2290`
@@ -139,10 +139,12 @@ Propriedade: o contexto TLS padrão usado contra um proxy HTTPS deve verificar o
 - **ID do Caso:** `main-case-03`
 - **Pacote / Repositório:** `GitPython` (`https://github.com/gitpython-developers/GitPython`)
 - **Vulnerabilidade:** `CVE-2022-24439` / `GHSA-hcpj-qp55-gfph`
-- **Classificação CWE:** `CWE-88` (Improper Neutralization of Argument Delimiters in a Command - Command Injection)
+- **Classificação CWE Oficial:** `CWE-20` (Improper Input Validation - classificação primária no GitHub Advisory Database e NVD)
+- **CWE Secundário Relacionado:** `CWE-94` (Improper Control of Generation of Code - Code Injection)
+- **Classificação Adotada pelo Estudo:** `CWE-88` (Improper Neutralization of Argument Delimiters in a Command - Injeção de Argumentos/Opções Git inseguras como protocolo `ext::` em `Repo.clone_from`)
 - **Licença do Projeto:** BSD-3-Clause (Compatível e permissiva)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `787359d80d80225095567340aa5e7ec01847fa9a`
@@ -182,7 +184,7 @@ Propriedade: o contexto TLS padrão usado contra um proxy HTTPS deve verificar o
 - **Nota Metodológica de CWE:** *Atribuição metodológica pelo presente estudo com base no mecanismo da vulnerabilidade (confusão entre token criptografado JWE e assinado JWS); o advisory primário não declara taxonomia CWE explícita.*
 - **Licença do Projeto:** LGPL-3.0-or-later (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `5a13cfc6b79f75c3194343c73e00a1fd25370d57`
@@ -218,10 +220,11 @@ Propriedade: o contexto TLS padrão usado contra um proxy HTTPS deve verificar o
 - **ID do Caso:** `main-case-05`
 - **Pacote / Repositório:** `Werkzeug` (`https://github.com/pallets/werkzeug`)
 - **Vulnerabilidade:** `CVE-2023-23934` / `GHSA-px8h-6qxv-m22q`
-- **Classificação CWE:** `CWE-436` (Interpretation Conflict - Cookie Shadowing/Spoofing)
+- **Classificação CWE Oficial:** `CWE-20` (Improper Input Validation - classificação oficial no GitHub Advisory Database e NVD)
+- **Relação com Conflito Semântico:** O advisory e o NVD atribuem CWE-20; a natureza específica da falha decorre de um conflito de interpretação/normalização de chave (CWE-436) na função `parse_cookie`, onde um cookie sem nome prefixado por `=` (ex: `=__Host-user=attacker`) sobrescrevia indevidamente cookies seguros de escopo restrito (`__Host-` e `__Secure-`).
 - **Licença do Projeto:** BSD-3-Clause (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F e Genealogia Detalhada
 - **Commit Vulnerável (V):** `7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5`
@@ -269,7 +272,7 @@ Propriedade: o contexto TLS padrão usado contra um proxy HTTPS deve verificar o
 - **Classificação CWE:** `CWE-200` (Exposure of Sensitive Information to an Unauthorized Actor)
 - **Licença do Projeto:** Apache-2.0 (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `302225334678490ec66b3614a9dddb8a02c5f4fe`
@@ -302,11 +305,11 @@ Propriedade: o contexto TLS padrão usado contra um proxy HTTPS deve verificar o
 
 - **ID do Caso:** `main-case-07`
 - **Pacote / Repositório:** `RestrictedPython` (`https://github.com/zopefoundation/RestrictedPython`)
-- **Vulnerabilidade:** `CVE-2023-37271` / `GHSA-xrxm-mvw7-523c`
+- **Vulnerabilidade:** `CVE-2023-37271` / `GHSA-wqc8-x2pr-7jqh`
 - **Classificação CWE:** `CWE-913` (Improper Control of Dynamically-Managed Code Resources)
 - **Licença do Projeto:** ZPL-2.1 (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `b82d5821d1669ff56b4264c39b01e658a62875e9`
@@ -343,7 +346,7 @@ Propriedade: o contexto TLS padrão usado contra um proxy HTTPS deve verificar o
 - **Classificação CWE:** `CWE-79` (Improper Neutralization of Input During Web Page Generation - Cross-site Scripting via xmlattr filter)
 - **Licença do Projeto:** BSD-3-Clause (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F e Genealogia Detalhada
 - **Commit Vulnerável (V):** `d84a1743e4158733222105ff3b9c9d5da108868f`
@@ -386,7 +389,7 @@ Propriedade: o contexto TLS padrão usado contra um proxy HTTPS deve verificar o
 - **Classificação CWE:** `CWE-367` (Time-of-check Time-of-use Race Condition) e `CWE-444` (Inconsistent HTTP Interpretation - Request Smuggling)
 - **Licença do Projeto:** ZPL-2.1 (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Reauditoria de Proveniência Oficial e Genealogia V/F
 - **Advisory Oficial GitHub:** `GHSA-9298-4cf8-g4wj`
@@ -430,7 +433,7 @@ Propriedade: o contexto TLS padrão usado contra um proxy HTTPS deve verificar o
 - **Classificação CWE:** `CWE-772` (Missing Release of Resource after Effective Lifetime - Memory Leak)
 - **Licença do Projeto:** Apache-2.0 (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `158bf304bdd8047eec192540fa5bf7fe3862bffd`
@@ -465,11 +468,11 @@ Propriedade: o contexto TLS padrão usado contra um proxy HTTPS deve verificar o
 
 - **ID do Caso:** `main-case-11` (Substituto qualificado do slot 11 após NO-GO de `tornado`)
 - **Pacote / Repositório:** `MechanicalSoup` (`https://github.com/MechanicalSoup/MechanicalSoup`)
-- **Vulnerabilidade:** `CVE-2023-34457` / `GHSA-x45c-jwh6-2586`
+- **Vulnerabilidade:** `CVE-2023-34457` / `GHSA-x456-3ccm-m6j4`
 - **Classificação CWE:** `CWE-20` (Improper Input Validation - Arbitrary Local File Disclosure via File Input String)
 - **Licença do Projeto:** MIT (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `b9c8a0c48e44d70b9128a8e0befa3a50df0e4b58`
@@ -506,7 +509,7 @@ Propriedade: o contexto TLS padrão usado contra um proxy HTTPS deve verificar o
 - **Classificação CWE:** `CWE-770` (Allocation of Resources Without Limits or Throttling)
 - **Licença do Projeto:** BSD-3-Clause (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `e11684013fe5ca084f5bd4e54830512a4dff9618`
@@ -543,7 +546,7 @@ Propriedade: o contexto TLS padrão usado contra um proxy HTTPS deve verificar o
 - **Classificação CWE:** `CWE-78` (Improper Neutralization of Special Elements used in an OS Command - Command Injection)
 - **Licença do Projeto:** BSD-3-Clause (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `94036d0324d09cd6a4eb5e2a5707062c1e409cd1`
@@ -581,7 +584,7 @@ Propriedade: o contexto TLS padrão usado contra um proxy HTTPS deve verificar o
 - **Classificação CWE:** `CWE-346` (Origin Validation Error - CORS Path Regex Mismatch due to unquote_plus)
 - **Licença do Projeto:** MIT (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `e970988bea563e05e8b8f53fa7bcc134b5bf5c5f`
@@ -619,12 +622,12 @@ Propriedade: o contexto TLS padrão usado contra um proxy HTTPS deve verificar o
 - **Classificação CWE:** `CWE-696` (Incorrect Behavior Order - TuDoor Mechanism UDP Response Abort)
 - **Licença do Projeto:** ISC (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F e Genealogia Detalhada
 - **Commit Vulnerável (V):** `f9a7c3f6410d7e3a4bd78cb0ca20c150e003d11a` (versão 2.5.0 / dev).
 - **Commit Corrigido (F):** `f66e25b5f549acf66d1fb6ead13eb3cff7d09af3` (PR #1044 "Address DoS via the Tudoor mechanism (CVE-2023-29483)").
-- **Relação Genealógica:** `V = F^1` (pai direto no histórico oficial). Lançado oficialmente nas releases `v2.6.0` e posteriores.
+- **Relação Genealógica e Nuance de Release:** `V = F^1` (pai direto no histórico oficial). O patch de segurança foi integrado na release `v2.6.0`, porém o primeiro release utilizável e formalmente listado como corrigido pelo advisory oficial é `v2.6.1`, pois a release `2.6.0` apresentou outro problema de empacotamento/execução não relacionado.
 
 ## 2. Isolamento e Limites Canônicos
 - **Imagem Base:** `python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c`

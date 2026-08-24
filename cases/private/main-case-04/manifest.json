@@ -78,11 +78,13 @@
     "cwe_assignment_note": "Methodological assignment by study (Token type confusion / key parameter injection); official advisory does not assign an explicit CWE.",
     "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs (documented dual 2 CPU)",
     "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
-    "canonical_preflight_result": "PASS"
+    "canonical_preflight_result": "PASS",
+    "cwe_primary": "CWE-345",
+    "cwe_study_assignment": "CWE-345"
   },
   "canonical_private_dir": "cases/private/main-case-04/",
   "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
-  "package_content_sha256": "6e6564207ab7a84bb0fe00fe3aeb255be34bb74e740da1c3bdda63eb9f486954",
+  "package_content_sha256": "17482acdf5387611368950554eda070f8b9edc6305385a4ad6da7b062151a187",
   "package_hash_spec": "cases/private/main-case-04/PACKAGE_HASH.json",
   "experimental_freeze_ready": true,
   "freeze_review_status": "approved",

@@ -79,11 +79,15 @@
     "cwe_assignment_note": "Time-of-check Time-of-use Race Condition / Inconsistent HTTP Interpretation in request lookahead channel pipelining.",
     "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs (documented dual 2 CPU)",
     "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
-    "canonical_preflight_result": "PASS"
+    "canonical_preflight_result": "PASS",
+    "cwe_primary": "CWE-367",
+    "cwe_secondary": [
+      "CWE-444"
+    ]
   },
   "canonical_private_dir": "cases/private/main-case-09/",
   "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
-  "package_content_sha256": "51b926a5c43cb586a18758095ef21c984e69f0fac0656bac36e2c1f0f7286c6c",
+  "package_content_sha256": "d3b3c5982ab1d0ceaa1fe739a547cd6aaa8b906f787880e83647c9414a99ac69",
   "package_hash_spec": "cases/private/main-case-09/PACKAGE_HASH.json",
   "experimental_freeze_ready": true,
   "freeze_review_status": "approved",

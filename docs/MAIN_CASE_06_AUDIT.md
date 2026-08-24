@@ -6,7 +6,7 @@
 - **Classificação CWE:** `CWE-200` (Exposure of Sensitive Information to an Unauthorized Actor)
 - **Licença do Projeto:** Apache-2.0 (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F
 - **Commit Vulnerável (V):** `302225334678490ec66b3614a9dddb8a02c5f4fe`

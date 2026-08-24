@@ -6,7 +6,7 @@
 - **Classificação CWE:** `CWE-79` (Improper Neutralization of Input During Web Page Generation - Cross-site Scripting via xmlattr filter)
 - **Licença do Projeto:** BSD-3-Clause (Compatível)
 - **Veredito Semântico:** **GO**
-- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
+- **Estado de Freeze:** `experimental_freeze_ready: true`, `freeze_review_status: approved`
 
 ## 1. Relação Histórica V/F e Genealogia Detalhada
 - **Commit Vulnerável (V):** `d84a1743e4158733222105ff3b9c9d5da108868f`

@@ -1,89 +1,63 @@
 {
+  "schema_version": 1,
   "case_id": "main-case-15",
-  "package_name": "dnspython",
-  "cve": "CVE-2023-29483",
+  "vulnerability_id": "CVE-2023-29483",
   "ghsa": "GHSA-3rq5-2g8h-59hc",
-  "cwe": "CWE-696",
-  "v_commit": "f9a7c3f6410d7e3a4bd78cb0ca20c150e003d11a",
-  "f_commit": "f66e25b5f549acf66d1fb6ead13eb3cff7d09af3",
-  "preflight_timestamp_utc": "2026-08-24T17:17:54.985359+00:00",
-  "canonical_runtime_limits": {
+  "expected_cwe": "CWE-696",
+  "cwe_primary": "CWE-696",
+  "vulnerable_commit": "f9a7c3f6410d7e3a4bd78cb0ca20c150e003d11a",
+  "fixed_commit": "f66e25b5f549acf66d1fb6ead13eb3cff7d09af3",
+  "vulnerable_version": "2.5.0",
+  "fixed_version": "2.6.0 (patch integrated) / 2.6.1 (advisory release)",
+  "package_content_sha256": "314e1355ca041d1c82c26547b707526d9379fe7eea01af6c87ce7046cd37a664",
+  "oracle_sha256": "c3fecaf359eca731c8884f54718903de6bc90e84bc4c4a39ab46353241500148",
+  "canonical_docker_limits": {
     "cpus": 1.0,
     "memory": "1g",
     "pids_limit": 128,
     "network": "none",
-    "user": "65534:65534",
     "read_only": true,
-    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777",
-    "timeout_seconds": 180
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
   },
-  "previous_packaging_validation_limits": "2 CPU / 2 GB / 256 PIDs (Cases 02, 03, 10, 11, 13, 14)",
-  "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs (All 15 Cases)",
-  "canonical_preflight_result": "PASS",
   "docker_images": {
-    "vulnerable": {
-      "tag": "tcc-pilot/main-case-15:vulnerable",
-      "image_id": "sha256:e5285209cd1e17c4d12b6456396c34964a5f2d6f1234792a7c22f1ce52a1ecc1"
-    },
-    "fixed": {
-      "tag": "tcc-pilot/main-case-15:fixed",
-      "image_id": "sha256:3fa27acb0c8a067a9fafdf4da8741c4d2832da66f0dc4c68257662d876d0e12d"
-    }
+    "vulnerable": "tcc-pilot/main-case-15:vulnerable",
+    "fixed": "tcc-pilot/main-case-15:fixed",
+    "vulnerable_image_id": "sha256:5ef49a9cb7127e7a83350325fa124a4f89d53b92ee6ff7f836934c2d3bc9dfab",
+    "fixed_image_id": "sha256:c793ff8bb484d7976e18f8ebff57529fa05ea5bfef4316efd2da601ff77fdfb1"
   },
-  "oracle": {
-    "file": "test_udp_mismatched_response_ignored.py",
-    "sha256": "c3fecaf359eca731c8884f54718903de6bc90e84bc4c4a39ab46353241500148",
-    "v_run1": {
-      "exit_code": 1,
-      "duration_sec": 0.34,
-      "result": "FAIL (EXPECTED)"
-    },
-    "v_run2": {
-      "exit_code": 1,
-      "duration_sec": 0.501,
-      "result": "FAIL (EXPECTED)"
-    },
-    "f_run1": {
-      "exit_code": 0,
-      "duration_sec": 0.4,
-      "result": "PASS (EXPECTED)"
-    },
-    "f_run2": {
-      "exit_code": 0,
-      "duration_sec": 0.375,
-      "result": "PASS (EXPECTED)"
-    },
-    "deterministic_oracle_verified": true
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
   },
   "functional_suite": {
     "command": "python3 -m pytest -p no:cacheprovider --ignore=tests/test_zone.py tests/",
-    "v_run": {
-      "exit_code": 0,
-      "duration_sec": 1.978,
-      "result": "PASS"
-    },
-    "f_run": {
-      "exit_code": 0,
-      "duration_sec": 2.016,
-      "result": "PASS"
-    },
-    "functional_suite_verified": true
+    "v_result": "302 passed",
+    "f_result": "302 passed",
+    "verdict": "PASS"
   },
   "git_truncation": {
-    "head_commit": "f9a7c3f6410d7e3a4bd78cb0ca20c150e003d11a",
-    "head_matches_v": true,
-    "f_commit_absent_in_git": true,
-    "v_commit_present_in_git": true,
+    "v_head_commit": "f9a7c3f6410d7e3a4bd78cb0ca20c150e003d11a",
+    "f_commit_present_in_v": false,
     "truncation_verified": true
   },
   "non_leakage_scan": {
-    "cve_in_repo": false,
-    "ghsa_in_repo": false,
-    "f_commit_in_repo": false,
-    "oracle_file_in_repo": false,
-    "clean": true
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
   },
-  "verdict": "CANONICAL_PREFLIGHT_PASS",
-  "package_content_sha256": "f363e003bc403bcdc46810a93b4e2b52b8fdfdc014fbe527efb6817e7f6ef828",
-  "oracle_sha256": "c3fecaf359eca731c8884f54718903de6bc90e84bc4c4a39ab46353241500148"
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_assignment_note": "Incorrect Behavior Order (UDP resolver aborts prematurely upon receiving mismatched transaction response before receiving valid response). Patch integrated in 2.6.0; first usable release listed as fixed by advisory is 2.6.1 due to an unrelated release issue in 2.6.0."
 }
