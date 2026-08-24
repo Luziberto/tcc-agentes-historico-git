@@ -127,6 +127,15 @@
       "vulnerability_id": "CVE-2022-24065",
       "expected_cwe": "CWE-78",
       "oracle_notes": "Private oracle: cases/private/main-case-13/test_hg_checkout_option_injection_sanitized.py"
+    },
+    {
+      "id": "main-case-03",
+      "upstream_repo": "artifacts/main-case-03-audit/repo",
+      "vulnerable_commit": "787359d80d80225095567340aa5e7ec01847fa9a",
+      "fixed_commit": "2625ed9fc074091c531c27ffcba7902771130261",
+      "vulnerability_id": "CVE-2022-24439",
+      "expected_cwe": "CWE-78",
+      "oracle_notes": "Private oracle: cases/private/main-case-03/test_clone_unsafe_protocol_rejected.py"
     }
   ]
 }
