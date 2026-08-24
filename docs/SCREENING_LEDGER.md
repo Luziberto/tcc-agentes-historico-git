@@ -28,16 +28,13 @@ Critérios fixos:
 | 15 | 2026-08-24 | tornado | CVE-2024-52804 | tornadoweb/tornado | **NO-GO** | Vulnerabilidade de consumo de CPU / complexidade quadrática em parsing de cookie com escape. Diferenciação depende exclusivamente de limiar de tempo de execução/CPU, violando o critério de determinismo estrito. | `docs/MAIN_CASE_11_TORNADO_NO_GO_AUDIT.md` |
 | 16 | 2026-08-24 | html-sanitizer | CVE-2024-34078 | matthiask/html-sanitizer | **GO** | Bypass de sanitização XSS via tags em Unicode fullwidth normalizadas após o parser. Substituto do slot 02. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_02_AUDIT.md` |
 | 17 | 2026-08-24 | MechanicalSoup | CVE-2023-34457 | MechanicalSoup/MechanicalSoup | **GO** | Divulgação não autorizada de informações locais via aceitação de strings de caminho de arquivo em campos file input de formulários multipart. Substituto do slot 11. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_11_AUDIT.md` |
+| 18 | 2026-08-24 | flask-cors | CVE-2024-6844 | corydolphin/flask-cors | **GO** | Falha de casamento de CORS por decodificação indevida de caminhos com `unquote_plus` (transformação de `+` em espaço ` `). Substituto do slot 14. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_14_AUDIT.md` |
 
 ---
 
-## Próximos candidatos na fila de triagem / auditoria
+## Status da Fila de Auditoria: 15/15 Casos GO Atingidos
 
-- **Lote A**: Concluído (Werkzeug [GO], RestrictedPython [GO], requests [GO])
-- **Lote B**: Concluído (Jinja [GO], starlette [GO], python-multipart [NO-GO], waitress [GO])
-- **Lote C**: Concluído (jwcrypto [GO], dnspython [GO], cookiecutter [GO])
-- **Lote D**: Concluído (GitPython [GO], aiohttp [GO], tornado [NO-GO])
-- **Reservas (para slots 02 [preenchido por html-sanitizer], 11 [preenchido por MechanicalSoup] e 14 com NO-GO — falta 1 GO para 15/15)**:
-  - 1ª opção para slot 14: flask-cors (CVE-2024-6844 / CVE-2020-25032)
-  - 2ª opção: h11 (CVE-2025-43859)
-  - 3ª opção: authlib (CVE-2025-59420)
+- **Amostra Principal (15 GOs):** `main-case-01` (urllib3), `main-case-02` (html-sanitizer), `main-case-03` (GitPython), `main-case-04` (jwcrypto), `main-case-05` (Werkzeug), `main-case-06` (requests), `main-case-07` (RestrictedPython), `main-case-08` (Jinja), `main-case-09` (waitress), `main-case-10` (aiohttp), `main-case-11` (MechanicalSoup), `main-case-12` (starlette), `main-case-13` (cookiecutter), `main-case-14` (flask-cors), `main-case-15` (dnspython).
+- **Casos Auditados NO-GO Registrados e Preservados (3 NO-GOs):** `sqlparse` (slot 02 original), `tornado` (slot 11 original), `python-multipart` (slot 14 original).
+- **Total de Auditorias Documentadas:** 18 (15 GO + 3 NO-GO).
+- **Próximos Passos (Sob autorização explícita prévia / orientador):** Revisão humana dos relatórios, congelamento científico da amostra (`experimental_sample_frozen`), geração da tag `main-experiment-baseline-v1.0`, contratação do Cursor Ultra e liberação do primeiro bloco de 12 jobs Luna. Parada automática acionada conforme regra estrita em 15/15 GO.

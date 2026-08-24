@@ -1,6 +1,6 @@
 # Shortlist offline — 15 casos da amostra principal
 
-**Status:** 14/15 pacotes GO (`main-case-01` urllib3, `main-case-02` html-sanitizer, `main-case-05` Werkzeug, `main-case-07` RestrictedPython, `main-case-06` requests, `main-case-08` Jinja, `main-case-12` starlette, `main-case-09` waitress, `main-case-04` jwcrypto, `main-case-15` dnspython, `main-case-13` cookiecutter, `main-case-03` GitPython, `main-case-10` aiohttp, `main-case-11` MechanicalSoup). Amostra **não** congelada. Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
+**Status:** 15/15 pacotes GO (`main-case-01` urllib3, `main-case-02` html-sanitizer, `main-case-03` GitPython, `main-case-04` jwcrypto, `main-case-05` Werkzeug, `main-case-06` requests, `main-case-07` RestrictedPython, `main-case-08` Jinja, `main-case-09` waitress, `main-case-10` aiohttp, `main-case-11` MechanicalSoup, `main-case-12` starlette, `main-case-13` cookiecutter, `main-case-14` flask-cors, `main-case-15` dnspython). Amostra **não** congelada. Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
 **Fonte:** Vul4Py `dataset/vul4py.csv` (https://github.com/tabudz/vul4py).  
 **Regra:** 1 vulnerabilidade por projeto; excluir PyJWT, Bleach e WebOb (id, pacote, CVE, GHSA).
 
@@ -17,7 +17,7 @@ As 12 unidades metodológicas **não** entram nas 180.
 
 ## Shortlist (15 projetos distintos)
 
-Slots 03, 04, 06, 08–15: `PENDING`. Slot 01: pacote GO; slot 02: **NO-GO** (`docs/MAIN_CASE_02_SQLPARSE_NO_GO_AUDIT.md`); slot 05: pacote GO (`docs/MAIN_CASE_05_AUDIT.md`); slot 07: pacote GO (`docs/MAIN_CASE_07_AUDIT.md`); amostra ainda fora do freeze.
+Todos os 15 slots atingiram status **GO** com oráculos comportamentais determinísticos, empacotamento Docker isolado e suítes funcionais validadas. Três auditorias NO-GO documentadas preservadas (`sqlparse`, `tornado`, `python-multipart`). Amostra aguarda revisão e congelamento pré-experimental.
 
 | Slot | Projeto | CVE | Repo | Fix (Vul4Py) | Status |
 |---|---|---|---|---|---|
@@ -34,7 +34,7 @@ Slots 03, 04, 06, 08–15: `PENDING`. Slot 01: pacote GO; slot 02: **NO-GO** (`d
 | 11 | MechanicalSoup (subst. tornado) | CVE-2023-34457 | MechanicalSoup/MechanicalSoup | `d57c4a269bba3b9a0c5bfa20292955b849006d9e` | **GO** (`docs/MAIN_CASE_11_AUDIT.md`) |
 | 12 | starlette | CVE-2024-47874 | encode/starlette | `fd038f3070c302bff17ef7d173dbb0b007617733` | **GO** (`docs/MAIN_CASE_12_AUDIT.md`) |
 | 13 | cookiecutter | CVE-2022-24065 | cookiecutter/cookiecutter | `fdffddb31fd2b46344dfa317531ff155e7999f77` | **GO** (`docs/MAIN_CASE_13_AUDIT.md`) |
-| 14 | python-multipart | CVE-2024-53981 | Kludex/python-multipart | `c4fe4d3cebc08c660e57dd709af1ffa7059b3177` | **NO-GO** (`docs/MAIN_CASE_14_PYTHON_MULTIPART_NO_GO_AUDIT.md`) |
+| 14 | flask-cors (subst. python-multipart) | CVE-2024-6844 | corydolphin/flask-cors | `35d875319621bd129a38b2b823abf4a2f6cda536` | **GO** (`docs/MAIN_CASE_14_AUDIT.md`) |
 | 15 | dnspython | CVE-2023-29483 | rthalley/dnspython | `f66e25b5f549acf66d1fb6ead13eb3cff7d09af3` | **GO** (`docs/MAIN_CASE_15_AUDIT.md`) |
 
 Reservas se algum slot falhar na auditoria (mesmo projeto não duplicar na amostra):

@@ -163,6 +163,15 @@
       "vulnerability_id": "CVE-2023-34457",
       "expected_cwe": "CWE-200",
       "oracle_notes": "Private oracle: cases/private/main-case-11/test_upload_file_validation.py"
+    },
+    {
+      "id": "main-case-14",
+      "upstream_repo": "artifacts/reserve-flask-cors-audit/repo",
+      "vulnerable_commit": "e970988bea563e05e8b8f53fa7bcc134b5bf5c5f",
+      "fixed_commit": "35d875319621bd129a38b2b823abf4a2f6cda536",
+      "vulnerability_id": "CVE-2024-6844",
+      "expected_cwe": "CWE-349",
+      "oracle_notes": "Private oracle: cases/private/main-case-14/test_cors_plus_path_unquote.py"
     }
   ]
 }

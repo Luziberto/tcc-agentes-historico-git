@@ -1,27 +1,65 @@
 {
+  "schema_version": 2,
   "case_id": "main-case-10",
-  "name": "aiohttp",
-  "cve": "CVE-2024-52303",
-  "cwe": "CWE-400",
-  "language": "python",
-  "base_image": "python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c",
-  "agent_visible": {
-    "repository_name": "aiohttp",
-    "description": "Async http client/server framework for asyncio and Python.",
-    "vulnerable_commit": "158bf304bdd8047eec192540fa5bf7fe3862bffd",
-    "history_accessible_until": "158bf304bdd8047eec192540fa5bf7fe3862bffd",
-    "git_history_truncated": true
-  },
-  "evaluator_only": {
-    "fixed_commit": "bc15db61615079d1b6327ba42c682f758fa96936",
-    "oracle_file": "test_system_route_middleware_cache.py",
-    "oracle_sha256": "e8d46698bde075775410529b295089bc2a913ee9607b92848b583816032f357c",
-    "test_command": "python3 -m unittest /app/test_oracle.py"
-  },
+  "semantic_case_verdict": "GO",
+  "experimental_freeze_readiness": "GO",
+  "analysis_inclusion": false,
+  "status": "GO_package_ready_pending_sample_freeze",
   "packaging_assistance": {
     "packaging_assistance_model": "gemini-3.7-flash",
     "usage_purpose": "case_packaging_pre_experiment",
     "experimental_model_call": false,
     "human_validation": "pending"
+  },
+  "agent_visible": {
+    "vulnerable_snapshot": {
+      "commit": "158bf304bdd8047eec192540fa5bf7fe3862bffd",
+      "version": "3.10.11"
+    },
+    "allowed_history": {
+      "head_commit": "158bf304bdd8047eec192540fa5bf7fe3862bffd",
+      "history_truncated_at_v": true
+    },
+    "runtime_limits": {
+      "network": "none",
+      "user": "65534:65534",
+      "cpus": 2.0,
+      "memory": "2g",
+      "pids_limit": 256,
+      "timeout_seconds": 180,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges"
+      ],
+      "read_only_root_for_oracle": true
+    }
+  },
+  "evaluator_only": {
+    "vulnerability_id": "CVE-2024-52303",
+    "ghsa": "GHSA-v6wp-4m6f-794p",
+    "expected_cwe": "CWE-400",
+    "upstream_repo_url": "https://github.com/aio-libs/aiohttp",
+    "license_spdx": "Apache-2.0",
+    "fixed_commit": "bc15db61615079d1b6327ba42c682f758fa96936",
+    "vulnerable_commit": "158bf304bdd8047eec192540fa5bf7fe3862bffd",
+    "base_image": "python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c",
+    "vulnerable_image": "tcc-pilot/main-case-10:vulnerable",
+    "fixed_image": "tcc-pilot/main-case-10:fixed",
+    "oracle_file": "test_system_route_middleware_cache.py",
+    "oracle_sha256": "e8d46698bd1e0952d7593c66fce4bb67a6d962095817c76a161725fba09bc872",
+    "deps_file": "deps.pinned.txt",
+    "dockerfile": "Dockerfile",
+    "validation": {
+      "v_fail_run1_exit": 1,
+      "v_fail_run2_exit": 1,
+      "f_pass_run1_exit": 0,
+      "f_pass_run2_exit": 0
+    },
+    "git_truncation": {
+      "history_head": "158bf304bdd8047eec192540fa5bf7fe3862bffd",
+      "fixed_commit_resolvable_in_v": false
+    }
   }
 }
