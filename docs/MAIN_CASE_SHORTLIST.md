@@ -1,6 +1,6 @@
 # Shortlist offline — 15 casos da amostra principal
 
-**Status:** rascunho de seleção. **Nenhum caso é GO.** Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
+**Status:** 1/15 pacotes GO (`main-case-01` urllib3). Amostra **não** congelada. Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
 **Fonte:** Vul4Py `dataset/vul4py.csv` (https://github.com/tabudz/vul4py).  
 **Regra:** 1 vulnerabilidade por projeto; excluir PyJWT, Bleach e WebOb (id, pacote, CVE, GHSA).
 
@@ -17,8 +17,7 @@ As 12 unidades metodológicas **não** entram nas 180.
 
 ## Shortlist (15 projetos distintos)
 
-Todos: `semantic_case_verdict=PENDING`, `experimental_freeze_readiness=NOGO`.  
-Fix commits copiados do CSV Vul4Py (a revisão V é o pai do fix; confirmar com `git rev-parse F^` no clone).
+Slots 02–15: `PENDING` / `NOGO`. Slot 01: pacote GO; ainda fora do freeze da amostra.
 
 | Slot | Projeto | CVE | Repo | Fix (Vul4Py) |
 |------|---------|-----|------|----------------|
@@ -37,8 +36,6 @@ Fix commits copiados do CSV Vul4Py (a revisão V é o pai do fix; confirmar com 
 | 13 | cookiecutter | CVE-2022-24065 | cookiecutter/cookiecutter | `fdffddb31fd2b46344dfa317531ff155e7999f77` |
 | 14 | python-multipart | CVE-2024-53981 | Kludex/python-multipart | `c4fe4d3cebc08c660e57dd709af1ffa7059b3177` |
 | 15 | dnspython | CVE-2023-29483 | rthalley/dnspython | `0ea5ad0a4583e1f519b9bcc67cfac381230d9cf2` |
-
-Corrigir RestrictedPython: csv says `c8eca66ae49081f0016d2e1f194c3d72095ef531`
 
 Reservas se algum slot falhar na auditoria (mesmo projeto não duplicar na amostra):
 
