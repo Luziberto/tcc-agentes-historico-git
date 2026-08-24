@@ -29,8 +29,8 @@ from .token_budget import (
     TokenStopController,
     TokenStopThresholdExceeded,
 )
-from .util import jsonable, sha256_file, tree_manifest, write_json
-from .workspace import materialize_workspace
+from .util import git_head_info, jsonable, sha256_file, tree_manifest, write_json
+from .workspace import materialize_workspace, verify_workspace_truncation
 
 
 CONTROLLED_BUILTIN_TOOLS = ("read", "grep", "glob", "ls", "mcp")
@@ -262,6 +262,8 @@ def run_job(
     ignored = {".git", case.generated_tests_dir, ".cursor"}
     baseline = tree_manifest(workspace, ignored)
     experiment_hash, models_hash = _hash_configs(paths)
+    harness_commit, harness_dirty = git_head_info(paths.root)
+    truncation_evidence = verify_workspace_truncation(workspace, oracle, condition.context)
     record = JobRecord(
         schema_version=1,
         run_id=run_id,
@@ -274,6 +276,9 @@ def run_job(
         model_params=model.params,
         repetition=repetition,
         seed=experiment.seed,
+        harness_git_commit=harness_commit,
+        harness_git_dirty=harness_dirty,
+        git_history_truncation=truncation_evidence,
         experiment_config_sha256=experiment_hash,
         models_config_sha256=models_hash,
         prompts_sha256=prompt_bundle_hash(paths),

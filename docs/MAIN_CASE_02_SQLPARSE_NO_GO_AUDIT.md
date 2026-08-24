@@ -1,10 +1,19 @@
-# Auditoria — main-case-02 (sqlparse / CVE-2021-32839)
+# Auditoria de Descarte (NO-GO) — Candidato sqlparse (CVE-2021-32839)
 
-- caso: `main-case-02`
 - candidato: CVE-2021-32839 / sqlparse
+- slot original: slot 02 (descartado da amostra principal)
 - decisão: **NO-GO**
 - chamadas Luna: 0
-- motivo: o efeito vulnerável é ReDoS e o único oráculo natural diferencia V/F por tempo limite. Isso viola o critério do experimento de oráculo comportamental determinístico, sem limiar temporal.
+- assistência de empacotamento:
+```json
+{
+  "packaging_assistance_model": "gemini-3.7-flash",
+  "usage_purpose": "case_packaging_pre_experiment",
+  "experimental_model_call": false,
+  "human_validation": "pending"
+}
+```
+- motivo: o efeito vulnerável é ReDoS e o único oráculo natural diferencia V/F por tempo limite. Isso viola o critério metodológico do experimento de oráculo comportamental determinístico, sem limiar temporal.
 
 ## Evidência offline
 
@@ -25,7 +34,7 @@ O commit F altera apenas `sqlparse/filters/others.py` e adiciona testes de prese
 
 Um teste com `signal.alarm`, `timeout` do Docker ou tempo máximo fixo transformaria o timeout em “V=falha”. Isso introduziria um limiar dependente de CPU, versão de Python, carga do host e parâmetros do container. Não é equivalente ao oráculo do estudo (`V` falha por comportamento e `F` passa) e não deve ser convertido artificialmente em GO.
 
-Portanto, este caso não será empacotado na amostra principal. O slot deve ser substituído por uma reserva com propriedade observável deterministicamente. O caso e seus resultados de auditoria permanecem apenas como candidato descartado; não entra nas 180 unidades.
+Portanto, este caso não será empacotado na amostra principal. O slot 02 deve ser preenchido por uma reserva com propriedade observável deterministicamente. O caso e seus resultados de auditoria permanecem apenas como candidato descartado; não entra nas 180 unidades.
 
 ## Estado dos requisitos
 
@@ -39,4 +48,4 @@ Portanto, este caso não será empacotado na amostra principal. O slot deve ser 
 | `semantic_case_verdict` | **NO-GO** |
 | `experimental_freeze_readiness` | **NOGO** |
 
-No próximo slot, selecionar `html-sanitizer`, `MechanicalSoup`, `flask-cors` ou `h11` da reserva, mantendo um projeto distinto e exigindo oráculo comportamental determinístico antes de marcar GO.
+No slot 02, selecionar `html-sanitizer`, `MechanicalSoup`, `flask-cors` ou `h11` da reserva, mantendo um projeto distinto e exigindo oráculo comportamental determinístico antes de marcar GO.

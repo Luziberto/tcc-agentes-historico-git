@@ -31,14 +31,13 @@
     },
     {
       "path": "manifest.json#without_package_hash_fields",
-      "sha256": "5acb64c734eb0876ba3df64905a7607dda97314cc8402cd505075af163372ec2",
-      "bytes": 2713
+      "sha256": "6512ed99b0edbcf6521a01d834ab5e20ffa787f05248b2d4cd623f150e277228",
+      "bytes": 3690
     }
   ],
-  "package_content_sha256": "fb6cd32665a451fb4e345c985517c05c8d5c1b83fb7d7feeecf5f4a4da6b54be",
-  "manifest_note": "manifest.json hashed as JSON with sort_keys=True, separators=(\",\",\":\"), trailing newline, after removing keys package_content_sha256 and package_hash_spec.",
+  "package_content_sha256": "b5c1d1d691dfb5439d62a8ebf6d007c09eeb6e56889a2488c0d2f24300a782e3",
+  "manifest_note": "manifest.json hashed as JSON with sort_keys=True, indent=2, trailing newline, after removing keys package_content_sha256 and package_hash_spec.",
   "excludes": [
-    "PACKAGE_HASH.json",
-    "operational artifacts under artifacts/main-case-01-audit/"
+    "PACKAGE_HASH.json"
   ]
 }

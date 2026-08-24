@@ -1,0 +1,43 @@
+# Screening Ledger — Triagem de Candidatos da Amostra Principal
+
+Este documento registra sistematicamente todas as triagens e auditorias offline de candidatos a casos do experimento principal, prevenindo alegações de seleção conveniente (*cherry-picking*) e assegurando rastreabilidade metodológica integral.
+
+Critérios fixos:
+1. Fonte: Vul4Py (`dataset/vul4py.csv`) e repositórios oficiais upstream.
+2. 1 vulnerabilidade por projeto.
+3. Exclusão estrita de casos do piloto (PyJWT, Bleach, WebOb).
+4. Oráculo comportamental determinístico: `V` falha duas vezes, `F` passa duas vezes sem dependência de limiares temporais (ReDoS = NO-GO).
+5. Zero chamadas a modelos experimentais (Luna) durante a auditoria e empacotamento. Assistência de empacotamento (ex: Gemini 3.7 Flash) é explicitamente registrada.
+
+| # | Data (UTC) | Candidato | CVE | Repositório | Veredito | Justificativa / Resumo | Relatório de Auditoria |
+|---|---|---|---|---|---|---|---|
+| 01 | 2026-08-24 | urllib3 | CVE-2021-28363 | urllib3/urllib3 | **GO** | Falha de validação de hostname em proxy HTTPS TLS-in-TLS. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_01_AUDIT.md` |
+| 02 | 2026-08-24 | sqlparse | CVE-2021-32839 | andialbrecht/sqlparse | **NO-GO** | Vulnerabilidade de ReDoS (Regular Expression Denial of Service). Diferenciação V/F depende estritamente de tempo de execução/timeout, violando o critério de oráculo comportamental determinístico. | `docs/MAIN_CASE_02_SQLPARSE_NO_GO_AUDIT.md` |
+
+---
+
+## Próximos candidatos na fila de triagem / auditoria
+
+- **Lote A**:
+  - Slot 05: Werkzeug (CVE-2023-23934)
+  - Slot 07: RestrictedPython (CVE-2023-37271)
+  - Slot 06: requests (CVE-2023-32681)
+- **Lote B**:
+  - Slot 08: Jinja (CVE-2024-22195)
+  - Slot 12: starlette (CVE-2024-47874)
+  - Slot 14: python-multipart (CVE-2024-53981)
+  - Slot 09: waitress (CVE-2024-49768)
+- **Lote C**:
+  - Slot 04: jwcrypto (CVE-2022-3102)
+  - Slot 15: dnspython (CVE-2023-29483)
+  - Slot 13: cookiecutter (CVE-2022-24065)
+- **Lote D**:
+  - Slot 03: GitPython (CVE-2022-24439)
+  - Slot 10: aiohttp (CVE-2024-52303)
+  - Slot 11: tornado (CVE-2024-52804)
+- **Reserva do Slot 02**:
+  - 1ª opção: html-sanitizer (CVE-2024-34078)
+  - 2ª opção: MechanicalSoup (CVE-2023-34457)
+  - 3ª opção: flask-cors (CVE-2024-6844)
+  - 4ª opção: h11 (CVE-2025-43859)
+  - 5ª opção: authlib (CVE-2025-59420)

@@ -89,3 +89,39 @@ def write_json(path: Path, value: Any) -> None:
     )
     os.replace(temporary, path)
 
+
+def git_head_info(repo_root: Path) -> tuple[str, bool]:
+    """Retorna (commit_hash, is_dirty) para o repositório git em repo_root."""
+    commit = ""
+    dirty = False
+    try:
+        completed = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=repo_root,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            check=False,
+        )
+        if completed.returncode == 0:
+            commit = completed.stdout.strip()
+    except Exception:
+        pass
+
+    try:
+        completed = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=repo_root,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            check=False,
+        )
+        if completed.returncode == 0:
+            dirty = bool(completed.stdout.strip())
+    except Exception:
+        pass
+
+    return commit, dirty
+
+

@@ -61,6 +61,9 @@ class JobRecord:
     started_at: str = field(default_factory=utc_now)
     finished_at: str = ""
     status: str = "running"
+    harness_git_commit: str = ""
+    harness_git_dirty: bool = False
+    git_history_truncation: dict[str, Any] = field(default_factory=dict)
     experiment_config_sha256: str = ""
     models_config_sha256: str = ""
     prompts_sha256: str = ""
