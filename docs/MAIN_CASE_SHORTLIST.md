@@ -1,0 +1,73 @@
+# Shortlist offline — 15 casos da amostra principal
+
+**Status:** rascunho de seleção. **Nenhum caso é GO.** Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
+**Fonte:** Vul4Py `dataset/vul4py.csv` (https://github.com/tabudz/vul4py).  
+**Regra:** 1 vulnerabilidade por projeto; excluir PyJWT, Bleach e WebOb (id, pacote, CVE, GHSA).
+
+## Bloqueados (piloto)
+
+| Pacote | CVE | GHSA | Caso piloto |
+|--------|-----|------|-------------|
+| PyJWT | CVE-2022-29217 | GHSA-ffqj-6fqr-9h24 | real-case-01 |
+| PyJWT | CVE-2024-53861 | — | também bloqueado |
+| Bleach | CVE-2018-7753, CVE-2020-6802, CVE-2021-23980 | GHSA-m9mq-p2f9-cfqv | real-case-02 |
+| WebOb | CVE-2024-42353 | GHSA-mg3v-6m49-jhp3 | real-case-03 |
+
+As 12 unidades metodológicas **não** entram nas 180.
+
+## Shortlist (15 projetos distintos)
+
+Todos: `semantic_case_verdict=PENDING`, `experimental_freeze_readiness=NOGO`.  
+Fix commits copiados do CSV Vul4Py (a revisão V é o pai do fix; confirmar com `git rev-parse F^` no clone).
+
+| Slot | Projeto | CVE | Repo | Fix (Vul4Py) |
+|------|---------|-----|------|----------------|
+| 01 | urllib3 | CVE-2021-28363 | urllib3/urllib3 | `8d65ea1ecf6e2cdc27d42124e587c1b83a3118b0` |
+| 02 | sqlparse | CVE-2021-32839 | andialbrecht/sqlparse | `8238a9e450ed1524e40cb3a8b0b3c00606903aeb` |
+| 03 | GitPython | CVE-2022-24439 | gitpython-developers/GitPython | `2625ed9fc074091c531c27ffcba7902771130261` |
+| 04 | jwcrypto | CVE-2022-3102 | latchset/jwcrypto | `f4e912f83cb578e2cd47f8a9398bf15f680bf558` |
+| 05 | Werkzeug | CVE-2023-23934 | pallets/werkzeug | `cf275f42acad1b5950c50ffe8ef58fe62cdce028` |
+| 06 | requests | CVE-2023-32681 | psf/requests | `74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5` |
+| 07 | RestrictedPython | CVE-2023-37271 | zopefoundation/RestrictedPython | `c8eca66ae49081f0016d2e1f194c3d72095ef531` |
+| 08 | Jinja | CVE-2024-22195 | pallets/jinja | `716795349a41d4983a9a4771f7d883c96ea17be7` |
+| 09 | waitress | CVE-2024-49768 | Pylons/waitress | `e4359018537af376cf24bd13616d861e2fb76f65` |
+| 10 | aiohttp | CVE-2024-52303 | aio-libs/aiohttp | `bc15db61615079d1b6327ba42c682f758fa96936` |
+| 11 | tornado | CVE-2024-52804 | tornadoweb/tornado | `d5ba4a1695fbf7c6a3e54313262639b198291533` |
+| 12 | starlette | CVE-2024-47874 | encode/starlette | `fd038f3070c302bff17ef7d173dbb0b007617733` |
+| 13 | cookiecutter | CVE-2022-24065 | cookiecutter/cookiecutter | `fdffddb31fd2b46344dfa317531ff155e7999f77` |
+| 14 | python-multipart | CVE-2024-53981 | Kludex/python-multipart | `c4fe4d3cebc08c660e57dd709af1ffa7059b3177` |
+| 15 | dnspython | CVE-2023-29483 | rthalley/dnspython | `0ea5ad0a4583e1f519b9bcc67cfac381230d9cf2` |
+
+Corrigir RestrictedPython: csv says `c8eca66ae49081f0016d2e1f194c3d72095ef531`
+
+Reservas se algum slot falhar na auditoria (mesmo projeto não duplicar na amostra):
+
+| Projeto | CVE | Nota |
+|---------|-----|------|
+| html-sanitizer | CVE-2024-34078 | sanitização ≠ Bleach |
+| MechanicalSoup | CVE-2023-34457 | |
+| flask-cors | CVE-2024-6844 | |
+| h11 | CVE-2025-43859 | |
+| authlib | CVE-2025-59420 | crypto, ≠ PyJWT |
+
+Não usar picklescan em massa (7 instâncias Vul4Py) na amostra principal.
+
+## Critério de auditoria (offline, 0 Luna)
+
+Por caso, copiar o protocolo de `docs/REAL_CASE_01_AUDIT.md`:
+
+1. Clonar oficial; `V = F^1` (ou documentar se o fix não for filho único).
+2. Oráculo comportamental privado: V falha ×2, F passa ×2; sem CVE/hash/rede.
+3. Suite funcional do projeto sob os mesmos limites Docker do piloto.
+4. Snapshot sem `.git`; histórico truncado em V; F irresolvível.
+5. Imagens V/F, hashes de pacote e `PACKAGE_HASH.json`.
+6. `semantic_case_verdict=GO` **e** `experimental_freeze_readiness=GO`.
+
+Só depois dos 15 GO: conversar com o orientador, congelar hashes/ordem/teto (`global_canonical_token_budget_frozen`), então tag `main-experiment-baseline-v1.0`. Ultra só nesse dia ou 24h antes do bloco de 12 jobs.
+
+## Ordem de trabalho sugerida
+
+1. Werkzeug e RestrictedPython (já na reserva do freeze metodológico).
+2. urllib3, requests, sqlparse (bibliotecas pequenas, oráculo local típico).
+3. Jinja, starlette, waitress, tornado, aiohttp.
+4. GitPython, cookiecutter, python-multipart, jwcrypto, dnspython.

@@ -64,7 +64,7 @@ Mesmo repositório, nova fase. Protocolo: `docs/MAIN_EXPERIMENT_PROTOCOL.md`.
 Freeze de infraestrutura: `config/main_sample_freeze_v1.0.json` (`experimental_sample_frozen=false` até auditar os 15 casos).  
 Supervisor: `tcc-pilot main-plan` / `main-run` — 12 jobs do 1º caso, depois 168 com `--continue-after-first-case`.  
 Teto global: **180 000 000** tokens canônicos **provisórios** (`global_canonical_token_budget_frozen=false` até o orientador). Resultados: `results/main/`.  
-PyJWT / Bleach / WebOb e as 12 unidades do piloto **não** entram nas 180.
+Shortlist offline (sem Luna): `docs/MAIN_CASE_SHORTLIST.md`. Nenhum dos 15 é GO ainda.
 
 A tag `main-experiment-baseline-v1.0` só depois do empacotamento/hash dos 15 casos (GO do orientador). Não gastar Luna nessa preparação.
 
