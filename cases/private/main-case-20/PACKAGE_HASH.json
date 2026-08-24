@@ -1,0 +1,44 @@
+{
+  "algorithm": "SHA-256",
+  "method": "For each (path, bytes) in ordered_entries: hasher.update(path UTF-8); hasher.update(NUL); hasher.update(bytes); hasher.update(NUL). Digest = hex.",
+  "ordered_paths": [
+    "Dockerfile",
+    "deps.pinned.txt",
+    "test_ecdsa_truncated_der_rejection.py",
+    "oracle.sha256",
+    "manifest.json#without_package_hash_fields"
+  ],
+  "membership": [
+    {
+      "path": "Dockerfile",
+      "sha256": "0c2230fb5e9d58b071f234f05332c40332fcb2b32c2325a64f40656761c1a395",
+      "bytes": 345
+    },
+    {
+      "path": "deps.pinned.txt",
+      "sha256": "04da73f24cdca931c9a194843225d7207be3c02d4eba165c80cd52113ae54723",
+      "bytes": 46
+    },
+    {
+      "path": "test_ecdsa_truncated_der_rejection.py",
+      "sha256": "6ed10bc59442fb13a4da357cde3b14f8099ffa36e7e2118470f1fbdb158848cb",
+      "bytes": 1083
+    },
+    {
+      "path": "oracle.sha256",
+      "sha256": "aca939508c9d75249067a0d9627fd1c88faf17eed2a0bac20fb353b744e331c8",
+      "bytes": 104
+    },
+    {
+      "path": "manifest.json#without_package_hash_fields",
+      "sha256": "2a3844b0e2069ee40a6b648d3c61c32518d377f17f658baa0ca6e0b22a0a0a45",
+      "bytes": 3115
+    }
+  ],
+  "package_content_sha256": "0bfbcaaf3aa49bc52247a04569a62f3043ddbf6ceb651b4473336a87b2fd5b3d",
+  "manifest_note": "manifest.json hashed as JSON with sort_keys=True, indent=2, trailing newline, after removing keys package_content_sha256 and package_hash_spec (strictly non-circular).",
+  "excludes": [
+    "PACKAGE_HASH.json",
+    "CANONICAL_PREFLIGHT.json"
+  ]
+}

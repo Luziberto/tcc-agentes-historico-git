@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-19",
+  "vulnerability_id": "CVE-2021-41945",
+  "ghsa": "GHSA-h8pj-cxx2-jfg2",
+  "expected_cwe": "CWE-20",
+  "cwe_primary": "CWE-20",
+  "vulnerable_commit": "b07fe7b0745e62be5ef9bce1bee9e7d7a8878552",
+  "fixed_commit": "e9b0c85dd4f4e4469c57c4b38e5101fd12081b5c",
+  "vulnerable_version": "0.22.0",
+  "fixed_version": "0.23.0",
+  "package_content_sha256": "e0cac213c5eb7197f35d10be4e60806636623a55759d5a92e7042d63ac0a75f6",
+  "oracle_sha256": "57e0953371d8537d6b28a769e61a3575b759fffbbd0a87a7afd956eaf0b1ef53",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-19:vulnerable",
+    "fixed": "tcc-pilot/main-case-19:fixed",
+    "vulnerable_image_id": "sha256:cfc67a0a5689263769af554ae808bfb14079ed9501f6c2fde7865a7fe1283618",
+    "fixed_image_id": "sha256:4d209af54b2c6862b736448d9f8a908aa7a54fb57a093bab5936b14b0be1a60d"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 -m pytest --noconftest -o addopts=\"\" -p no:cov -p no:pytest_cov -p no:cacheprovider tests/models/test_url.py tests/models/test_headers.py tests/models/test_cookies.py",
+    "v_result": "63 passed",
+    "f_result": "63 passed",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "b07fe7b0745e62be5ef9bce1bee9e7d7a8878552",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_secondary": [
+    "CWE-918"
+  ],
+  "cwe_assignment_note": "Improper Input Validation (URL copy_with unsplits and reparses into mutated netloc/raw_path leading to SSRF bypass)."
+}

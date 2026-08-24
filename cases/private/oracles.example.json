@@ -170,8 +170,62 @@
       "vulnerable_commit": "e970988bea563e05e8b8f53fa7bcc134b5bf5c5f",
       "fixed_commit": "35d875319621bd129a38b2b823abf4a2f6cda536",
       "vulnerability_id": "CVE-2024-6844",
-      "expected_cwe": "CWE-349",
+      "expected_cwe": "CWE-346",
       "oracle_notes": "Private oracle: cases/private/main-case-14/test_cors_plus_path_unquote.py"
+    },
+    {
+      "id": "main-case-16",
+      "upstream_repo": "artifacts/main-case-16-audit/repo",
+      "vulnerable_commit": "1b0a1d988842bff7347c4ec0a70e45c3ba55504e",
+      "fixed_commit": "b9bb2b25bf8b7e01512d847a95c1749646eaa72b",
+      "vulnerability_id": "CVE-2026-28498",
+      "expected_cwe": "CWE-354",
+      "oracle_notes": "Private oracle: cases/private/main-case-16/test_authlib_oidc_hash_fail_close.py"
+    },
+    {
+      "id": "main-case-17",
+      "upstream_repo": "artifacts/main-case-17-audit/repo",
+      "vulnerable_commit": "9462006f6ce4941661888228cbd4ac1ea80689b0",
+      "fixed_commit": "114803a29ce50116dc47951c690ad4892b1a36ed",
+      "vulnerability_id": "CVE-2025-43859",
+      "expected_cwe": "CWE-444",
+      "oracle_notes": "Private oracle: cases/private/main-case-17/test_h11_chunked_footer_validation.py"
+    },
+    {
+      "id": "main-case-18",
+      "upstream_repo": "artifacts/main-case-18-audit/repo",
+      "vulnerable_commit": "860d5867cd2c1752bfdf4734e0c00ce564dd966f",
+      "fixed_commit": "78f67d51965db11cb1ed0003f1eb7926458b5c2c",
+      "vulnerability_id": "CVE-2016-9964",
+      "expected_cwe": "CWE-93",
+      "oracle_notes": "Private oracle: cases/private/main-case-18/test_bottle_crlf_header_injection.py"
+    },
+    {
+      "id": "main-case-19",
+      "upstream_repo": "artifacts/main-case-19-audit/repo",
+      "vulnerable_commit": "b07fe7b0745e62be5ef9bce1bee9e7d7a8878552",
+      "fixed_commit": "e9b0c85dd4f4e4469c57c4b38e5101fd12081b5c",
+      "vulnerability_id": "CVE-2021-41945",
+      "expected_cwe": "CWE-20",
+      "oracle_notes": "Private oracle: cases/private/main-case-19/test_httpx_url_copywith_security.py"
+    },
+    {
+      "id": "main-case-20",
+      "upstream_repo": "artifacts/main-case-20-audit/repo",
+      "vulnerable_commit": "55aca7830c41af8d6b66ce2ba71fb9aac35085ec",
+      "fixed_commit": "acc40fdaf7bb09aafc912a687ca6ed063ecaface",
+      "vulnerability_id": "CVE-2026-33936",
+      "expected_cwe": "CWE-20",
+      "oracle_notes": "Private oracle: cases/private/main-case-20/test_ecdsa_truncated_der_rejection.py"
+    },
+    {
+      "id": "main-case-21",
+      "upstream_repo": "artifacts/main-case-21-audit/repo",
+      "vulnerable_commit": "9532cba45d2339e90ebf04f178b1e4f2064e7328",
+      "fixed_commit": "8705dd39c4fa563ea0fe0bf84c85da8fcc98b88d",
+      "vulnerability_id": "CVE-2023-30861",
+      "expected_cwe": "CWE-539",
+      "oracle_notes": "Private oracle: cases/private/main-case-21/test_flask_permanent_session_vary_cookie.py"
     }
   ]
 }

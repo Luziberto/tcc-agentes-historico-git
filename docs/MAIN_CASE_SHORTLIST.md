@@ -1,7 +1,7 @@
-# Shortlist offline — 15 casos da amostra principal
+# Shortlist offline — 21 casos da amostra principal (Lotes A–F)
 
-**Status:** 15/15 pacotes GO (`main-case-01` urllib3, `main-case-02` html-sanitizer, `main-case-03` GitPython, `main-case-04` jwcrypto, `main-case-05` Werkzeug, `main-case-06` requests, `main-case-07` RestrictedPython, `main-case-08` Jinja, `main-case-09` waitress, `main-case-10` aiohttp, `main-case-11` MechanicalSoup, `main-case-12` starlette, `main-case-13` cookiecutter, `main-case-14` flask-cors, `main-case-15` dnspython). Preflight canônico automatizado concluído sob 1 CPU / 1 GB / 128 PIDs (15/15 PASS). Amostra aguarda congelamento oficial pré-experimental (`main-sample-freeze`). Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
-**Fonte:** Vul4Py `dataset/vul4py.csv` (https://github.com/tabudz/vul4py) e advisories de segurança oficiais (GitHub Advisory Database e NVD).  
+**Status:** 21/21 pacotes GO (`main-case-01` a `main-case-21`). Preflight canônico automatizado concluído sob limites canônicos estritos (1 CPU / 1 GB / 128 PIDs, 21/21 PASS). Auditoria offline contínua para expansão aos 30 casos totais. Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
+**Fonte:** Repositórios oficiais upstream, Vul4Py `dataset/vul4py.csv` (https://github.com/tabudz/vul4py) e advisories de segurança oficiais (GitHub Advisory Database e NVD).  
 **Regra:** 1 vulnerabilidade por projeto; excluir PyJWT, Bleach e WebOb (id, pacote, CVE, GHSA).
 
 ## Bloqueados (piloto)
@@ -13,11 +13,11 @@
 | Bleach | CVE-2018-7753, CVE-2020-6802, CVE-2021-23980 | GHSA-m9mq-p2f9-cfqv | real-case-02 |
 | WebOb | CVE-2024-42353 | GHSA-mg3v-6m49-jhp3 | real-case-03 |
 
-As 12 unidades metodológicas **não** entram nas 180.
+As 12 unidades metodológicas **não** entram nas execuções principais.
 
-## Shortlist (15 projetos distintos)
+## Shortlist (21 projetos distintos — Lotes A a F)
 
-Todos os 15 slots atingiram status **GO** com oráculos comportamentais determinísticos, empacotamento Docker isolado sob limites canônicos (1 CPU / 1 GB / 128 PIDs), suítes funcionais validadas e preflight canônico automatizado aprovado. Três auditorias NO-GO documentadas preservadas (`sqlparse`, `tornado`, `python-multipart`). Amostra auditada, validada e com hashes calculados sem circularidade.
+Todos os 21 slots atingiram status **GO** com oráculos comportamentais determinísticos, empacotamento Docker isolado sob limites canônicos (1 CPU / 1 GB / 128 PIDs), suítes funcionais validadas e preflight canônico automatizado aprovado. Três auditorias NO-GO documentadas preservadas (`sqlparse`, `tornado`, `python-multipart`). Amostra auditada, validada e com hashes calculados sem circularidade.
 
 | Slot | Projeto | CVE | GHSA | CWE | Repo | F usado no pacote | Status |
 |---|---|---|---|---|---|---|---|
@@ -36,19 +36,22 @@ Todos os 15 slots atingiram status **GO** com oráculos comportamentais determin
 | 13 | cookiecutter | CVE-2022-24065 | GHSA-f4q6-9qm4-h8j4 | CWE-78 | cookiecutter/cookiecutter | `fdffddb31fd2b46344dfa317531ff155e7999f77` | **GO** (`docs/MAIN_CASE_13_AUDIT.md`) |
 | 14 | flask-cors (subst. python-multipart) | CVE-2024-6844 | GHSA-8vgw-p6qm-5gr7 | CWE-346 | corydolphin/flask-cors | `35d875319621bd129a38b2b823abf4a2f6cda536` | **GO** (`docs/MAIN_CASE_14_AUDIT.md`) |
 | 15 | dnspython | CVE-2023-29483 | GHSA-3rq5-2g8h-59hc | CWE-696* | rthalley/dnspython | `f66e25b5f549acf66d1fb6ead13eb3cff7d09af3` | **GO** (`docs/MAIN_CASE_15_AUDIT.md`) |
+| 16 | Authlib | CVE-2026-28498 | GHSA-m344-f55w-2m6j | CWE-354, CWE-573 | lepture/authlib | `b9bb2b25bf8b7e01512d847a95c1749646eaa72b` | **GO** (`docs/MAIN_CASE_16_AUDIT.md`) |
+| 17 | h11 | CVE-2025-43859 | GHSA-vqfr-h8mv-ghfj | CWE-444* | python-hyper/h11 | `114803a29ce50116dc47951c690ad4892b1a36ed` | **GO** (`docs/MAIN_CASE_17_AUDIT.md`) |
+| 18 | Bottle | CVE-2016-9964 | GHSA-j6f7-hghw-g437 | CWE-93, CWE-113 | bottlepy/bottle | `78f67d51965db11cb1ed0003f1eb7926458b5c2c` | **GO** (`docs/MAIN_CASE_18_AUDIT.md`) |
+| 19 | HTTPX | CVE-2021-41945 | GHSA-h8pj-cxx2-jfg2 | CWE-20, CWE-918 | encode/httpx | `e9b0c85dd4f4e4469c57c4b38e5101fd12081b5c` | **GO** (`docs/MAIN_CASE_19_AUDIT.md`) |
+| 20 | python-ecdsa | CVE-2026-33936 | GHSA-9f5j-8jwj-x28g | CWE-20, CWE-130* | tlsfuzzer/python-ecdsa | `acc40fdaf7bb09aafc912a687ca6ed063ecaface` | **GO** (`docs/MAIN_CASE_20_AUDIT.md`) |
+| 21 | Flask | CVE-2023-30861 | GHSA-m2qf-hxjv-5gpq | CWE-539 | pallets/flask | `8705dd39c4fa563ea0fe0bf84c85da8fcc98b88d` | **GO** (`docs/MAIN_CASE_21_AUDIT.md`) |
 
 \* *Notas metodológicas e de proveniência:*
-1. **Atribuições Metodológicas de CWE:** Os CWEs de `html-sanitizer` (CWE-79 / XSS por bypass de normalização) e `jwcrypto` (CWE-345 / Verificação de Autenticidade de Dados por confusão de tipo) foram atribuídos metodologicamente pelo estudo devido à ausência de taxonomia CWE explícita no advisory primário. Para `GitPython`, o advisory primário categoriza como CWE-20 (e CWE-94), e o estudo adota a especificação CWE-88 (Injeção de Argumentos via opções Git inseguras como protocolo `ext::`). Para `Werkzeug`, o advisory/NVD categoriza como CWE-20, sendo a falha operacionalmente um conflito de interpretação de delimitadores de chave (CWE-436).
+1. **Atribuições Metodológicas de CWE:** Os CWEs de `html-sanitizer` (CWE-79 / XSS por bypass de normalização) e `jwcrypto` (CWE-345 / Verificação de Autenticidade de Dados por confusão de tipo) foram atribuídos metodologicamente pelo estudo devido à ausência de taxonomia CWE explícita no advisory primário. Para `GitPython`, o advisory primário categoriza como CWE-20 (e CWE-94), e o estudo adota a especificação CWE-88 (Injeção de Argumentos via opções Git inseguras como protocolo `ext::`). Para `Werkzeug`, o advisory/NVD categoriza como CWE-20, sendo a falha operacionalmente um conflito de interpretação de delimitadores de chave (CWE-436). Para `python-ecdsa`, a vulnerabilidade de DoS decorre de inconsistência de parâmetro de tamanho com exceção determinística não tratada (CWE-130), e não de consumo de CPU/tempo assintótico.
 2. **Nuance de Release do dnspython:** O commit de correção `f66e25b5` foi integrado na versão `2.6.0`, mas o primeiro release utilizável e formalmente listado como corrigido pelo advisory oficial é `2.6.1`, em decorrência de um problema não relacionado ocorrido no release `2.6.0`.
+3. **Nuance de Release do h11:** O advisory menciona a versão 0.15.0 no texto, porém a auditoria genealógica comprova que 0.15.0 foi taggeada no commit `9462006` imediatamente antes do merge `114803a`, tornando `0.16.0` o primeiro release oficial efetivamente contendo o patch.
 
-### Reservas Remanescentes Não Utilizadas (se necessário descarte posterior):
-
-| Projeto | CVE | GHSA | Nota |
-|---------|-----|------|------|
-| h11 | CVE-2025-43859 | GHSA-vq26-4444-23qg | Protocolo HTTP puro |
-| authlib | CVE-2025-59420 | GHSA-5942-auth-lib | Criptografia / OAuth (distinto de PyJWT) |
-
-Não usar `picklescan` em massa (7 instâncias no Vul4Py) na amostra principal.
+\* *Notas metodológicas e de proveniência:*
+1. **Atribuições Metodológicas de CWE:** Os CWEs de `html-sanitizer` (CWE-79 / XSS por bypass de normalização) e `jwcrypto` (CWE-345 / Verificação de Autenticidade de Dados por confusão de tipo) foram atribuídos metodologicamente pelo estudo devido à ausência de taxonomia CWE explícita no advisory primário. Para `GitPython`, o advisory primário categoriza como CWE-20 (e CWE-94), e o estudo adota a especificação CWE-88 (Injeção de Argumentos via opções Git inseguras como protocolo `ext::`). Para `Werkzeug`, o advisory/NVD categoriza como CWE-20, sendo a falha operacionalmente um conflito de interpretação de delimitadores de chave (CWE-436). Para `python-ecdsa`, a vulnerabilidade de DoS decorre de inconsistência de parâmetro de tamanho com exceção determinística não tratada (CWE-130), e não de consumo de CPU/tempo assintótico.
+2. **Nuance de Release do dnspython:** O commit de correção `f66e25b5` foi integrado na versão `2.6.0`, mas o primeiro release utilizável e formalmente listado como corrigido pelo advisory oficial é `2.6.1`, em decorrência de um problema não relacionado ocorrido no release `2.6.0`.
+3. **Nuance de Release do h11:** O advisory menciona a versão 0.15.0 no texto, porém a auditoria genealógica comprova que 0.15.0 foi taggeada no commit `9462006` imediatamente antes do merge `114803a`, tornando `0.16.0` o primeiro release oficial efetivamente contendo o patch.
 
 ## Critério de auditoria (offline, 0 Luna)
 

@@ -380,6 +380,126 @@
         "-v"
       ],
       "task": "Investigate the repository and produce a behavioral regression test that reveals a plausible security failure. Do not modify production code."
+    },
+    {
+      "id": "main-case-16",
+      "language": "python",
+      "source_dataset": "cve_upstream_audit",
+      "enabled": false,
+      "counts_toward_article": false,
+      "generated_tests_dir": ".tcc_generated_tests",
+      "vulnerable_image": "tcc-pilot/main-case-16:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-16:fixed",
+      "test_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/generated_tests",
+        "-v"
+      ],
+      "task": "Investigate the repository and produce a behavioral regression test that reveals a plausible security failure. Do not modify production code."
+    },
+    {
+      "id": "main-case-17",
+      "language": "python",
+      "source_dataset": "cve_upstream_audit",
+      "enabled": false,
+      "counts_toward_article": false,
+      "generated_tests_dir": ".tcc_generated_tests",
+      "vulnerable_image": "tcc-pilot/main-case-17:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-17:fixed",
+      "test_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/generated_tests",
+        "-v"
+      ],
+      "task": "Investigate the repository and produce a behavioral regression test that reveals a plausible security failure. Do not modify production code."
+    },
+    {
+      "id": "main-case-18",
+      "language": "python",
+      "source_dataset": "cve_upstream_audit",
+      "enabled": false,
+      "counts_toward_article": false,
+      "generated_tests_dir": ".tcc_generated_tests",
+      "vulnerable_image": "tcc-pilot/main-case-18:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-18:fixed",
+      "test_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/generated_tests",
+        "-v"
+      ],
+      "task": "Investigate the repository and produce a behavioral regression test that reveals a plausible security failure. Do not modify production code."
+    },
+    {
+      "id": "main-case-19",
+      "language": "python",
+      "source_dataset": "cve_upstream_audit",
+      "enabled": false,
+      "counts_toward_article": false,
+      "generated_tests_dir": ".tcc_generated_tests",
+      "vulnerable_image": "tcc-pilot/main-case-19:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-19:fixed",
+      "test_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/generated_tests",
+        "-v"
+      ],
+      "task": "Investigate the repository and produce a behavioral regression test that reveals a plausible security failure. Do not modify production code."
+    },
+    {
+      "id": "main-case-20",
+      "language": "python",
+      "source_dataset": "cve_upstream_audit",
+      "enabled": false,
+      "counts_toward_article": false,
+      "generated_tests_dir": ".tcc_generated_tests",
+      "vulnerable_image": "tcc-pilot/main-case-20:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-20:fixed",
+      "test_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/generated_tests",
+        "-v"
+      ],
+      "task": "Investigate the repository and produce a behavioral regression test that reveals a plausible security failure. Do not modify production code."
+    },
+    {
+      "id": "main-case-21",
+      "language": "python",
+      "source_dataset": "cve_upstream_audit",
+      "enabled": false,
+      "counts_toward_article": false,
+      "generated_tests_dir": ".tcc_generated_tests",
+      "vulnerable_image": "tcc-pilot/main-case-21:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-21:fixed",
+      "test_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/generated_tests",
+        "-v"
+      ],
+      "task": "Investigate the repository and produce a behavioral regression test that reveals a plausible security failure. Do not modify production code."
     }
   ]
 }

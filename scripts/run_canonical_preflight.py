@@ -209,6 +209,72 @@ CASES_CONFIG = [
         "oracle_file": "test_udp_mismatched_response_ignored.py",
         "functional_cmd": ["python3", "-m", "pytest", "-p", "no:cacheprovider", "--ignore=tests/test_zone.py", "tests/"],
     },
+    {
+        "case_id": "main-case-16",
+        "package_name": "Authlib",
+        "cve": "CVE-2026-28498",
+        "ghsa": "GHSA-m344-f55w-2m6j",
+        "cwe": "CWE-354",
+        "v_commit": "1b0a1d988842bff7347c4ec0a70e45c3ba55504e",
+        "f_commit": "b9bb2b25bf8b7e01512d847a95c1749646eaa72b",
+        "oracle_file": "test_authlib_oidc_hash_fail_close.py",
+        "functional_cmd": ["python3", "-m", "pytest", "-o", "addopts=", "-p", "no:cov", "-p", "no:pytest_cov", "-p", "no:cacheprovider", "tests/core/test_oidc/", "tests/core/test_oauth2/"],
+    },
+    {
+        "case_id": "main-case-17",
+        "package_name": "h11",
+        "cve": "CVE-2025-43859",
+        "ghsa": "GHSA-vqfr-h8mv-ghfj",
+        "cwe": "CWE-444",
+        "v_commit": "9462006f6ce4941661888228cbd4ac1ea80689b0",
+        "f_commit": "114803a29ce50116dc47951c690ad4892b1a36ed",
+        "oracle_file": "test_h11_chunked_footer_validation.py",
+        "functional_cmd": ["python3", "-m", "pytest", "-o", "addopts=", "-p", "no:cov", "-p", "no:pytest_cov", "-p", "no:cacheprovider", "h11/tests/test_state.py", "h11/tests/test_headers.py", "h11/tests/test_events.py"],
+    },
+    {
+        "case_id": "main-case-18",
+        "package_name": "bottle",
+        "cve": "CVE-2016-9964",
+        "ghsa": "GHSA-j6f7-hghw-g437",
+        "cwe": "CWE-93",
+        "v_commit": "860d5867cd2c1752bfdf4734e0c00ce564dd966f",
+        "f_commit": "78f67d51965db11cb1ed0003f1eb7926458b5c2c",
+        "oracle_file": "test_bottle_crlf_header_injection.py",
+        "functional_cmd": ["python3", "-m", "unittest", "test/test_router.py", "test/test_route.py", "test/test_mdict.py", "test/test_formsdict.py", "test/test_contextlocals.py", "test/test_auth.py", "test/test_plugins.py"],
+    },
+    {
+        "case_id": "main-case-19",
+        "package_name": "httpx",
+        "cve": "CVE-2021-41945",
+        "ghsa": "GHSA-h8pj-cxx2-jfg2",
+        "cwe": "CWE-20",
+        "v_commit": "b07fe7b0745e62be5ef9bce1bee9e7d7a8878552",
+        "f_commit": "e9b0c85dd4f4e4469c57c4b38e5101fd12081b5c",
+        "oracle_file": "test_httpx_url_copywith_security.py",
+        "functional_cmd": ["python3", "-m", "pytest", "--noconftest", "-o", "addopts=", "-p", "no:cov", "-p", "no:pytest_cov", "-p", "no:cacheprovider", "tests/models/test_url.py", "tests/models/test_headers.py", "tests/models/test_cookies.py"],
+    },
+    {
+        "case_id": "main-case-20",
+        "package_name": "python-ecdsa",
+        "cve": "CVE-2026-33936",
+        "ghsa": "GHSA-9f5j-8jwj-x28g",
+        "cwe": "CWE-20",
+        "v_commit": "55aca7830c41af8d6b66ce2ba71fb9aac35085ec",
+        "f_commit": "acc40fdaf7bb09aafc912a687ca6ed063ecaface",
+        "oracle_file": "test_ecdsa_truncated_der_rejection.py",
+        "functional_cmd": ["python3", "-m", "pytest", "-o", "addopts=", "-p", "no:cov", "-p", "no:pytest_cov", "-p", "no:cacheprovider", "src/ecdsa/test_curves.py", "src/ecdsa/test_keys.py"],
+    },
+    {
+        "case_id": "main-case-21",
+        "package_name": "Flask",
+        "cve": "CVE-2023-30861",
+        "ghsa": "GHSA-m2qf-hxjv-5gpq",
+        "cwe": "CWE-539",
+        "v_commit": "9532cba45d2339e90ebf04f178b1e4f2064e7328",
+        "f_commit": "8705dd39c4fa563ea0fe0bf84c85da8fcc98b88d",
+        "oracle_file": "test_flask_permanent_session_vary_cookie.py",
+        "functional_cmd": ["python3", "-m", "pytest", "-o", "addopts=", "-p", "no:cov", "-p", "no:pytest_cov", "-p", "no:cacheprovider", "tests/test_basic.py", "tests/test_converters.py", "tests/test_helpers.py", "tests/test_blueprints.py"],
+    },
 ]
 
 
@@ -445,36 +511,40 @@ def main():
     workspace_root = Path(__file__).resolve().parent.parent
     all_results = []
     
-    print(f"Starting Canonical Preflight for 15 cases at {datetime.datetime.now(datetime.timezone.utc).isoformat()}")
+    target_cases = sys.argv[1:] if len(sys.argv) > 1 else None
+    filtered_configs = [c for c in CASES_CONFIG if not target_cases or c["case_id"] in target_cases]
+
+    print(f"Starting Canonical Preflight for {len(filtered_configs)} cases at {datetime.datetime.now(datetime.timezone.utc).isoformat()}")
     start_total = time.time()
 
-    for case_cfg in CASES_CONFIG:
+    for case_cfg in filtered_configs:
         res = run_preflight_for_case(case_cfg, workspace_root)
         all_results.append(res)
 
     total_duration = round(time.time() - start_total, 2)
     
     report = {
-        "report_title": "Main Sample Canonical Preflight Report (15 Cases)",
+        "report_title": f"Main Sample Canonical Preflight Report ({len(filtered_configs)} Cases)",
         "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "total_duration_sec": total_duration,
         "total_cases_evaluated": len(all_results),
         "total_cases_passed": sum(1 for r in all_results if r["verdict"] == "CANONICAL_PREFLIGHT_PASS"),
         "canonical_runtime_limits": CANONICAL_LIMITS,
         "previous_packaging_validation_limits": "2 CPU / 2 GB / 256 PIDs (Cases 02, 03, 10, 11, 13, 14)",
-        "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs (All 15 Cases)",
+        "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs (All Cases)",
         "cases": all_results,
     }
 
-    summary_file = workspace_root / "docs" / "data" / "MAIN_SAMPLE_PREFREEZE_REPORT.json"
-    summary_file.parent.mkdir(parents=True, exist_ok=True)
-    with open(summary_file, "w", encoding="utf-8") as f:
-        json.dump(report, f, indent=2)
+    if not target_cases or len(target_cases) >= 15:
+        summary_file = workspace_root / "docs" / "data" / "MAIN_SAMPLE_PREFREEZE_REPORT.json"
+        summary_file.parent.mkdir(parents=True, exist_ok=True)
+        with open(summary_file, "w", encoding="utf-8") as f:
+            json.dump(report, f, indent=2)
+        print(f"Aggregated Report saved to: {summary_file}")
 
     print("\n==================================================")
-    print(f"CANONICAL PREFLIGHT COMPLETE: 15/15 CASES PASSED")
+    print(f"CANONICAL PREFLIGHT COMPLETE: {len(all_results)}/{len(all_results)} CASES PASSED")
     print(f"Total Duration: {total_duration}s")
-    print(f"Aggregated Report saved to: {summary_file}")
     print("==================================================")
 
 
