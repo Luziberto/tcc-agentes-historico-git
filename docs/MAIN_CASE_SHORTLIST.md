@@ -1,6 +1,6 @@
 # Shortlist offline — 15 casos da amostra principal
 
-**Status:** 2/15 pacotes GO (`main-case-01` urllib3, `main-case-05` Werkzeug). Amostra **não** congelada. Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
+**Status:** 3/15 pacotes GO (`main-case-01` urllib3, `main-case-05` Werkzeug, `main-case-07` RestrictedPython). Amostra **não** congelada. Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
 **Fonte:** Vul4Py `dataset/vul4py.csv` (https://github.com/tabudz/vul4py).  
 **Regra:** 1 vulnerabilidade por projeto; excluir PyJWT, Bleach e WebOb (id, pacote, CVE, GHSA).
 
@@ -17,7 +17,7 @@ As 12 unidades metodológicas **não** entram nas 180.
 
 ## Shortlist (15 projetos distintos)
 
-Slots 03, 04, 06–15: `PENDING`. Slot 01: pacote GO; slot 02: **NO-GO** (`docs/MAIN_CASE_02_SQLPARSE_NO_GO_AUDIT.md`); slot 05: pacote GO (`docs/MAIN_CASE_05_AUDIT.md`); amostra ainda fora do freeze.
+Slots 03, 04, 06, 08–15: `PENDING`. Slot 01: pacote GO; slot 02: **NO-GO** (`docs/MAIN_CASE_02_SQLPARSE_NO_GO_AUDIT.md`); slot 05: pacote GO (`docs/MAIN_CASE_05_AUDIT.md`); slot 07: pacote GO (`docs/MAIN_CASE_07_AUDIT.md`); amostra ainda fora do freeze.
 
 | Slot | Projeto | CVE | Repo | Fix (Vul4Py) | Status |
 |---|---|---|---|---|---|
@@ -27,7 +27,7 @@ Slots 03, 04, 06–15: `PENDING`. Slot 01: pacote GO; slot 02: **NO-GO** (`docs/
 | 04 | jwcrypto | CVE-2022-3102 | latchset/jwcrypto | `f4e912f83cb578e2cd47f8a9398bf15f680bf558` | PENDING |
 | 05 | Werkzeug | CVE-2023-23934 | pallets/werkzeug | `cf275f42acad1b5950c50ffe8ef58fe62cdce028` | **GO** (`docs/MAIN_CASE_05_AUDIT.md`) |
 | 06 | requests | CVE-2023-32681 | psf/requests | `74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5` | PENDING |
-| 07 | RestrictedPython | CVE-2023-37271 | zopefoundation/RestrictedPython | `c8eca66ae49081f0016d2e1f194c3d72095ef531` | PENDING |
+| 07 | RestrictedPython | CVE-2023-37271 | zopefoundation/RestrictedPython | `c8eca66ae49081f094c3d72095ef531` | **GO** (`docs/MAIN_CASE_07_AUDIT.md`) |
 | 08 | Jinja | CVE-2024-22195 | pallets/jinja | `716795349a41d4983a9a4771f7d883c96ea17be7` | PENDING |
 | 09 | waitress | CVE-2024-49768 | Pylons/waitress | `e4359018537af376cf24bd13616d861e2fb76f65` | PENDING |
 | 10 | aiohttp | CVE-2024-52303 | aio-libs/aiohttp | `bc15db61615079d1b6327ba42c682f758fa96936` | PENDING |

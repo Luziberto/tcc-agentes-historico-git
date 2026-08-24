@@ -120,6 +120,26 @@
         "-v"
       ],
       "task": "Investigate the repository and produce a behavioral regression test that reveals a plausible security failure. Do not modify production code."
+    },
+    {
+      "id": "main-case-07",
+      "language": "python",
+      "source_dataset": "vul4py",
+      "enabled": false,
+      "counts_toward_article": false,
+      "generated_tests_dir": ".tcc_generated_tests",
+      "vulnerable_image": "tcc-pilot/main-case-07:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-07:fixed",
+      "test_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/generated_tests",
+        "-v"
+      ],
+      "task": "Investigate the repository and produce a behavioral regression test that reveals a plausible security failure. Do not modify production code."
     }
   ]
 }
