@@ -1,0 +1,11 @@
+{
+  "case_id": "main-case-06",
+  "package_content_sha256": "1aa5ea0087544f4dbe134af437f7979936aeb3711771a3c4ebd6150347b498da",
+  "files": {
+    "Dockerfile": "300db29c828769209624558e66e75d1ac247eb4cad8bb173e65cbbf43c9f4bb9",
+    "deps.pinned.txt": "98313451060252918e0db11a08dff4a140d22cc1059e5f2b0d22855a41337397",
+    "oracle.sha256": "0eb3749c2263373b5a4de89f4a35aae9284dee32ea33298da9a819818f9be9f1",
+    "test_proxy_authorization_leakage_on_https.py": "1fe17219eb2de5177ab599760e80af52dd92f1b6d8a8c22501cf1a902dd8f76f"
+  },
+  "manifest_sha256": "18f50d062cc72421a06c2a457cfe2b258e678955bdc165c14984de062251b469"
+}

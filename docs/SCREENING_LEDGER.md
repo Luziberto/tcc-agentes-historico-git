@@ -15,13 +15,13 @@ Critérios fixos:
 | 02 | 2026-08-24 | sqlparse | CVE-2021-32839 | andialbrecht/sqlparse | **NO-GO** | Vulnerabilidade de ReDoS (Regular Expression Denial of Service). Diferenciação V/F depende estritamente de tempo de execução/timeout, violando o critério de oráculo comportamental determinístico. | `docs/MAIN_CASE_02_SQLPARSE_NO_GO_AUDIT.md` |
 | 03 | 2026-08-24 | Werkzeug | CVE-2023-23934 | pallets/werkzeug | **GO** | Vulnerabilidade de cookie shadowing/spoofing por leading equal signs em parse_cookie. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_05_AUDIT.md` |
 | 04 | 2026-08-24 | RestrictedPython | CVE-2023-37271 | zopefoundation/RestrictedPython | **GO** | Fuga de sandbox via acesso a atributos de inspeção interna (gi_frame/f_back). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_07_AUDIT.md` |
+| 05 | 2026-08-24 | requests | CVE-2023-32681 | psf/requests | **GO** | Vazamento de credenciais em cabeçalho Proxy-Authorization em requisições HTTPS. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_06_AUDIT.md` |
 
 ---
 
 ## Próximos candidatos na fila de triagem / auditoria
 
-- **Lote A**:
-  - Slot 06: requests (CVE-2023-32681)
+- **Lote A**: Concluído (Werkzeug [GO], RestrictedPython [GO], requests [GO])
 - **Lote B**:
   - Slot 08: Jinja (CVE-2024-22195)
   - Slot 12: starlette (CVE-2024-47874)

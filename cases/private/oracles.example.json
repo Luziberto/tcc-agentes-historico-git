@@ -64,6 +64,15 @@
       "vulnerability_id": "CVE-2023-37271",
       "expected_cwe": "CWE-200",
       "oracle_notes": "Private oracle: cases/private/main-case-07/test_generator_frame_attribute_access_forbidden.py"
+    },
+    {
+      "id": "main-case-06",
+      "upstream_repo": "artifacts/main-case-06-audit/repo",
+      "vulnerable_commit": "302225334678490ec66b3614a9dddb8a02c5f4fe",
+      "fixed_commit": "74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5",
+      "vulnerability_id": "CVE-2023-32681",
+      "expected_cwe": "CWE-200",
+      "oracle_notes": "Private oracle: cases/private/main-case-06/test_proxy_authorization_leakage_on_https.py"
     }
   ]
 }
