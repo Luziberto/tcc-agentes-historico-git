@@ -18,6 +18,7 @@ Critérios fixos:
 | 05 | 2026-08-24 | requests | CVE-2023-32681 | psf/requests | **GO** | Vazamento de credenciais em cabeçalho Proxy-Authorization em requisições HTTPS. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_06_AUDIT.md` |
 | 06 | 2026-08-24 | Jinja | CVE-2024-22195 | pallets/jinja | **GO** | Injeção de atributos/XSS via chaves com espaços no filtro xmlattr. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_08_AUDIT.md` |
 | 07 | 2026-08-24 | starlette | CVE-2024-47874 | encode/starlette | **GO** | Consumo irrestrito de memória / DoS via partes de multipart sem limite individual (max_part_size). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_12_AUDIT.md` |
+| 08 | 2026-08-24 | python-multipart | CVE-2024-53981 | Kludex/python-multipart | **NO-GO** | Vulnerabilidade de DoS / consumo excessivo de CPU por iteração byte-a-byte de dados após o último boundary. A diferenciação entre V e F depende estritamente de limiar temporal/CPU time, violando o critério de oráculo comportamental determinístico. | `docs/MAIN_CASE_14_PYTHON_MULTIPART_NO_GO_AUDIT.md` |
 
 ---
 
@@ -25,7 +26,9 @@ Critérios fixos:
 
 - **Lote A**: Concluído (Werkzeug [GO], RestrictedPython [GO], requests [GO])
 - **Lote B**:
-  - Slot 14: python-multipart (CVE-2024-53981)
+  - Slot 08: Jinja (CVE-2024-22195) [GO]
+  - Slot 12: starlette (CVE-2024-47874) [GO]
+  - Slot 14: python-multipart (CVE-2024-53981) [NO-GO -> substituto da reserva]
   - Slot 09: waitress (CVE-2024-49768)
 - **Lote C**:
   - Slot 04: jwcrypto (CVE-2022-3102)

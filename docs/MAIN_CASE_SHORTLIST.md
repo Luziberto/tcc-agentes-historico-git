@@ -34,7 +34,7 @@ Slots 03, 04, 06, 08–15: `PENDING`. Slot 01: pacote GO; slot 02: **NO-GO** (`d
 | 11 | tornado | CVE-2024-52804 | tornadoweb/tornado | `d5ba4a1695fbf7c6a3e54313262639b198291533` | PENDING |
 | 12 | starlette | CVE-2024-47874 | encode/starlette | `fd038f3070c302bff17ef7d173dbb0b007617733` | **GO** (`docs/MAIN_CASE_12_AUDIT.md`) |
 | 13 | cookiecutter | CVE-2022-24065 | cookiecutter/cookiecutter | `fdffddb31fd2b46344dfa317531ff155e7999f77` | PENDING |
-| 14 | python-multipart | CVE-2024-53981 | Kludex/python-multipart | `c4fe4d3cebc08c660e57dd709af1ffa7059b3177` | PENDING |
+| 14 | python-multipart | CVE-2024-53981 | Kludex/python-multipart | `c4fe4d3cebc08c660e57dd709af1ffa7059b3177` | **NO-GO** (`docs/MAIN_CASE_14_PYTHON_MULTIPART_NO_GO_AUDIT.md`) |
 | 15 | dnspython | CVE-2023-29483 | rthalley/dnspython | `0ea5ad0a4583e1f519b9bcc67cfac381230d9cf2` | PENDING |
 
 Reservas se algum slot falhar na auditoria (mesmo projeto não duplicar na amostra):
