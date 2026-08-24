@@ -21,6 +21,7 @@ Critérios fixos:
 | 08 | 2026-08-24 | python-multipart | CVE-2024-53981 | Kludex/python-multipart | **NO-GO** | Vulnerabilidade de DoS / consumo excessivo de CPU por iteração byte-a-byte de dados após o último boundary. A diferenciação entre V e F depende estritamente de limiar temporal/CPU time, violando o critério de oráculo comportamental determinístico. | `docs/MAIN_CASE_14_PYTHON_MULTIPART_NO_GO_AUDIT.md` |
 | 09 | 2026-08-24 | waitress | CVE-2024-49768 | Pylons/waitress | **GO** | Vulnerabilidade de HTTP Request Smuggling via dados pipelined retidos após bad request. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_09_AUDIT.md` |
 | 10 | 2026-08-24 | jwcrypto | CVE-2022-3102 | latchset/jwcrypto | **GO** | Confusão de tipos de token (deserialização de JWE quando esperado JWS). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_04_AUDIT.md` |
+| 11 | 2026-08-24 | dnspython | CVE-2023-29483 | rthalley/dnspython | **GO** | Vulnerabilidade de DoS via mecanismo TuDoor (aborto imediato por pacote UDP não correspondente). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_15_AUDIT.md` |
 
 ---
 
@@ -30,7 +31,7 @@ Critérios fixos:
 - **Lote B**: Concluído (Jinja [GO], starlette [GO], python-multipart [NO-GO], waitress [GO])
 - **Lote C**:
   - Slot 04: jwcrypto (CVE-2022-3102) [GO]
-  - Slot 15: dnspython (CVE-2023-29483)
+  - Slot 15: dnspython (CVE-2023-29483) [GO]
   - Slot 13: cookiecutter (CVE-2022-24065)
 - **Lote D**:
   - Slot 03: GitPython (CVE-2022-24439)
