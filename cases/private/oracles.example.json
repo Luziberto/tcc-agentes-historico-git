@@ -82,6 +82,15 @@
       "vulnerability_id": "CVE-2024-22195",
       "expected_cwe": "CWE-79",
       "oracle_notes": "Private oracle: cases/private/main-case-08/test_xmlattr_key_with_spaces_disallowed.py"
+    },
+    {
+      "id": "main-case-12",
+      "upstream_repo": "artifacts/main-case-12-audit/repo",
+      "vulnerable_commit": "e11684013fe5ca084f5bd4e54830512a4dff9618",
+      "fixed_commit": "fd038f3070c302bff17ef7d173dbb0b007617733",
+      "vulnerability_id": "CVE-2024-47874",
+      "expected_cwe": "CWE-400",
+      "oracle_notes": "Private oracle: cases/private/main-case-12/test_multipart_part_size_limit.py"
     }
   ]
 }
