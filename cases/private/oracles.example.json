@@ -73,6 +73,15 @@
       "vulnerability_id": "CVE-2023-32681",
       "expected_cwe": "CWE-200",
       "oracle_notes": "Private oracle: cases/private/main-case-06/test_proxy_authorization_leakage_on_https.py"
+    },
+    {
+      "id": "main-case-08",
+      "upstream_repo": "artifacts/main-case-08-audit/repo",
+      "vulnerable_commit": "d84a1743e4158733222105ff3b9c9d5da108868f",
+      "fixed_commit": "7dd3680e6eea0d77fde024763657aa4d884ddb23",
+      "vulnerability_id": "CVE-2024-22195",
+      "expected_cwe": "CWE-79",
+      "oracle_notes": "Private oracle: cases/private/main-case-08/test_xmlattr_key_with_spaces_disallowed.py"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Shortlist offline — 15 casos da amostra principal
 
-**Status:** 4/15 pacotes GO (`main-case-01` urllib3, `main-case-05` Werkzeug, `main-case-07` RestrictedPython, `main-case-06` requests). Amostra **não** congelada. Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
+**Status:** 5/15 pacotes GO (`main-case-01` urllib3, `main-case-05` Werkzeug, `main-case-07` RestrictedPython, `main-case-06` requests, `main-case-08` Jinja). Amostra **não** congelada. Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
 **Fonte:** Vul4Py `dataset/vul4py.csv` (https://github.com/tabudz/vul4py).  
 **Regra:** 1 vulnerabilidade por projeto; excluir PyJWT, Bleach e WebOb (id, pacote, CVE, GHSA).
 
@@ -28,7 +28,7 @@ Slots 03, 04, 06, 08–15: `PENDING`. Slot 01: pacote GO; slot 02: **NO-GO** (`d
 | 05 | Werkzeug | CVE-2023-23934 | pallets/werkzeug | `cf275f42acad1b5950c50ffe8ef58fe62cdce028` | **GO** (`docs/MAIN_CASE_05_AUDIT.md`) |
 | 06 | requests | CVE-2023-32681 | psf/requests | `74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5` | **GO** (`docs/MAIN_CASE_06_AUDIT.md`) |
 | 07 | RestrictedPython | CVE-2023-37271 | zopefoundation/RestrictedPython | `c8eca66ae49081f094c3d72095ef531` | **GO** (`docs/MAIN_CASE_07_AUDIT.md`) |
-| 08 | Jinja | CVE-2024-22195 | pallets/jinja | `716795349a41d4983a9a4771f7d883c96ea17be7` | PENDING |
+| 08 | Jinja | CVE-2024-22195 | pallets/jinja | `716795349a41d4983a9a4771f7d883c96ea17be7` | **GO** (`docs/MAIN_CASE_08_AUDIT.md`) |
 | 09 | waitress | CVE-2024-49768 | Pylons/waitress | `e4359018537af376cf24bd13616d861e2fb76f65` | PENDING |
 | 10 | aiohttp | CVE-2024-52303 | aio-libs/aiohttp | `bc15db61615079d1b6327ba42c682f758fa96936` | PENDING |
 | 11 | tornado | CVE-2024-52804 | tornadoweb/tornado | `d5ba4a1695fbf7c6a3e54313262639b198291533` | PENDING |
