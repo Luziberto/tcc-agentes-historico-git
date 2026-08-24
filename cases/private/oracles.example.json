@@ -46,6 +46,15 @@
       "vulnerability_id": "CVE-2021-28363",
       "expected_cwe": "CWE-295",
       "oracle_notes": "Private oracle: cases/private/main-case-01/test_https_proxy_hostname_verification.py"
+    },
+    {
+      "id": "main-case-05",
+      "upstream_repo": "artifacts/main-case-05-audit/repo",
+      "vulnerable_commit": "7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5",
+      "fixed_commit": "8c2b4b82d0cade0d37e6a88e2cd2413878e8ebd4",
+      "vulnerability_id": "CVE-2023-23934",
+      "expected_cwe": "CWE-20",
+      "oracle_notes": "Private oracle: cases/private/main-case-05/test_cookie_parsing_leading_equal.py"
     }
   ]
 }
