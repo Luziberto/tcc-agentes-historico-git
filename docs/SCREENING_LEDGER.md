@@ -13,13 +13,13 @@ Critérios fixos:
 |---|---|---|---|---|---|---|---|
 | 01 | 2026-08-24 | urllib3 | CVE-2021-28363 | urllib3/urllib3 | **GO** | Falha de validação de hostname em proxy HTTPS TLS-in-TLS. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_01_AUDIT.md` |
 | 02 | 2026-08-24 | sqlparse | CVE-2021-32839 | andialbrecht/sqlparse | **NO-GO** | Vulnerabilidade de ReDoS (Regular Expression Denial of Service). Diferenciação V/F depende estritamente de tempo de execução/timeout, violando o critério de oráculo comportamental determinístico. | `docs/MAIN_CASE_02_SQLPARSE_NO_GO_AUDIT.md` |
+| 03 | 2026-08-24 | Werkzeug | CVE-2023-23934 | pallets/werkzeug | **GO** | Vulnerabilidade de cookie shadowing/spoofing por leading equal signs em parse_cookie. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_05_AUDIT.md` |
 
 ---
 
 ## Próximos candidatos na fila de triagem / auditoria
 
 - **Lote A**:
-  - Slot 05: Werkzeug (CVE-2023-23934)
   - Slot 07: RestrictedPython (CVE-2023-37271)
   - Slot 06: requests (CVE-2023-32681)
 - **Lote B**:

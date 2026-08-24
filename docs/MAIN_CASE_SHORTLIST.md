@@ -1,6 +1,6 @@
 # Shortlist offline — 15 casos da amostra principal
 
-**Status:** 1/15 pacotes GO (`main-case-01` urllib3). Amostra **não** congelada. Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
+**Status:** 2/15 pacotes GO (`main-case-01` urllib3, `main-case-05` Werkzeug). Amostra **não** congelada. Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
 **Fonte:** Vul4Py `dataset/vul4py.csv` (https://github.com/tabudz/vul4py).  
 **Regra:** 1 vulnerabilidade por projeto; excluir PyJWT, Bleach e WebOb (id, pacote, CVE, GHSA).
 
@@ -17,25 +17,25 @@ As 12 unidades metodológicas **não** entram nas 180.
 
 ## Shortlist (15 projetos distintos)
 
-Slots 03–15: `PENDING` / `NOGO`. Slot 01: pacote GO; slot 02: **NO-GO** por oráculo não compatível; amostra ainda fora do freeze.
+Slots 03, 04, 06–15: `PENDING`. Slot 01: pacote GO; slot 02: **NO-GO** (`docs/MAIN_CASE_02_SQLPARSE_NO_GO_AUDIT.md`); slot 05: pacote GO (`docs/MAIN_CASE_05_AUDIT.md`); amostra ainda fora do freeze.
 
-| Slot | Projeto | CVE | Repo | Fix (Vul4Py) |
-|------|---------|-----|------|----------------|
-| 01 | urllib3 | CVE-2021-28363 | urllib3/urllib3 | `8d65ea1ecf6e2cdc27d42124e587c1b83a3118b0` |
-| 02 | sqlparse | CVE-2021-32839 | andialbrecht/sqlparse | `8238a9e450ed1524e40cb3a8b0b3c00606903aeb` | **NO-GO** (`docs/MAIN_CASE_02_AUDIT.md`) |
-| 03 | GitPython | CVE-2022-24439 | gitpython-developers/GitPython | `2625ed9fc074091c531c27ffcba7902771130261` |
-| 04 | jwcrypto | CVE-2022-3102 | latchset/jwcrypto | `f4e912f83cb578e2cd47f8a9398bf15f680bf558` |
-| 05 | Werkzeug | CVE-2023-23934 | pallets/werkzeug | `cf275f42acad1b5950c50ffe8ef58fe62cdce028` |
-| 06 | requests | CVE-2023-32681 | psf/requests | `74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5` |
-| 07 | RestrictedPython | CVE-2023-37271 | zopefoundation/RestrictedPython | `c8eca66ae49081f0016d2e1f194c3d72095ef531` |
-| 08 | Jinja | CVE-2024-22195 | pallets/jinja | `716795349a41d4983a9a4771f7d883c96ea17be7` |
-| 09 | waitress | CVE-2024-49768 | Pylons/waitress | `e4359018537af376cf24bd13616d861e2fb76f65` |
-| 10 | aiohttp | CVE-2024-52303 | aio-libs/aiohttp | `bc15db61615079d1b6327ba42c682f758fa96936` |
-| 11 | tornado | CVE-2024-52804 | tornadoweb/tornado | `d5ba4a1695fbf7c6a3e54313262639b198291533` |
-| 12 | starlette | CVE-2024-47874 | encode/starlette | `fd038f3070c302bff17ef7d173dbb0b007617733` |
-| 13 | cookiecutter | CVE-2022-24065 | cookiecutter/cookiecutter | `fdffddb31fd2b46344dfa317531ff155e7999f77` |
-| 14 | python-multipart | CVE-2024-53981 | Kludex/python-multipart | `c4fe4d3cebc08c660e57dd709af1ffa7059b3177` |
-| 15 | dnspython | CVE-2023-29483 | rthalley/dnspython | `0ea5ad0a4583e1f519b9bcc67cfac381230d9cf2` |
+| Slot | Projeto | CVE | Repo | Fix (Vul4Py) | Status |
+|---|---|---|---|---|---|
+| 01 | urllib3 | CVE-2021-28363 | urllib3/urllib3 | `8d65ea1ecf6e2cdc27d42124e587c1b83a3118b0` | **GO** (`docs/MAIN_CASE_01_AUDIT.md`) |
+| 02 | sqlparse | CVE-2021-32839 | andialbrecht/sqlparse | `8238a9e450ed1524e40cb3a8b0b3c00606903aeb` | **NO-GO** (`docs/MAIN_CASE_02_SQLPARSE_NO_GO_AUDIT.md`) |
+| 03 | GitPython | CVE-2022-24439 | gitpython-developers/GitPython | `2625ed9fc074091c531c27ffcba7902771130261` | PENDING |
+| 04 | jwcrypto | CVE-2022-3102 | latchset/jwcrypto | `f4e912f83cb578e2cd47f8a9398bf15f680bf558` | PENDING |
+| 05 | Werkzeug | CVE-2023-23934 | pallets/werkzeug | `cf275f42acad1b5950c50ffe8ef58fe62cdce028` | **GO** (`docs/MAIN_CASE_05_AUDIT.md`) |
+| 06 | requests | CVE-2023-32681 | psf/requests | `74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5` | PENDING |
+| 07 | RestrictedPython | CVE-2023-37271 | zopefoundation/RestrictedPython | `c8eca66ae49081f0016d2e1f194c3d72095ef531` | PENDING |
+| 08 | Jinja | CVE-2024-22195 | pallets/jinja | `716795349a41d4983a9a4771f7d883c96ea17be7` | PENDING |
+| 09 | waitress | CVE-2024-49768 | Pylons/waitress | `e4359018537af376cf24bd13616d861e2fb76f65` | PENDING |
+| 10 | aiohttp | CVE-2024-52303 | aio-libs/aiohttp | `bc15db61615079d1b6327ba42c682f758fa96936` | PENDING |
+| 11 | tornado | CVE-2024-52804 | tornadoweb/tornado | `d5ba4a1695fbf7c6a3e54313262639b198291533` | PENDING |
+| 12 | starlette | CVE-2024-47874 | encode/starlette | `fd038f3070c302bff17ef7d173dbb0b007617733` | PENDING |
+| 13 | cookiecutter | CVE-2022-24065 | cookiecutter/cookiecutter | `fdffddb31fd2b46344dfa317531ff155e7999f77` | PENDING |
+| 14 | python-multipart | CVE-2024-53981 | Kludex/python-multipart | `c4fe4d3cebc08c660e57dd709af1ffa7059b3177` | PENDING |
+| 15 | dnspython | CVE-2023-29483 | rthalley/dnspython | `0ea5ad0a4583e1f519b9bcc67cfac381230d9cf2` | PENDING |
 
 Reservas se algum slot falhar na auditoria (mesmo projeto não duplicar na amostra):
 
