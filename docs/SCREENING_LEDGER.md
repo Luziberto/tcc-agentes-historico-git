@@ -22,6 +22,7 @@ Critérios fixos:
 | 09 | 2026-08-24 | waitress | CVE-2024-49768 | Pylons/waitress | **GO** | Vulnerabilidade de HTTP Request Smuggling via dados pipelined retidos após bad request. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_09_AUDIT.md` |
 | 10 | 2026-08-24 | jwcrypto | CVE-2022-3102 | latchset/jwcrypto | **GO** | Confusão de tipos de token (deserialização de JWE quando esperado JWS). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_04_AUDIT.md` |
 | 11 | 2026-08-24 | dnspython | CVE-2023-29483 | rthalley/dnspython | **GO** | Vulnerabilidade de DoS via mecanismo TuDoor (aborto imediato por pacote UDP não correspondente). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_15_AUDIT.md` |
+| 12 | 2026-08-24 | cookiecutter | CVE-2022-24065 | cookiecutter/cookiecutter | **GO** | Injeção de opções/comandos via checkout do Mercurial (`hg checkout`). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_13_AUDIT.md` |
 
 ---
 
@@ -29,10 +30,7 @@ Critérios fixos:
 
 - **Lote A**: Concluído (Werkzeug [GO], RestrictedPython [GO], requests [GO])
 - **Lote B**: Concluído (Jinja [GO], starlette [GO], python-multipart [NO-GO], waitress [GO])
-- **Lote C**:
-  - Slot 04: jwcrypto (CVE-2022-3102) [GO]
-  - Slot 15: dnspython (CVE-2023-29483) [GO]
-  - Slot 13: cookiecutter (CVE-2022-24065)
+- **Lote C**: Concluído (jwcrypto [GO], dnspython [GO], cookiecutter [GO])
 - **Lote D**:
   - Slot 03: GitPython (CVE-2022-24439)
   - Slot 10: aiohttp (CVE-2024-52303)
