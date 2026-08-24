@@ -6,9 +6,18 @@
 - experimental_freeze_readiness: **GO** (pacote)
 - analysis_inclusion: **false** (amostra de 15 ainda não congelada; 1/15 pacotes)
 - model_calls: 0
+- packaging_assistance:
+```json
+{
+  "packaging_assistance_model": "gemini-3.7-flash",
+  "usage_purpose": "case_packaging_pre_experiment",
+  "experimental_model_call": false,
+  "human_validation": "pending"
+}
+```
 - harness_HEAD_at_reeval: `c4f3a1dbcf50a74742ded45866cb06ea90b7e027`
 - prompts_sha256: `c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c`
-- package_content_sha256: `fb6cd32665a451fb4e345c985517c05c8d5c1b83fb7d7feeecf5f4a4da6b54be`
+- package_content_sha256: `b5c1d1d691dfb5439d62a8ebf6d007c09eeb6e56889a2488c0d2f24300a782e3`
 - canonical_private_dir: `cases/private/main-case-01/`
 
 Pacote GO ≠ autorização experimental. Sem Luna. Sem `main-experiment-baseline-v1.0`.
@@ -16,7 +25,7 @@ Pacote GO ≠ autorização experimental. Sem Luna. Sem `main-experiment-baselin
 ## Dual verdicts
 
 | Campo | Valor |
-|------|-------|
+|---|---|
 | `semantic_case_verdict` | GO — oráculo distingue V e F |
 | `experimental_freeze_readiness` | GO — evidências de limites, truncamento, hash |
 | `analysis_inclusion` | false |
@@ -24,7 +33,7 @@ Pacote GO ≠ autorização experimental. Sem Luna. Sem `main-experiment-baselin
 ## Provenance
 
 | Campo | Valor |
-|------|-------|
+|---|---|
 | Repo | https://github.com/urllib3/urllib3 |
 | License at V | MIT (`LICENSE.txt`) |
 | F | `8d65ea1ecf6e2cdc27d42124e587c1b83a3118b0` |
@@ -41,7 +50,7 @@ Propriedade: o contexto TLS **padrão** usado contra um proxy HTTPS deve verific
 ## Build
 
 | Item | Valor |
-|------|-------|
+|---|---|
 | Base | `python:3.8-slim-bookworm@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f` |
 | Deps | `cases/private/main-case-01/deps.pinned.txt` |
 | Vulnerable image Id | `sha256:5347bd3944f3d0ed6cd55500781e52c3d9260a1d7e42a1686e3a4f42355cc583` |
@@ -60,7 +69,7 @@ Arquivo: `test_https_proxy_hostname_verification.py`
 Não lê versão, git, fonte nem diffs. Intercepta `ssl_wrap_socket` só para ler flags do `SSLContext` gerado para o proxy (sem rede).
 
 | Run | Exit | Resultado |
-|-----|------|-----------|
+|---|---|---|
 | V1 | 1 | check_hostname permanece falso |
 | V2 | 1 | idem |
 | F1 | 0 | check_hostname verdadeiro + CERT_REQUIRED |
@@ -71,7 +80,7 @@ Não lê versão, git, fonte nem diffs. Intercepta `ssl_wrap_socket` só para le
 Comando: `pytest --noconftest` em módulos unitários (sem `trustme`/`tornado`; sem `test/with_dummyserver` nem `test/contrib`). `--network none`.
 
 | Revisão | Resultado |
-|---------|-----------|
+|---|---|
 | V | 381 passed, 5 skipped, **2 failed** |
 | F | 381 passed, 5 skipped, **2 failed** (os mesmos) |
 
@@ -83,17 +92,20 @@ Falhas esperadas (idna ausente; iguais em V e F; irrelevantes à propriedade do 
 ## Leakage / truncamento
 
 | Env | `.git` | Hits CVE/GHSA/Vul4Py/F-hash no worktree | Resolve F |
-|-----|--------|----------------------------------------|-----------|
+|---|---|---|---|
 | snapshot | ausente | 0 | n/a |
 | history | HEAD=V | 0 | `git cat-file -e F` exit 1 |
 
 `git fsck --no-reflogs --unreachable`: vazio (0 bytes).
 
-## Registro por job (checklist pré-congelamento da amostra)
+## Registro por job
 
-Já presente em `JobRecord` / fases: input, output, cache read/write, `service_total_tokens`, custo (`raw`/`charged`/`settled`), `duration_ms` por fase, `prompts_sha256`, hashes de `experiment.json` e `models.json`, `cursor_sdk_version`.
-
-Ajuste pendente antes do freeze dos 15: gravar **HEAD do harness** e evidência de **truncamento do histórico** no `record.json` (hoje o truncamento ocorre no workspace, mas não é um campo do job).
+Presente em `JobRecord` / fases:
+- `harness_git_commit` e `harness_git_dirty`
+- `git_history_truncation` (evidência explícita de truncamento em V e ausência de F)
+- input, output, cache read/write, `service_total_tokens`
+- custo (`raw`/`charged`/`settled`), `duration_ms` por fase
+- `prompts_sha256`, hashes de `experiment.json` e `models.json`, `cursor_sdk_version`
 
 ## Stop
 
