@@ -1,0 +1,11 @@
+{
+  "package": "main-case-10",
+  "package_sha256": "4d16716acf6722d7ecbf107f5341ab598c950086185d9bce21bd06138cb9c280",
+  "files": {
+    "Dockerfile": "a20f9498608059f31f36c08832cedb8fc4adb1f6abcca1289249b3cd5ae84821",
+    "deps.pinned.txt": "95a0f699741f26ed4ede9e428a5c0472ae66f6b9886afef2eb517b3cbb206333",
+    "manifest.json": "8719a98daca5b64f6d373506bb4522b9aa88755ad3372f40e7fea9ae38291194",
+    "oracle.sha256": "bda3c3f8600fa7f5fb4110359e74e6b7409ab70046d4ebe5a171067eefbd1389",
+    "test_system_route_middleware_cache.py": "e8d46698bde075775410529b295089bc2a913ee9607b92848b583816032f357c"
+  }
+}

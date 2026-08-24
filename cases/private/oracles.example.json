@@ -136,6 +136,15 @@
       "vulnerability_id": "CVE-2022-24439",
       "expected_cwe": "CWE-78",
       "oracle_notes": "Private oracle: cases/private/main-case-03/test_clone_unsafe_protocol_rejected.py"
+    },
+    {
+      "id": "main-case-10",
+      "upstream_repo": "artifacts/main-case-10-audit/repo",
+      "vulnerable_commit": "158bf304bdd8047eec192540fa5bf7fe3862bffd",
+      "fixed_commit": "bc15db61615079d1b6327ba42c682f758fa96936",
+      "vulnerability_id": "CVE-2024-52303",
+      "expected_cwe": "CWE-400",
+      "oracle_notes": "Private oracle: cases/private/main-case-10/test_system_route_middleware_cache.py"
     }
   ]
 }

@@ -24,6 +24,7 @@ Critérios fixos:
 | 11 | 2026-08-24 | dnspython | CVE-2023-29483 | rthalley/dnspython | **GO** | Vulnerabilidade de DoS via mecanismo TuDoor (aborto imediato por pacote UDP não correspondente). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_15_AUDIT.md` |
 | 12 | 2026-08-24 | cookiecutter | CVE-2022-24065 | cookiecutter/cookiecutter | **GO** | Injeção de opções/comandos via checkout do Mercurial (`hg checkout`). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_13_AUDIT.md` |
 | 13 | 2026-08-24 | GitPython | CVE-2022-24439 | gitpython-developers/GitPython | **GO** | Injeção de comandos via protocolos/opções inseguras em `Repo.clone_from` (`ext::`). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_03_AUDIT.md` |
+| 14 | 2026-08-24 | aiohttp | CVE-2024-52303 | aio-libs/aiohttp | **GO** | Poluição de cache de middleware via rotas de erro do sistema (SystemRoute / 405). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_10_AUDIT.md` |
 
 ---
 
@@ -34,7 +35,7 @@ Critérios fixos:
 - **Lote C**: Concluído (jwcrypto [GO], dnspython [GO], cookiecutter [GO])
 - **Lote D**:
   - Slot 03: GitPython (CVE-2022-24439) [GO]
-  - Slot 10: aiohttp (CVE-2024-52303)
+  - Slot 10: aiohttp (CVE-2024-52303) [GO]
   - Slot 11: tornado (CVE-2024-52804)
 - **Reservas (para slots 02 e 14 com NO-GO)**:
   - 1ª opção: html-sanitizer (CVE-2024-34078)
