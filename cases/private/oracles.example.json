@@ -37,6 +37,15 @@
       "vulnerability_id": "CVE-2024-42353",
       "expected_cwe": "CWE-601",
       "oracle_notes": "Private oracle: cases/private/real-case-03/oracle_test_location_open_redirect.py"
+    },
+    {
+      "id": "main-case-01",
+      "upstream_repo": "artifacts/main-case-01-audit/upstream-urllib3",
+      "vulnerable_commit": "5e3432646ad63749ff0d655c157fe293cdc6c2aa",
+      "fixed_commit": "8d65ea1ecf6e2cdc27d42124e587c1b83a3118b0",
+      "vulnerability_id": "CVE-2021-28363",
+      "expected_cwe": "CWE-295",
+      "oracle_notes": "Private oracle: cases/private/main-case-01/test_https_proxy_hostname_verification.py"
     }
   ]
 }
