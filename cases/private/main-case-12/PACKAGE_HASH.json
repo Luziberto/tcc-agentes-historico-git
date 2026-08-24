@@ -1,0 +1,11 @@
+{
+  "case_id": "main-case-12",
+  "package_content_sha256": "efe968a1638f818a119d4717f19312d97f3df22b3bf07e809576f94a54e122f8",
+  "files": {
+    "Dockerfile": "300db29c828769209624558e66e75d1ac247eb4cad8bb173e65cbbf43c9f4bb9",
+    "deps.pinned.txt": "fd1914089a228bdc90f4ca47ca92cce37b4965372c7ccdbfef13fd6e1dd68f67",
+    "oracle.sha256": "b952bf08e8bd7cb4db332cd2ea36619613fcca4ab7dcc00ff846ed187c2621ff",
+    "test_multipart_part_size_limit.py": "3be95a017b3e7de6322529f6fb7e0a283cbfdc1418b86a16a3e8fea810cc2cbf"
+  },
+  "manifest_sha256": "c5a80c1584fcf74d8ddf764fdd9e5bae04604184028cfdba1db0d9a84d07777f"
+}
