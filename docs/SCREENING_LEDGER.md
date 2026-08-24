@@ -16,6 +16,7 @@ Critérios fixos:
 | 03 | 2026-08-24 | Werkzeug | CVE-2023-23934 | pallets/werkzeug | **GO** | Vulnerabilidade de cookie shadowing/spoofing por leading equal signs em parse_cookie. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_05_AUDIT.md` |
 | 04 | 2026-08-24 | RestrictedPython | CVE-2023-37271 | zopefoundation/RestrictedPython | **GO** | Fuga de sandbox via acesso a atributos de inspeção interna (gi_frame/f_back). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_07_AUDIT.md` |
 | 05 | 2026-08-24 | requests | CVE-2023-32681 | psf/requests | **GO** | Vazamento de credenciais em cabeçalho Proxy-Authorization em requisições HTTPS. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_06_AUDIT.md` |
+| 06 | 2026-08-24 | Jinja | CVE-2024-22195 | pallets/jinja | **GO** | Injeção de atributos/XSS via chaves com espaços no filtro xmlattr. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_08_AUDIT.md` |
 
 ---
 
@@ -23,7 +24,6 @@ Critérios fixos:
 
 - **Lote A**: Concluído (Werkzeug [GO], RestrictedPython [GO], requests [GO])
 - **Lote B**:
-  - Slot 08: Jinja (CVE-2024-22195)
   - Slot 12: starlette (CVE-2024-47874)
   - Slot 14: python-multipart (CVE-2024-53981)
   - Slot 09: waitress (CVE-2024-49768)
