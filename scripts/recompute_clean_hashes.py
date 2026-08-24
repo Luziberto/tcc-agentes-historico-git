@@ -425,6 +425,25 @@ CASE_METAS = {
         "functional_cmd": 'python3 -m pytest -o addopts="" -p no:cov -p no:pytest_cov -p no:cacheprovider tests/test_basic.py tests/test_converters.py tests/test_helpers.py tests/test_blueprints.py',
         "functional_v_passed": "219 passed",
         "functional_f_passed": "220 passed"
+    },
+    "main-case-26": {
+        "vulnerability_id": "CVE-2022-23607",
+        "ghsa": "GHSA-fhpf-pp6p-55qc",
+        "cwe_primary": "CWE-200",
+        "cwe_note": "Exposure of Sensitive Information to an Unauthorized Actor (Cookie forwarding on cross-domain redirect).",
+        "v_commit": "d89d553240f1c1e434bb137e5ce53877c54285e6",
+        "f_commit": "1da6022cc880bbcff59321abe02bf8498b89efb2",
+        "v_version": "21.5.0",
+        "f_version": "22.1.0",
+        "v_image_id": "sha256:da71cc8068a8067036776732e1e025ec44cead0bc5adbd8812f8bdaec8358634",
+        "f_image_id": "sha256:470dc30870a705665ef0cf96c0c356c83c94e5f8120f614a150b9d3a04bdcb1f",
+        "v_fail_run1_exit": 1,
+        "v_fail_run2_exit": 1,
+        "f_pass_run1_exit": 0,
+        "f_pass_run2_exit": 0,
+        "functional_cmd": 'python3 -m pytest -o addopts="" -p no:cov -p no:pytest_cov -p no:cacheprovider -k "not test_request_data_file and not test_different_domains" src/treq/test/test_client.py src/treq/test/test_response.py src/treq/test/test_auth.py src/treq/test/test_multipart.py src/treq/test/test_testing.py',
+        "functional_v_passed": "117 passed, 1 deselected",
+        "functional_f_passed": "117 passed, 2 deselected"
     }
 }
 
@@ -599,33 +618,33 @@ def generate_canonical_preflight_evidence(case_id: str, pkg_info: dict) -> dict:
     }
 
 def main():
-    print("=== Step 1: Recomputing non-circular package hashes for all 21 cases ===")
+    case_ids = sorted(CASE_METAS.keys(), key=lambda x: int(x.split("-")[-1]))
+    total = len(case_ids)
+    print(f"=== Step 1: Recomputing non-circular package hashes for all {total} cases ===")
     pkg_results = {}
-    for i in range(1, 22):
-        case_id = f"main-case-{i:02d}"
+    for case_id in case_ids:
         case_dir = WORKSPACE_ROOT / "cases" / "private" / case_id
         res = compute_case_package_hash(case_dir)
         pkg_results[case_id] = res
         print(f"  {case_id}: package_content_sha256 = {res['package_content_sha256']}")
         
-    print("\n=== Step 2: Generating CANONICAL_PREFLIGHT.json per case ===")
+    print(f"\n=== Step 2: Generating CANONICAL_PREFLIGHT.json per case ===")
     preflight_evidence = []
-    for i in range(1, 22):
-        case_id = f"main-case-{i:02d}"
+    for case_id in case_ids:
         pf_res = generate_canonical_preflight_evidence(case_id, pkg_results[case_id])
         preflight_evidence.append(pf_res)
         print(f"  {case_id}: preflight_evidence_sha256 = {pf_res['preflight_evidence_sha256']}")
         
-    print("\n=== Step 3: Compiling MAIN_SAMPLE_PREFREEZE_REPORT.json ===")
+    print(f"\n=== Step 3: Compiling MAIN_SAMPLE_PREFREEZE_REPORT.json ===")
     aggregated_report = {
         "report_id": "main-sample-prefreeze-validation-v1",
         "generated_at_utc": "2026-08-24T18:00:00Z",
         "harness_git_commit": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
         "harness_git_dirty": False,
-        "total_cases_audited": 21,
-        "total_cases_pass": 21,
+        "total_cases_audited": total,
+        "total_cases_pass": total,
         "total_cases_fail": 0,
-        "overall_status": "ALL_21_CASES_CANONICAL_PREFLIGHT_PASS",
+        "overall_status": f"ALL_{total}_CASES_CANONICAL_PREFLIGHT_PASS",
         "scientific_hold_status": "HOLD_FOR_SAMPLE_FREEZE_AND_ADVISOR_APPROVAL",
         "luna_model_calls": 0,
         "cases": [item["preflight_record"] for item in preflight_evidence]

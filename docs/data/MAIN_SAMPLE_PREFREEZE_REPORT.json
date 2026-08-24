@@ -3,10 +3,10 @@
   "generated_at_utc": "2026-08-24T18:00:00Z",
   "harness_git_commit": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
   "harness_git_dirty": false,
-  "total_cases_audited": 21,
-  "total_cases_pass": 21,
+  "total_cases_audited": 22,
+  "total_cases_pass": 22,
   "total_cases_fail": 0,
-  "overall_status": "ALL_21_CASES_CANONICAL_PREFLIGHT_PASS",
+  "overall_status": "ALL_22_CASES_CANONICAL_PREFLIGHT_PASS",
   "scientific_hold_status": "HOLD_FOR_SAMPLE_FREEZE_AND_ADVISOR_APPROVAL",
   "luna_model_calls": 0,
   "cases": [
@@ -1354,6 +1354,69 @@
       "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
       "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
       "cwe_assignment_note": "Use of Persistent Cookies Containing Sensitive Information (missing Vary: Cookie on permanent session refresh when session not accessed in request)."
+    },
+    {
+      "schema_version": 1,
+      "case_id": "main-case-26",
+      "vulnerability_id": "CVE-2022-23607",
+      "ghsa": "GHSA-fhpf-pp6p-55qc",
+      "expected_cwe": "CWE-200",
+      "cwe_primary": "CWE-200",
+      "vulnerable_commit": "d89d553240f1c1e434bb137e5ce53877c54285e6",
+      "fixed_commit": "1da6022cc880bbcff59321abe02bf8498b89efb2",
+      "vulnerable_version": "21.5.0",
+      "fixed_version": "22.1.0",
+      "package_content_sha256": "f25deddda4902a7dce0c2f273b7a1182c51b95442ae2e92a13743379a1bb25dd",
+      "oracle_sha256": "a962bfefee4dcd88c86c0f8b6a18b5e650d1395c160a01d3b1492bedfa6910fc",
+      "canonical_docker_limits": {
+        "cpus": 1.0,
+        "memory": "1g",
+        "pids_limit": 128,
+        "network": "none",
+        "read_only": true,
+        "user": "65534:65534",
+        "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+      },
+      "docker_images": {
+        "vulnerable": "tcc-pilot/main-case-26:vulnerable",
+        "fixed": "tcc-pilot/main-case-26:fixed",
+        "vulnerable_image_id": "sha256:da71cc8068a8067036776732e1e025ec44cead0bc5adbd8812f8bdaec8358634",
+        "fixed_image_id": "sha256:470dc30870a705665ef0cf96c0c356c83c94e5f8120f614a150b9d3a04bdcb1f"
+      },
+      "oracle_execution": {
+        "v_run1_exit": 1,
+        "v_run2_exit": 1,
+        "f_run1_exit": 0,
+        "f_run2_exit": 0,
+        "deterministic_behavioral_contrast": "PASS"
+      },
+      "functional_suite": {
+        "command": "python3 -m pytest -o addopts=\"\" -p no:cov -p no:pytest_cov -p no:cacheprovider -k \"not test_request_data_file and not test_different_domains\" src/treq/test/test_client.py src/treq/test/test_response.py src/treq/test/test_auth.py src/treq/test/test_multipart.py src/treq/test/test_testing.py",
+        "v_result": "117 passed, 1 deselected",
+        "f_result": "117 passed, 2 deselected",
+        "verdict": "PASS"
+      },
+      "git_truncation": {
+        "v_head_commit": "d89d553240f1c1e434bb137e5ce53877c54285e6",
+        "f_commit_present_in_v": false,
+        "truncation_verified": true
+      },
+      "non_leakage_scan": {
+        "vulnerable_tree_matches_cve": 0,
+        "vulnerable_tree_matches_ghsa": 0,
+        "vulnerable_tree_matches_f_hash": 0,
+        "vulnerable_tree_matches_oracle": 0,
+        "leakage_detected": false
+      },
+      "historical_limits_evidence": {
+        "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+        "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+        "canonical_preflight_result": "PASS"
+      },
+      "preflight_verdict": "PASS",
+      "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+      "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+      "cwe_assignment_note": "Exposure of Sensitive Information to an Unauthorized Actor (Cookie forwarding on cross-domain redirect)."
     }
   ]
 }

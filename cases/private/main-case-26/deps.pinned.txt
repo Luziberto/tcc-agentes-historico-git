@@ -1,0 +1,11 @@
+incremental==22.10.0
+requests==2.31.0
+hyperlink==21.0.0
+Twisted==22.10.0
+attrs==23.2.0
+pyOpenSSL==24.0.0
+cryptography==42.0.5
+service_identity==24.1.0
+idna==3.6
+pytest==8.1.1
+pytest-twisted==1.14.1

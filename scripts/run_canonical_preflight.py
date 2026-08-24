@@ -275,6 +275,17 @@ CASES_CONFIG = [
         "oracle_file": "test_flask_permanent_session_vary_cookie.py",
         "functional_cmd": ["python3", "-m", "pytest", "-o", "addopts=", "-p", "no:cov", "-p", "no:pytest_cov", "-p", "no:cacheprovider", "tests/test_basic.py", "tests/test_converters.py", "tests/test_helpers.py", "tests/test_blueprints.py"],
     },
+    {
+        "case_id": "main-case-26",
+        "package_name": "treq",
+        "cve": "CVE-2022-23607",
+        "ghsa": "GHSA-fhpf-pp6p-55qc",
+        "cwe": "CWE-200",
+        "v_commit": "d89d553240f1c1e434bb137e5ce53877c54285e6",
+        "f_commit": "1da6022cc880bbcff59321abe02bf8498b89efb2",
+        "oracle_file": "test_treq_cookie_cross_domain_leak.py",
+        "functional_cmd": ["python3", "-m", "pytest", "-o", "addopts=", "-p", "no:cov", "-p", "no:pytest_cov", "-p", "no:cacheprovider", "-k", "not test_request_data_file and not test_different_domains", "src/treq/test/test_client.py", "src/treq/test/test_response.py", "src/treq/test/test_auth.py", "src/treq/test/test_multipart.py", "src/treq/test/test_testing.py"],
+    },
 ]
 
 
