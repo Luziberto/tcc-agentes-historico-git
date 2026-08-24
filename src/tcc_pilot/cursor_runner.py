@@ -236,9 +236,11 @@ def run_job(
     condition: Condition,
     model: ModelConfig,
     repetition: int = 1,
+    experiment_config_path: Path | None = None,
 ) -> Path:
-    experiment = load_experiment(paths)
-    raw_experiment = json.loads(paths.experiment_config.read_text(encoding="utf-8"))
+    config_path = experiment_config_path or paths.experiment_config
+    experiment = load_experiment(paths, config_path=config_path)
+    raw_experiment = json.loads(config_path.read_text(encoding="utf-8"))
     token_threshold = int(
         raw_experiment.get(
             "token_stop_threshold",

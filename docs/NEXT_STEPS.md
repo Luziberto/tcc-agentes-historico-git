@@ -58,7 +58,17 @@ Roteiro detalhado: `PROXIMOS_PASSOS_EXPERIMENTO_TCC` (orientador) alinhado a est
 
 A exigência histórica de “quatro fichas antes de iniciar” foi **superada** pelo baseline atual de **três** casos GO. Esses três casos são o piloto metodológico real (`counts_toward_article_main_n30=false`).
 
-Para o artigo principal (~30 casos), escolher com o orientador:
+## Experimento principal (em preparação)
+
+Mesmo repositório, nova fase. Protocolo: `docs/MAIN_EXPERIMENT_PROTOCOL.md`.  
+Freeze de infraestrutura: `config/main_sample_freeze_v1.0.json` (`experimental_sample_frozen=false` até auditar os 15 casos).  
+Supervisor: `tcc-pilot main-plan` / `main-run` — 12 jobs do 1º caso, depois 168 com `--continue-after-first-case`.  
+Teto global: **180 000 000** tokens canônicos **provisórios** (`global_canonical_token_budget_frozen=false` até o orientador). Resultados: `results/main/`.  
+PyJWT / Bleach / WebOb e as 12 unidades do piloto **não** entram nas 180.
+
+A tag `main-experiment-baseline-v1.0` só depois do empacotamento/hash dos 15 casos (GO do orientador). Não gastar Luna nessa preparação.
+
+Para o artigo principal (~30 casos na rota histórica; **N=15 × 3 reps** na rota atual), escolher com o orientador:
 
 - **Rota 1** — contribuição metodológica/exploratória com esta amostra; ou
 - **Rota 2** — ampliar amostra, poder/justificativa, **novo** baseline versionado.

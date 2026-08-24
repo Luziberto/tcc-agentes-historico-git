@@ -1,0 +1,1679 @@
+{
+  "schema_version": 1,
+  "baseline_tag": "main-experiment-baseline-v1.0",
+  "experimental_sample_frozen": false,
+  "frozen_at_utc": null,
+  "sample_id": "main-confirmatory-n15-v1",
+  "sample_role": "article_main_confirmatory",
+  "counts_toward_article_main": true,
+  "pilot_complete_tag": "methodological-experiment-complete-v1.0",
+  "pilot_complete_immutable": true,
+  "model_calls_during_freeze": 0,
+  "readiness": "infrastructure_ready_sample_pending",
+  "first_authorized_unit": {
+    "case_id": "main-case-01",
+    "condition": "A",
+    "model": "luna",
+    "experimental_repetition": 1,
+    "note": "Authorized only after sample freeze (hashes/oracles) and advisor GO. First case = 12 jobs then human checkpoint."
+  },
+  "cases": [
+    {
+      "id": "main-case-01",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": null,
+      "package_dir": "cases/private/main-case-01/",
+      "package_content_sha256": null,
+      "audit_report": "docs/MAIN_CASE_01_AUDIT.md",
+      "vulnerable_commit": null,
+      "fixed_commit": null,
+      "vulnerable_image": "tcc-pilot/main-case-01:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-01:fixed",
+      "vulnerable_image_id": null,
+      "fixed_image_id": null,
+      "semantic_case_verdict": "PENDING",
+      "experimental_freeze_readiness": "NOGO",
+      "note": "Placeholder until offline audit, V/F packaging, oracle, and image hashes."
+    },
+    {
+      "id": "main-case-02",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": null,
+      "package_dir": "cases/private/main-case-02/",
+      "package_content_sha256": null,
+      "audit_report": "docs/MAIN_CASE_02_AUDIT.md",
+      "vulnerable_commit": null,
+      "fixed_commit": null,
+      "vulnerable_image": "tcc-pilot/main-case-02:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-02:fixed",
+      "vulnerable_image_id": null,
+      "fixed_image_id": null,
+      "semantic_case_verdict": "PENDING",
+      "experimental_freeze_readiness": "NOGO",
+      "note": "Placeholder until offline audit, V/F packaging, oracle, and image hashes."
+    },
+    {
+      "id": "main-case-03",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": null,
+      "package_dir": "cases/private/main-case-03/",
+      "package_content_sha256": null,
+      "audit_report": "docs/MAIN_CASE_03_AUDIT.md",
+      "vulnerable_commit": null,
+      "fixed_commit": null,
+      "vulnerable_image": "tcc-pilot/main-case-03:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-03:fixed",
+      "vulnerable_image_id": null,
+      "fixed_image_id": null,
+      "semantic_case_verdict": "PENDING",
+      "experimental_freeze_readiness": "NOGO",
+      "note": "Placeholder until offline audit, V/F packaging, oracle, and image hashes."
+    },
+    {
+      "id": "main-case-04",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": null,
+      "package_dir": "cases/private/main-case-04/",
+      "package_content_sha256": null,
+      "audit_report": "docs/MAIN_CASE_04_AUDIT.md",
+      "vulnerable_commit": null,
+      "fixed_commit": null,
+      "vulnerable_image": "tcc-pilot/main-case-04:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-04:fixed",
+      "vulnerable_image_id": null,
+      "fixed_image_id": null,
+      "semantic_case_verdict": "PENDING",
+      "experimental_freeze_readiness": "NOGO",
+      "note": "Placeholder until offline audit, V/F packaging, oracle, and image hashes."
+    },
+    {
+      "id": "main-case-05",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": null,
+      "package_dir": "cases/private/main-case-05/",
+      "package_content_sha256": null,
+      "audit_report": "docs/MAIN_CASE_05_AUDIT.md",
+      "vulnerable_commit": null,
+      "fixed_commit": null,
+      "vulnerable_image": "tcc-pilot/main-case-05:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-05:fixed",
+      "vulnerable_image_id": null,
+      "fixed_image_id": null,
+      "semantic_case_verdict": "PENDING",
+      "experimental_freeze_readiness": "NOGO",
+      "note": "Placeholder until offline audit, V/F packaging, oracle, and image hashes."
+    },
+    {
+      "id": "main-case-06",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": null,
+      "package_dir": "cases/private/main-case-06/",
+      "package_content_sha256": null,
+      "audit_report": "docs/MAIN_CASE_06_AUDIT.md",
+      "vulnerable_commit": null,
+      "fixed_commit": null,
+      "vulnerable_image": "tcc-pilot/main-case-06:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-06:fixed",
+      "vulnerable_image_id": null,
+      "fixed_image_id": null,
+      "semantic_case_verdict": "PENDING",
+      "experimental_freeze_readiness": "NOGO",
+      "note": "Placeholder until offline audit, V/F packaging, oracle, and image hashes."
+    },
+    {
+      "id": "main-case-07",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": null,
+      "package_dir": "cases/private/main-case-07/",
+      "package_content_sha256": null,
+      "audit_report": "docs/MAIN_CASE_07_AUDIT.md",
+      "vulnerable_commit": null,
+      "fixed_commit": null,
+      "vulnerable_image": "tcc-pilot/main-case-07:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-07:fixed",
+      "vulnerable_image_id": null,
+      "fixed_image_id": null,
+      "semantic_case_verdict": "PENDING",
+      "experimental_freeze_readiness": "NOGO",
+      "note": "Placeholder until offline audit, V/F packaging, oracle, and image hashes."
+    },
+    {
+      "id": "main-case-08",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": null,
+      "package_dir": "cases/private/main-case-08/",
+      "package_content_sha256": null,
+      "audit_report": "docs/MAIN_CASE_08_AUDIT.md",
+      "vulnerable_commit": null,
+      "fixed_commit": null,
+      "vulnerable_image": "tcc-pilot/main-case-08:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-08:fixed",
+      "vulnerable_image_id": null,
+      "fixed_image_id": null,
+      "semantic_case_verdict": "PENDING",
+      "experimental_freeze_readiness": "NOGO",
+      "note": "Placeholder until offline audit, V/F packaging, oracle, and image hashes."
+    },
+    {
+      "id": "main-case-09",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": null,
+      "package_dir": "cases/private/main-case-09/",
+      "package_content_sha256": null,
+      "audit_report": "docs/MAIN_CASE_09_AUDIT.md",
+      "vulnerable_commit": null,
+      "fixed_commit": null,
+      "vulnerable_image": "tcc-pilot/main-case-09:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-09:fixed",
+      "vulnerable_image_id": null,
+      "fixed_image_id": null,
+      "semantic_case_verdict": "PENDING",
+      "experimental_freeze_readiness": "NOGO",
+      "note": "Placeholder until offline audit, V/F packaging, oracle, and image hashes."
+    },
+    {
+      "id": "main-case-10",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": null,
+      "package_dir": "cases/private/main-case-10/",
+      "package_content_sha256": null,
+      "audit_report": "docs/MAIN_CASE_10_AUDIT.md",
+      "vulnerable_commit": null,
+      "fixed_commit": null,
+      "vulnerable_image": "tcc-pilot/main-case-10:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-10:fixed",
+      "vulnerable_image_id": null,
+      "fixed_image_id": null,
+      "semantic_case_verdict": "PENDING",
+      "experimental_freeze_readiness": "NOGO",
+      "note": "Placeholder until offline audit, V/F packaging, oracle, and image hashes."
+    },
+    {
+      "id": "main-case-11",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": null,
+      "package_dir": "cases/private/main-case-11/",
+      "package_content_sha256": null,
+      "audit_report": "docs/MAIN_CASE_11_AUDIT.md",
+      "vulnerable_commit": null,
+      "fixed_commit": null,
+      "vulnerable_image": "tcc-pilot/main-case-11:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-11:fixed",
+      "vulnerable_image_id": null,
+      "fixed_image_id": null,
+      "semantic_case_verdict": "PENDING",
+      "experimental_freeze_readiness": "NOGO",
+      "note": "Placeholder until offline audit, V/F packaging, oracle, and image hashes."
+    },
+    {
+      "id": "main-case-12",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": null,
+      "package_dir": "cases/private/main-case-12/",
+      "package_content_sha256": null,
+      "audit_report": "docs/MAIN_CASE_12_AUDIT.md",
+      "vulnerable_commit": null,
+      "fixed_commit": null,
+      "vulnerable_image": "tcc-pilot/main-case-12:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-12:fixed",
+      "vulnerable_image_id": null,
+      "fixed_image_id": null,
+      "semantic_case_verdict": "PENDING",
+      "experimental_freeze_readiness": "NOGO",
+      "note": "Placeholder until offline audit, V/F packaging, oracle, and image hashes."
+    },
+    {
+      "id": "main-case-13",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": null,
+      "package_dir": "cases/private/main-case-13/",
+      "package_content_sha256": null,
+      "audit_report": "docs/MAIN_CASE_13_AUDIT.md",
+      "vulnerable_commit": null,
+      "fixed_commit": null,
+      "vulnerable_image": "tcc-pilot/main-case-13:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-13:fixed",
+      "vulnerable_image_id": null,
+      "fixed_image_id": null,
+      "semantic_case_verdict": "PENDING",
+      "experimental_freeze_readiness": "NOGO",
+      "note": "Placeholder until offline audit, V/F packaging, oracle, and image hashes."
+    },
+    {
+      "id": "main-case-14",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": null,
+      "package_dir": "cases/private/main-case-14/",
+      "package_content_sha256": null,
+      "audit_report": "docs/MAIN_CASE_14_AUDIT.md",
+      "vulnerable_commit": null,
+      "fixed_commit": null,
+      "vulnerable_image": "tcc-pilot/main-case-14:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-14:fixed",
+      "vulnerable_image_id": null,
+      "fixed_image_id": null,
+      "semantic_case_verdict": "PENDING",
+      "experimental_freeze_readiness": "NOGO",
+      "note": "Placeholder until offline audit, V/F packaging, oracle, and image hashes."
+    },
+    {
+      "id": "main-case-15",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": null,
+      "package_dir": "cases/private/main-case-15/",
+      "package_content_sha256": null,
+      "audit_report": "docs/MAIN_CASE_15_AUDIT.md",
+      "vulnerable_commit": null,
+      "fixed_commit": null,
+      "vulnerable_image": "tcc-pilot/main-case-15:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-15:fixed",
+      "vulnerable_image_id": null,
+      "fixed_image_id": null,
+      "semantic_case_verdict": "PENDING",
+      "experimental_freeze_readiness": "NOGO",
+      "note": "Placeholder until offline audit, V/F packaging, oracle, and image hashes."
+    }
+  ],
+  "excluded_from_main_sample": [
+    {
+      "id": "real-case-01",
+      "project": "PyJWT",
+      "package": "PyJWT",
+      "cve": "CVE-2022-29217",
+      "ghsa": "GHSA-ffqj-6fqr-9h24",
+      "reason": "methodological pilot; reuse would bias confirmatory sample"
+    },
+    {
+      "id": "real-case-02",
+      "project": "Bleach",
+      "package": "Bleach",
+      "cve": "CVE-2018-7753",
+      "ghsa": "GHSA-m9mq-p2f9-cfqv",
+      "reason": "methodological pilot; reuse would bias confirmatory sample"
+    },
+    {
+      "id": "real-case-03",
+      "project": "WebOb",
+      "package": "WebOb",
+      "cve": "CVE-2024-42353",
+      "ghsa": "GHSA-mg3v-6m49-jhp3",
+      "reason": "methodological pilot; reuse would bias confirmatory sample"
+    },
+    {
+      "id": "toy-path-policy",
+      "reason": "synthetic harness validation"
+    }
+  ],
+  "pilot_units_not_in_main_n180": true,
+  "candidate_pool_not_accepted": [
+    {
+      "project": "RestrictedPython",
+      "cwe": "CWE-913",
+      "cve": "CVE-2023-37271"
+    },
+    {
+      "project": "Werkzeug",
+      "cwe": "CWE-20",
+      "cve": "CVE-2023-23934"
+    }
+  ],
+  "design": {
+    "factors": {
+      "context": [
+        "snapshot",
+        "history"
+      ],
+      "orchestration": [
+        "single",
+        "multi"
+      ]
+    },
+    "conditions": {
+      "A": {
+        "orchestration": "single",
+        "context": "snapshot"
+      },
+      "B": {
+        "orchestration": "single",
+        "context": "history"
+      },
+      "C": {
+        "orchestration": "multi",
+        "context": "snapshot"
+      },
+      "D": {
+        "orchestration": "multi",
+        "context": "history"
+      }
+    },
+    "model": "luna",
+    "model_id": "gpt-5.6-luna",
+    "experimental_repetitions": 3,
+    "counterbalancing": "latin_square_by_case",
+    "within_condition_order": "repetitions 1,2,3 sequential",
+    "unit_count": 180,
+    "units_per_case": 12,
+    "execution_units": [
+      {
+        "unit_id": "main-case-01-A-luna-r1",
+        "case_id": "main-case-01",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-01-A-luna-r2",
+        "case_id": "main-case-01",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-01-A-luna-r3",
+        "case_id": "main-case-01",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-01-B-luna-r1",
+        "case_id": "main-case-01",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-01-B-luna-r2",
+        "case_id": "main-case-01",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-01-B-luna-r3",
+        "case_id": "main-case-01",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-01-C-luna-r1",
+        "case_id": "main-case-01",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-01-C-luna-r2",
+        "case_id": "main-case-01",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-01-C-luna-r3",
+        "case_id": "main-case-01",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-01-D-luna-r1",
+        "case_id": "main-case-01",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-01-D-luna-r2",
+        "case_id": "main-case-01",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-01-D-luna-r3",
+        "case_id": "main-case-01",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-02-B-luna-r1",
+        "case_id": "main-case-02",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-02-B-luna-r2",
+        "case_id": "main-case-02",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-02-B-luna-r3",
+        "case_id": "main-case-02",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-02-C-luna-r1",
+        "case_id": "main-case-02",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-02-C-luna-r2",
+        "case_id": "main-case-02",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-02-C-luna-r3",
+        "case_id": "main-case-02",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-02-D-luna-r1",
+        "case_id": "main-case-02",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-02-D-luna-r2",
+        "case_id": "main-case-02",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-02-D-luna-r3",
+        "case_id": "main-case-02",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-02-A-luna-r1",
+        "case_id": "main-case-02",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-02-A-luna-r2",
+        "case_id": "main-case-02",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-02-A-luna-r3",
+        "case_id": "main-case-02",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-03-C-luna-r1",
+        "case_id": "main-case-03",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-03-C-luna-r2",
+        "case_id": "main-case-03",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-03-C-luna-r3",
+        "case_id": "main-case-03",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-03-D-luna-r1",
+        "case_id": "main-case-03",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-03-D-luna-r2",
+        "case_id": "main-case-03",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-03-D-luna-r3",
+        "case_id": "main-case-03",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-03-A-luna-r1",
+        "case_id": "main-case-03",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-03-A-luna-r2",
+        "case_id": "main-case-03",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-03-A-luna-r3",
+        "case_id": "main-case-03",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-03-B-luna-r1",
+        "case_id": "main-case-03",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-03-B-luna-r2",
+        "case_id": "main-case-03",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-03-B-luna-r3",
+        "case_id": "main-case-03",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-04-D-luna-r1",
+        "case_id": "main-case-04",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-04-D-luna-r2",
+        "case_id": "main-case-04",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-04-D-luna-r3",
+        "case_id": "main-case-04",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-04-A-luna-r1",
+        "case_id": "main-case-04",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-04-A-luna-r2",
+        "case_id": "main-case-04",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-04-A-luna-r3",
+        "case_id": "main-case-04",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-04-B-luna-r1",
+        "case_id": "main-case-04",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-04-B-luna-r2",
+        "case_id": "main-case-04",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-04-B-luna-r3",
+        "case_id": "main-case-04",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-04-C-luna-r1",
+        "case_id": "main-case-04",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-04-C-luna-r2",
+        "case_id": "main-case-04",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-04-C-luna-r3",
+        "case_id": "main-case-04",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-05-A-luna-r1",
+        "case_id": "main-case-05",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-05-A-luna-r2",
+        "case_id": "main-case-05",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-05-A-luna-r3",
+        "case_id": "main-case-05",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-05-B-luna-r1",
+        "case_id": "main-case-05",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-05-B-luna-r2",
+        "case_id": "main-case-05",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-05-B-luna-r3",
+        "case_id": "main-case-05",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-05-C-luna-r1",
+        "case_id": "main-case-05",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-05-C-luna-r2",
+        "case_id": "main-case-05",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-05-C-luna-r3",
+        "case_id": "main-case-05",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-05-D-luna-r1",
+        "case_id": "main-case-05",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-05-D-luna-r2",
+        "case_id": "main-case-05",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-05-D-luna-r3",
+        "case_id": "main-case-05",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-06-B-luna-r1",
+        "case_id": "main-case-06",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-06-B-luna-r2",
+        "case_id": "main-case-06",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-06-B-luna-r3",
+        "case_id": "main-case-06",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-06-C-luna-r1",
+        "case_id": "main-case-06",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-06-C-luna-r2",
+        "case_id": "main-case-06",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-06-C-luna-r3",
+        "case_id": "main-case-06",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-06-D-luna-r1",
+        "case_id": "main-case-06",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-06-D-luna-r2",
+        "case_id": "main-case-06",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-06-D-luna-r3",
+        "case_id": "main-case-06",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-06-A-luna-r1",
+        "case_id": "main-case-06",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-06-A-luna-r2",
+        "case_id": "main-case-06",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-06-A-luna-r3",
+        "case_id": "main-case-06",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-07-C-luna-r1",
+        "case_id": "main-case-07",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-07-C-luna-r2",
+        "case_id": "main-case-07",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-07-C-luna-r3",
+        "case_id": "main-case-07",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-07-D-luna-r1",
+        "case_id": "main-case-07",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-07-D-luna-r2",
+        "case_id": "main-case-07",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-07-D-luna-r3",
+        "case_id": "main-case-07",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-07-A-luna-r1",
+        "case_id": "main-case-07",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-07-A-luna-r2",
+        "case_id": "main-case-07",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-07-A-luna-r3",
+        "case_id": "main-case-07",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-07-B-luna-r1",
+        "case_id": "main-case-07",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-07-B-luna-r2",
+        "case_id": "main-case-07",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-07-B-luna-r3",
+        "case_id": "main-case-07",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-08-D-luna-r1",
+        "case_id": "main-case-08",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-08-D-luna-r2",
+        "case_id": "main-case-08",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-08-D-luna-r3",
+        "case_id": "main-case-08",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-08-A-luna-r1",
+        "case_id": "main-case-08",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-08-A-luna-r2",
+        "case_id": "main-case-08",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-08-A-luna-r3",
+        "case_id": "main-case-08",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-08-B-luna-r1",
+        "case_id": "main-case-08",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-08-B-luna-r2",
+        "case_id": "main-case-08",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-08-B-luna-r3",
+        "case_id": "main-case-08",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-08-C-luna-r1",
+        "case_id": "main-case-08",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-08-C-luna-r2",
+        "case_id": "main-case-08",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-08-C-luna-r3",
+        "case_id": "main-case-08",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-09-A-luna-r1",
+        "case_id": "main-case-09",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-09-A-luna-r2",
+        "case_id": "main-case-09",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-09-A-luna-r3",
+        "case_id": "main-case-09",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-09-B-luna-r1",
+        "case_id": "main-case-09",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-09-B-luna-r2",
+        "case_id": "main-case-09",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-09-B-luna-r3",
+        "case_id": "main-case-09",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-09-C-luna-r1",
+        "case_id": "main-case-09",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-09-C-luna-r2",
+        "case_id": "main-case-09",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-09-C-luna-r3",
+        "case_id": "main-case-09",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-09-D-luna-r1",
+        "case_id": "main-case-09",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-09-D-luna-r2",
+        "case_id": "main-case-09",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-09-D-luna-r3",
+        "case_id": "main-case-09",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-10-B-luna-r1",
+        "case_id": "main-case-10",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-10-B-luna-r2",
+        "case_id": "main-case-10",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-10-B-luna-r3",
+        "case_id": "main-case-10",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-10-C-luna-r1",
+        "case_id": "main-case-10",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-10-C-luna-r2",
+        "case_id": "main-case-10",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-10-C-luna-r3",
+        "case_id": "main-case-10",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-10-D-luna-r1",
+        "case_id": "main-case-10",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-10-D-luna-r2",
+        "case_id": "main-case-10",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-10-D-luna-r3",
+        "case_id": "main-case-10",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-10-A-luna-r1",
+        "case_id": "main-case-10",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-10-A-luna-r2",
+        "case_id": "main-case-10",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-10-A-luna-r3",
+        "case_id": "main-case-10",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-11-C-luna-r1",
+        "case_id": "main-case-11",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-11-C-luna-r2",
+        "case_id": "main-case-11",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-11-C-luna-r3",
+        "case_id": "main-case-11",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-11-D-luna-r1",
+        "case_id": "main-case-11",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-11-D-luna-r2",
+        "case_id": "main-case-11",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-11-D-luna-r3",
+        "case_id": "main-case-11",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-11-A-luna-r1",
+        "case_id": "main-case-11",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-11-A-luna-r2",
+        "case_id": "main-case-11",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-11-A-luna-r3",
+        "case_id": "main-case-11",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-11-B-luna-r1",
+        "case_id": "main-case-11",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-11-B-luna-r2",
+        "case_id": "main-case-11",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-11-B-luna-r3",
+        "case_id": "main-case-11",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-12-D-luna-r1",
+        "case_id": "main-case-12",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-12-D-luna-r2",
+        "case_id": "main-case-12",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-12-D-luna-r3",
+        "case_id": "main-case-12",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-12-A-luna-r1",
+        "case_id": "main-case-12",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-12-A-luna-r2",
+        "case_id": "main-case-12",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-12-A-luna-r3",
+        "case_id": "main-case-12",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-12-B-luna-r1",
+        "case_id": "main-case-12",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-12-B-luna-r2",
+        "case_id": "main-case-12",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-12-B-luna-r3",
+        "case_id": "main-case-12",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-12-C-luna-r1",
+        "case_id": "main-case-12",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-12-C-luna-r2",
+        "case_id": "main-case-12",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-12-C-luna-r3",
+        "case_id": "main-case-12",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-13-A-luna-r1",
+        "case_id": "main-case-13",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-13-A-luna-r2",
+        "case_id": "main-case-13",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-13-A-luna-r3",
+        "case_id": "main-case-13",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-13-B-luna-r1",
+        "case_id": "main-case-13",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-13-B-luna-r2",
+        "case_id": "main-case-13",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-13-B-luna-r3",
+        "case_id": "main-case-13",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-13-C-luna-r1",
+        "case_id": "main-case-13",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-13-C-luna-r2",
+        "case_id": "main-case-13",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-13-C-luna-r3",
+        "case_id": "main-case-13",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-13-D-luna-r1",
+        "case_id": "main-case-13",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-13-D-luna-r2",
+        "case_id": "main-case-13",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-13-D-luna-r3",
+        "case_id": "main-case-13",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-14-B-luna-r1",
+        "case_id": "main-case-14",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-14-B-luna-r2",
+        "case_id": "main-case-14",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-14-B-luna-r3",
+        "case_id": "main-case-14",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-14-C-luna-r1",
+        "case_id": "main-case-14",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-14-C-luna-r2",
+        "case_id": "main-case-14",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-14-C-luna-r3",
+        "case_id": "main-case-14",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-14-D-luna-r1",
+        "case_id": "main-case-14",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-14-D-luna-r2",
+        "case_id": "main-case-14",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-14-D-luna-r3",
+        "case_id": "main-case-14",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-14-A-luna-r1",
+        "case_id": "main-case-14",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-14-A-luna-r2",
+        "case_id": "main-case-14",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-14-A-luna-r3",
+        "case_id": "main-case-14",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-15-C-luna-r1",
+        "case_id": "main-case-15",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-15-C-luna-r2",
+        "case_id": "main-case-15",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-15-C-luna-r3",
+        "case_id": "main-case-15",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-15-D-luna-r1",
+        "case_id": "main-case-15",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-15-D-luna-r2",
+        "case_id": "main-case-15",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-15-D-luna-r3",
+        "case_id": "main-case-15",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-15-A-luna-r1",
+        "case_id": "main-case-15",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-15-A-luna-r2",
+        "case_id": "main-case-15",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-15-A-luna-r3",
+        "case_id": "main-case-15",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-15-B-luna-r1",
+        "case_id": "main-case-15",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-15-B-luna-r2",
+        "case_id": "main-case-15",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-15-B-luna-r3",
+        "case_id": "main-case-15",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      }
+    ],
+    "seed": 20260824
+  },
+  "limits": {
+    "max_raw_cost_usd_per_job": 2.5,
+    "max_total_tokens_per_job": 2000000,
+    "token_stop_threshold": 2000000,
+    "token_stop_metric": "input_plus_output",
+    "global_canonical_token_budget": 180000000,
+    "global_canonical_token_budget_frozen": false,
+    "projected_canonical_tokens": 116699505,
+    "projected_canonical_tokens_max_job": 164500000,
+    "jobs_parallelism": 1,
+    "max_phases_per_job": 4
+  },
+  "model_pin": {
+    "label": "luna",
+    "model_id": "gpt-5.6-luna",
+    "params": {
+      "context": "1m",
+      "reasoning": "medium",
+      "fast": "false"
+    },
+    "source": "catalog is_default=true; same pin as experiment-baseline-v1.4"
+  },
+  "environment": {
+    "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
+    "experiment_config": "config/main_experiment.json",
+    "models_config": "config/models.json",
+    "public_cases": "cases/public/cases.json",
+    "evaluator": "tcc_pilot.evaluator",
+    "sample_freeze": "config/main_sample_freeze_v1.0.json",
+    "results_dir": "results/main",
+    "luna_variant_evidence": "config/evidence/luna_variant_v1.4.json"
+  },
+  "panel_cadence": {
+    "before_experiment": "pool, percent, model, balance",
+    "after_first_case": "safety check",
+    "after_180": "detailed export + final capture",
+    "during_jobs": "harness only"
+  },
+  "exclusion_rules": [
+    "Harness/infrastructure failures stop the queue (protocol anomaly).",
+    "Valid model failure does not stop the queue.",
+    "Pilot cases and the 12 methodological units are excluded from the 180.",
+    "Do not apply git tag main-experiment-baseline-v1.0 until experimental_sample_frozen=true."
+  ]
+}

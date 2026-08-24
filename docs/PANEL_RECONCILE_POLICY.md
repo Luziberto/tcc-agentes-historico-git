@@ -21,7 +21,11 @@
 | Saldo do pool Included | **Painel** (snapshot) |
 | Included vs on-demand; modelo UI; Max Mode; anomalia de cobrança | **Painel** |
 
-## Ritmo (a partir do real-case-02)
+## Experimento principal (180 unidades)
+
+Cadência do painel: captura **antes**; verificação após o **primeiro caso** (12 jobs); export **após as 180**. Durante os jobs, só o harness. Detalhe: `docs/MAIN_EXPERIMENT_PROTOCOL.md`.
+
+## Ritmo (piloto, a partir do real-case-02)
 
 Para cada caso (ordem latin-square, um job por vez):
 
