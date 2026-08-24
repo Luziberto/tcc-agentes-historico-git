@@ -88,4 +88,5 @@ Só depois de A funcionar, execute B, C e D. O runner trabalha com **um job por 
 - Quando não puder redistribuir código de terceiros, publique scripts que reconstruam os casos a partir dos repositórios oficiais.
 
 Detalhes do protocolo estão em `docs/PROTOCOL.md`.
+O experimento principal (15 casos novos, 180 unidades) está em `docs/MAIN_EXPERIMENT_PROTOCOL.md`.
 As fontes primárias e a delimitação da contribuição estão em `docs/REFERENCES.md`.

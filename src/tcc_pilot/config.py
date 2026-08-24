@@ -31,8 +31,8 @@ def _read_json(path: Path) -> dict[str, Any]:
     return value
 
 
-def load_experiment(paths: ProjectPaths) -> ExperimentConfig:
-    raw = _read_json(paths.experiment_config)
+def load_experiment(paths: ProjectPaths, config_path: Path | None = None) -> ExperimentConfig:
+    raw = _read_json(config_path or paths.experiment_config)
     if raw.get("schema_version") != 1:
         raise ConfigurationError("schema_version de experiment.json deve ser 1")
     docker_raw = raw["docker"]

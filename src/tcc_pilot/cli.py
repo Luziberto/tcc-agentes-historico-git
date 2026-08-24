@@ -351,6 +351,119 @@ def cmd_batch_run(args: argparse.Namespace, paths: ProjectPaths) -> int:
     return 0
 
 
+def cmd_main_plan(args: argparse.Namespace, paths: ProjectPaths) -> int:
+    from .main_queue import (
+        UNITS_PER_CASE,
+        dry_run_ids,
+        load_main_queue,
+        remaining_main_queue,
+        sample_is_scientifically_frozen,
+    )
+
+    config_path = paths.main_experiment_config
+    raw = json.loads(config_path.read_text(encoding="utf-8"))
+    freeze = paths.root / str(raw.get("sample_freeze", "config/main_sample_freeze_v1.0.json"))
+    freeze_data = json.loads(freeze.read_text(encoding="utf-8"))
+    queue = load_main_queue(freeze)
+    if args.dry_run:
+        ids = dry_run_ids(queue)
+        out = paths.root / "artifacts" / "main-batch" / "dry-run-ids.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        write_json(out, {"count": len(ids), "unit_ids": ids})
+        print(f"dry-run: {len(ids)} unique unit IDs (15×4×3=180)")
+        for unit_id in ids:
+            print(unit_id)
+        print(f"Salvo em: {out.relative_to(paths.root)}")
+        print("Nenhuma chamada de IA foi feita.")
+        return 0
+    from_index = args.from_index
+    if args.continue_after_first_case and from_index == 0:
+        from_index = UNITS_PER_CASE
+    remaining = remaining_main_queue(queue, from_index=from_index)
+    if not args.continue_after_first_case:
+        first_id = queue[0].case_id if queue else None
+        remaining = [unit for unit in remaining if unit.case_id == first_id]
+    print(f"Main plan: baseline={raw.get('baseline_tag')}")
+    print(f"Freeze: {freeze.relative_to(paths.root)}")
+    print(f"Results: {raw.get('results_dir')}")
+    print(f"token_stop: {raw.get('token_stop_threshold')} metric={raw.get('token_stop_metric')}")
+    print(
+        f"global_canonical_token_budget: {raw.get('global_canonical_token_budget')} "
+        f"(frozen={raw.get('global_canonical_token_budget_frozen', False)})"
+    )
+    print(f"from_index={from_index} continue_after_first_case={args.continue_after_first_case}")
+    print(f"Queue units: {len(remaining)} (full={len(queue)}=15×4×3)")
+    print("Sequential; no auto-retry; valid model failure does not stop.")
+    for unit in remaining[:12]:
+        print(f"  - {unit.unit_id}")
+    if len(remaining) > 12:
+        print(f"  ... +{len(remaining) - 12} unidades")
+    print("Nenhuma chamada de IA foi feita.")
+    if not sample_is_scientifically_frozen(freeze_data):
+        print("AVISO: fila draft — main-run recusa execução até freeze científico GO.")
+    return 0
+
+
+def cmd_main_run(args: argparse.Namespace, paths: ProjectPaths) -> int:
+    from .batch_supervisor import run_main_batch
+
+    if args.dry_run:
+        reports = run_main_batch(
+            paths,
+            confirm_spend=False,
+            dry_run=True,
+            require_frozen=False,
+        )
+        ids_path = paths.root / "artifacts" / "main-batch" / "dry-run-ids.json"
+        payload = json.loads(ids_path.read_text(encoding="utf-8")) if ids_path.is_file() else {}
+        print(f"dry-run: {payload.get('count', 0)} unique unit IDs (15×4×3=180)")
+        for unit_id in payload.get("unit_ids") or []:
+            print(unit_id)
+        print("Nenhuma chamada de IA foi feita.")
+        return 0 if payload.get("count") == 180 else 1
+    if not args.confirm_spend:
+        print("Main recusado: use --confirm-spend após revisar `tcc-pilot main-plan`.", file=sys.stderr)
+        return 2
+    reports = run_main_batch(
+        paths,
+        confirm_spend=True,
+        continue_after_first_case=args.continue_after_first_case,
+        from_index=args.from_index,
+        skip_completed=not args.force_rerun,
+        require_frozen=True,
+    )
+    for report in reports:
+        gate = report.gate
+        skip = " skipped" if report.skipped_already_completed else ""
+        unit = report.unit
+        print(
+            f"{unit.case_id}/{unit.condition}/r{unit.repetition}: run_id={report.run_id} "
+            f"service={report.service_total_tokens} "
+            f"outcome={gate.model_outcome if gate else None} "
+            f"advance={report.advanced} "
+            f"stop={gate.stop_reason if gate and not gate.advance else None}"
+            f"{skip}"
+        )
+    if not reports:
+        return 1
+    last = reports[-1]
+    if last.gate and not last.gate.advance:
+        print(
+            f"Main stopped at {last.unit.case_id}/{last.unit.condition}/r{last.unit.repetition}: "
+            f"{last.gate.stop_reason}",
+            file=sys.stderr,
+        )
+        return 1
+    reason = None
+    summary_path = paths.root / "artifacts" / "main-batch" / "batch-summary.json"
+    if summary_path.is_file():
+        reason = json.loads(summary_path.read_text(encoding="utf-8")).get("stop_reason")
+    print(f"Main finished with {len(reports)} job(s). stop_reason={reason}")
+    if reason == "first_case_checkpoint":
+        print("STOP humano: capturar painel e só então --continue-after-first-case.")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tcc-pilot", description="Controlador do piloto acadêmico")
     parser.add_argument("--version", action="version", version=__version__)
@@ -405,6 +518,44 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Ignora proteção: reexecuta unidades já concluídas (gasto novo)",
     )
+
+    main_plan = sub.add_parser(
+        "main-plan",
+        help="Mostra a fila congelada de 180 unidades (sem IA)",
+    )
+    main_plan.add_argument("--from-index", type=int, default=0)
+    main_plan.add_argument(
+        "--continue-after-first-case",
+        action="store_true",
+        help="Planeja os 168 jobs restantes (após checkpoint do primeiro caso)",
+    )
+    main_plan.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Emite 180 IDs únicos (15×4×3) sem Luna",
+    )
+
+    main_run = sub.add_parser(
+        "main-run",
+        help="Executa a fase principal: 12 jobs do 1º caso, ou 168 restantes após GO",
+    )
+    main_run.add_argument("--confirm-spend", action="store_true")
+    main_run.add_argument("--from-index", type=int, default=0)
+    main_run.add_argument(
+        "--continue-after-first-case",
+        action="store_true",
+        help="Após GO humano do 1º caso, segue 168 jobs sem aprovação entre casos",
+    )
+    main_run.add_argument(
+        "--force-rerun",
+        action="store_true",
+        help="Ignora proteção: reexecuta unidades já concluídas (gasto novo)",
+    )
+    main_run.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Emite 180 IDs únicos sem gastar Luna e sem exigir freeze científico",
+    )
     return parser
 
 
@@ -429,6 +580,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             return cmd_batch_plan(args, paths)
         if args.command == "batch-run":
             return cmd_batch_run(args, paths)
+        if args.command == "main-plan":
+            return cmd_main_plan(args, paths)
+        if args.command == "main-run":
+            return cmd_main_run(args, paths)
         parser.error("Comando não implementado")
     except (ConfigurationError, FileNotFoundError, RuntimeError, ValueError) as exc:
         print(f"ERRO: {exc}", file=sys.stderr)

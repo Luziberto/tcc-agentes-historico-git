@@ -24,6 +24,8 @@ artifacts/
 # Resultados brutos podem conter código e transcrições
 results/raw/
 results/latest
+results/main/*
+!results/main/.gitkeep
 
 # Sistema/editor
 .DS_Store
