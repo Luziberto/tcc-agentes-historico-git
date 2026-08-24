@@ -19,17 +19,14 @@ Critérios fixos:
 | 06 | 2026-08-24 | Jinja | CVE-2024-22195 | pallets/jinja | **GO** | Injeção de atributos/XSS via chaves com espaços no filtro xmlattr. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_08_AUDIT.md` |
 | 07 | 2026-08-24 | starlette | CVE-2024-47874 | encode/starlette | **GO** | Consumo irrestrito de memória / DoS via partes de multipart sem limite individual (max_part_size). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_12_AUDIT.md` |
 | 08 | 2026-08-24 | python-multipart | CVE-2024-53981 | Kludex/python-multipart | **NO-GO** | Vulnerabilidade de DoS / consumo excessivo de CPU por iteração byte-a-byte de dados após o último boundary. A diferenciação entre V e F depende estritamente de limiar temporal/CPU time, violando o critério de oráculo comportamental determinístico. | `docs/MAIN_CASE_14_PYTHON_MULTIPART_NO_GO_AUDIT.md` |
+| 09 | 2026-08-24 | waitress | CVE-2024-49768 | Pylons/waitress | **GO** | Vulnerabilidade de HTTP Request Smuggling via dados pipelined retidos após bad request. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_09_AUDIT.md` |
 
 ---
 
 ## Próximos candidatos na fila de triagem / auditoria
 
 - **Lote A**: Concluído (Werkzeug [GO], RestrictedPython [GO], requests [GO])
-- **Lote B**:
-  - Slot 08: Jinja (CVE-2024-22195) [GO]
-  - Slot 12: starlette (CVE-2024-47874) [GO]
-  - Slot 14: python-multipart (CVE-2024-53981) [NO-GO -> substituto da reserva]
-  - Slot 09: waitress (CVE-2024-49768)
+- **Lote B**: Concluído (Jinja [GO], starlette [GO], python-multipart [NO-GO], waitress [GO])
 - **Lote C**:
   - Slot 04: jwcrypto (CVE-2022-3102)
   - Slot 15: dnspython (CVE-2023-29483)
@@ -38,7 +35,7 @@ Critérios fixos:
   - Slot 03: GitPython (CVE-2022-24439)
   - Slot 10: aiohttp (CVE-2024-52303)
   - Slot 11: tornado (CVE-2024-52804)
-- **Reserva do Slot 02**:
+- **Reservas (para slots 02 e 14 com NO-GO)**:
   - 1ª opção: html-sanitizer (CVE-2024-34078)
   - 2ª opção: MechanicalSoup (CVE-2023-34457)
   - 3ª opção: flask-cors (CVE-2024-6844)

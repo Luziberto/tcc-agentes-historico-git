@@ -91,6 +91,15 @@
       "vulnerability_id": "CVE-2024-47874",
       "expected_cwe": "CWE-400",
       "oracle_notes": "Private oracle: cases/private/main-case-12/test_multipart_part_size_limit.py"
+    },
+    {
+      "id": "main-case-09",
+      "upstream_repo": "artifacts/main-case-09-audit/repo",
+      "vulnerable_commit": "8aaeb4952506aad92b84340f0f76bcaae0ec7a10",
+      "fixed_commit": "cba1570535e9f85c184e9c5db2cf47cf5a8406f3",
+      "vulnerability_id": "CVE-2024-49768",
+      "expected_cwe": "CWE-444",
+      "oracle_notes": "Private oracle: cases/private/main-case-09/test_lookahead_bad_request_drop_pipelined_data.py"
     }
   ]
 }
