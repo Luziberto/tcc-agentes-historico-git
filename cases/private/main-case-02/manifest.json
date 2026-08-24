@@ -1,0 +1,27 @@
+{
+  "case_id": "main-case-02",
+  "name": "html-sanitizer",
+  "cve": "CVE-2024-34078",
+  "cwe": "CWE-79",
+  "language": "python",
+  "base_image": "python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c",
+  "agent_visible": {
+    "repository_name": "html-sanitizer",
+    "description": "An HTML sanitizer using lxml and beautifulsoup4.",
+    "vulnerable_commit": "207a8927b6d09a37054ba7304a003e1ab2da2290",
+    "history_accessible_until": "207a8927b6d09a37054ba7304a003e1ab2da2290",
+    "git_history_truncated": true
+  },
+  "evaluator_only": {
+    "fixed_commit": "48db42fc5143d0140c32d929c46b802f96913550",
+    "oracle_file": "test_unicode_normalization_sanitization.py",
+    "oracle_sha256": "cd1984a498d3e0ab00cdbff64791b41a74d1dd0db6f46fb1d43f1d67628edf3c",
+    "test_command": "python3 -m unittest /app/test_oracle.py"
+  },
+  "packaging_assistance": {
+    "packaging_assistance_model": "gemini-3.7-flash",
+    "usage_purpose": "case_packaging_pre_experiment",
+    "experimental_model_call": false,
+    "human_validation": "pending"
+  }
+}
