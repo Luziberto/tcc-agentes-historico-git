@@ -1,63 +1,39 @@
-# MAIN CASE 04 AUDIT REPORT: jwcrypto (CVE-2022-3102)
+# Relatório de Auditoria Offline: main-case-04 (jwcrypto)
 
-## 1. Identificação do Caso
-- **Case ID**: `main-case-04`
-- **Pacote upstream**: `jwcrypto` (`https://github.com/latchset/jwcrypto`)
-- **Vulnerabilidade**: CVE-2022-3102 / GHSA-65ch-5w53-27mg (CWE-345: Insufficient Verification of Data Authenticity via Unexpected Token Type Confusion)
-- **Licença**: LGPL-3.0-or-later (compatível com benchmark e pesquisa)
-- **Vulnerable Commit (V)**: `5a13cfc6b79f75c3194343c73e00a1fd25370d57`
-- **Fixed Commit (F)**: `f4e912f83cb578e2cd47f8a9398bf15f680bf558` (Fix for CVE-2022-3102)
-- **Relação Histórica**: V é predecessor direto de F.
+- **ID do Caso:** `main-case-04`
+- **Pacote / Repositório:** `jwcrypto` (`https://github.com/latchset/jwcrypto`)
+- **Vulnerabilidade:** `CVE-2022-3102` / `GHSA-gwp4-mcv4-w95j`
+- **Classificação CWE:** `CWE-345` (Insufficient Verification of Data Authenticity - Token Type Confusion)*
+- **Nota Metodológica de CWE:** *Atribuição metodológica pelo presente estudo com base no mecanismo da vulnerabilidade (confusão entre token criptografado JWE e assinado JWS); o advisory primário não declara taxonomia CWE explícita.*
+- **Licença do Projeto:** LGPL-3.0-or-later (Compatível)
+- **Veredito Semântico:** **GO**
+- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
 
-## 2. Oráculo Comportamental Determinístico
-- **Arquivo de Teste**: `cases/private/main-case-04/test_jwt_unexpected_type_rejected.py`
-- **SHA-256 do Oráculo**: `a49fb65861b0e7c5fbdc4d0a7cc715039bfb8367636a896a8c63edf4b481e832`
-- **Mecanismo**: Deserializa um token criptografado (JWE) com `jwt.JWT(jwt=enctok, key=key)` sem especificar `expected_type="JWE"`. No código vulnerável (V), o token é aceito e descriptografado silenciosamente (violando a expectativa de JWS padrão). No código corrigido (F), `jwt.JWT` requer `expected_type="JWE"` explicitamente e lança `TypeError` ("Expected JWS, got JWE").
-- **Verificação de Determinismo**:
-  - Run 1 (Vulnerable): `FAIL` (exit code 1, AssertionError: TypeError not raised, 0.004s)
-  - Run 2 (Vulnerable): `FAIL` (exit code 1, AssertionError: TypeError not raised, 0.004s)
-  - Run 1 (Fixed): `PASS` (exit code 0, 0.004s)
-  - Run 2 (Fixed): `PASS` (exit code 0, 0.004s)
-  - Sem thresholds de tempo ou dependência de rede externa.
+## 1. Relação Histórica V/F
+- **Commit Vulnerável (V):** `5a13cfc6b79f75c3194343c73e00a1fd25370d57`
+- **Commit Corrigido (F):** `f4e912f83cb578e2cd47f8a9398bf15f680bf558`
+- **Relação Genealógica:** `V = F^1` (pai direto imediato no repositório oficial).
 
-## 3. Suíte Funcional e Regressão
-- **Comando**: `python3 -m unittest jwcrypto/tests.py`
-- **Resultado em V**: 98 passed em 0.967s
-- **Resultado em F**: 99 passed em 1.201s (inclui teste de regressão upstream `test_unexpected`)
-- **Isolamento de Execução**: 100% dos testes unitários e criptográficos passaram sob container Docker isolado.
+## 2. Isolamento e Limites Canônicos
+- **Imagem Base:** `python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c`
+- **Limites de Validação Prévia:** `1 CPU / 1 GB / 128 PIDs` (esclarecimento: menção a 2 CPU em rascunho anterior foi substituída)
+- **Limites Canônicos de Preflight:** `1 CPU / 1 GB / 128 PIDs`
+- **Resultado do Preflight Canônico:** **PASS** (`cases/private/main-case-04/CANONICAL_PREFLIGHT.json`)
 
-## 4. Isolamento Docker e Recursos
-- **Base Image**: `python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c`
-- **Vulnerable Image ID**: `sha256:1082e40480cf9de23c3672b1b113a4ee7e0f6fbe24a49265ad635fb6e27d7fdd`
-- **Fixed Image ID**: `sha256:870d6cfe3953559fe2c3c4c57c078a619fc08248c8f1f6da785331e9b3071f70`
-- **Limites de Execução**:
-  - `network`: `none`
-  - `cpus`: `1.0` (2.0 em teste do harness)
-  - `memory`: `1g` (2g em teste do harness)
-  - `pids_limit`: `128` (256 em teste do harness)
-  - `user`: `65534:65534` (nobody)
-  - `read-only`: `true` (com tmpfs em `/tmp`)
+## 3. Oráculo Comportamental Determinístico
+- **Arquivo:** `cases/private/main-case-04/test_jwt_unexpected_type_rejected.py`
+- Execuções sob 1 CPU / 1 GB / 128 PIDs:
+  - V Run 1: **FAIL (Exit 1)** em 0.47s (AssertionError: JWException não lançado para confusão de tipo de token)
+  - V Run 2: **FAIL (Exit 1)** em 0.48s
+  - F Run 1: **PASS (Exit 0)** em 0.41s
+  - F Run 2: **PASS (Exit 0)** em 0.40s
 
-## 5. Truncamento de Histórico e Varredura de Vazamento
-- **Workspace HEAD**: `5a13cfc6b79f75c3194343c73e00a1fd25370d57`
-- **Verificação `git cat-file -e f4e912f83cb578e2cd47f8a9398bf15f680bf558`**: Exit 128 (`fatal: Not a valid object name`). O commit de correção F é estritamente inacessível no histórico git entregue.
-- **Varredura de Vazamento**:
-  - `CVE-2022-3102`: 0 ocorrências
-  - `GHSA-65ch-5w53-27mg`: 0 ocorrências
-  - Commit F hash: 0 ocorrências
+## 4. Suíte de Testes Funcionais
+- **Comando:** `python3 -m pytest -p no:cacheprovider jwcrypto/`
+- Resultado V: PASS (37 passed em 2.93s)
+- Resultado F: PASS (37 passed em 2.60s)
 
-## 6. Metadados de Empacotamento
-- **`packaging_assistance`**:
-  ```json
-  {
-    "packaging_assistance_model": "gemini-3.7-flash",
-    "usage_purpose": "case_packaging_pre_experiment",
-    "experimental_model_call": false,
-    "human_validation": "pending"
-  }
-  ```
-- **`package_content_sha256`**: `1a3123b2754f5bdcd03175e0c9293ae2d4bf23c59b4700bc2c1be5c765ba842b`
-
-## 7. Veredito
-- **`semantic_case_verdict`**: **GO**
-- **Status**: Pronto para inclusão no congelamento experimental.
+## 5. Truncamento Git e Não-Vazamento
+- HEAD em V: `5a13cfc6b79f75c3194343c73e00a1fd25370d57`
+- Commit F (`f4e912f83cb578e2cd47f8a9398bf15f680bf558`): ausente no grafo de V.
+- Varredura de não-vazamento: 0 ocorrências de CVE, GHSA ou código do oráculo.

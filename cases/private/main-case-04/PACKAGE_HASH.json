@@ -1,11 +1,44 @@
 {
-  "case_id": "main-case-04",
-  "files": {
-    "Dockerfile": "d87f70a897d6eb816954c7e5858bdddfd9a2967c2ee9538d0c9b79e9a212a9c4",
-    "deps.pinned.txt": "26e8a59851cea64905efa73b6945642f9adf5111ed2e7f1efe2fa44ce004d727",
-    "oracle.sha256": "edc49a3a627ccfba7c5efff41bfef412bd451eb1ba2b842f5e9320e68464fff6",
-    "test_jwt_unexpected_type_rejected.py": "a49fb65861b0e7c5fbdc4d0a7cc715039bfb8367636a896a8c63edf4b481e832",
-    "manifest.json_normalized": "ff688a10fe8395797ff97ce56bbd699764827347b7732d7b5ec0e938b97035c6"
-  },
-  "package_content_sha256": "1a3123b2754f5bdcd03175e0c9293ae2d4bf23c59b4700bc2c1be5c765ba842b"
+  "algorithm": "SHA-256",
+  "method": "For each (path, bytes) in ordered_entries: hasher.update(path UTF-8); hasher.update(NUL); hasher.update(bytes); hasher.update(NUL). Digest = hex.",
+  "ordered_paths": [
+    "Dockerfile",
+    "deps.pinned.txt",
+    "test_jwt_unexpected_type_rejected.py",
+    "oracle.sha256",
+    "manifest.json#without_package_hash_fields"
+  ],
+  "membership": [
+    {
+      "path": "Dockerfile",
+      "sha256": "d87f70a897d6eb816954c7e5858bdddfd9a2967c2ee9538d0c9b79e9a212a9c4",
+      "bytes": 341
+    },
+    {
+      "path": "deps.pinned.txt",
+      "sha256": "26e8a59851cea64905efa73b6945642f9adf5111ed2e7f1efe2fa44ce004d727",
+      "bytes": 179
+    },
+    {
+      "path": "test_jwt_unexpected_type_rejected.py",
+      "sha256": "a49fb65861b0e7c5fbdc4d0a7cc715039bfb8367636a896a8c63edf4b481e832",
+      "bytes": 733
+    },
+    {
+      "path": "oracle.sha256",
+      "sha256": "7a56ca7c9d00373ef49c3237cee707dd92742ba5eb6cc3fbe2d1c20f91304af6",
+      "bytes": 103
+    },
+    {
+      "path": "manifest.json#without_package_hash_fields",
+      "sha256": "48ac443cf0e07c090485aa4d422a39d1e78a763c8da2d11e2476572e071d2797",
+      "bytes": 3993
+    }
+  ],
+  "package_content_sha256": "6e6564207ab7a84bb0fe00fe3aeb255be34bb74e740da1c3bdda63eb9f486954",
+  "manifest_note": "manifest.json hashed as JSON with sort_keys=True, indent=2, trailing newline, after removing keys package_content_sha256 and package_hash_spec.",
+  "excludes": [
+    "PACKAGE_HASH.json",
+    "CANONICAL_PREFLIGHT.json"
+  ]
 }

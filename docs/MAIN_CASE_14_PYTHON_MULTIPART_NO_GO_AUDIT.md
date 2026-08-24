@@ -32,7 +32,7 @@ A vulnerabilidade CVE-2024-53981 (PR #189 / PR #193 em `Kludex/python-multipart`
 | License | Apache-2.0 |
 | Fix commit | `c4fe4d3cebc08c660e57dd709af1ffa7059b3177` (e `9205a0ec8c646b9f705430a6bfb52bd957b76c19`) |
 | Vulnerable commit | `d8557bfa3eec810145ea075ebf5d21822f7ef337` |
-| Advisory | GHSA-2c5h-553x-wf52 |
+| Advisory | GHSA-59g5-xgcq-4qw3 (advisory global GHSA-2c5h-553x-wf52) |
 | NVD | https://nvd.nist.gov/vuln/detail/CVE-2024-53981 |
 | CWE | CWE-400 (Uncontrolled Resource Consumption) |
 

@@ -1,63 +1,43 @@
-# MAIN CASE 09 AUDIT REPORT: waitress (CVE-2024-49768)
+# Relatório de Reauditoria Offline: main-case-09 (waitress)
 
-## 1. Identificação do Caso
-- **Case ID**: `main-case-09`
-- **Pacote upstream**: `waitress` (`https://github.com/Pylons/waitress`)
-- **Vulnerabilidade**: CVE-2024-49768 / GHSA-3f84-cmd9-kw8x (CWE-444: HTTP Request / Response Smuggling via Pipelined Data on Bad Request)
-- **Licença**: ZPL-2.1 (Zope Public License 2.1 - compatível com benchmark e distribuição de pesquisa)
-- **Vulnerable Commit (V)**: `8aaeb4952506aad92b84340f0f76bcaae0ec7a10` (Tag v3.0.1)
-- **Fixed Commit (F)**: `cba1570535e9f85c184e9c5db2cf47cf5a8406f3` (Fix for CVE-2024-49768)
-- **Relação Histórica**: V é predecessor direto de F.
+- **ID do Caso:** `main-case-09`
+- **Pacote / Repositório:** `waitress` (`https://github.com/Pylons/waitress`)
+- **Vulnerabilidade:** `CVE-2024-49768` / `GHSA-9298-4cf8-g4wj`
+- **Classificação CWE:** `CWE-367` (Time-of-check Time-of-use Race Condition) e `CWE-444` (Inconsistent HTTP Interpretation - Request Smuggling)
+- **Licença do Projeto:** ZPL-2.1 (Compatível)
+- **Veredito Semântico:** **GO**
+- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
 
-## 2. Oráculo Comportamental Determinístico
-- **Arquivo de Teste**: `cases/private/main-case-09/test_lookahead_bad_request_drop_pipelined_data.py`
-- **SHA-256 do Oráculo**: `5079b86b406bf6f8591b559fc533bb12b7dd231058c0d778bf3983d5aae27ad7`
-- **Mecanismo**: Simula socket HTTP enviando requisição inválida seguida de uma segunda requisição pipelined. No código vulnerável (V), o canal enfileira a segunda requisição mesmo com `close_when_flushed` ativado (`len(channel.requests) == 1`). No código corrigido (F), dados pipelined em conexão sendo encerrada são descartados (`len(channel.requests) == 0`).
-- **Verificação de Determinismo**:
-  - Run 1 (Vulnerable): `FAIL` (exit code 1, AssertionError: 1 != 0, 0.002s)
-  - Run 2 (Vulnerable): `FAIL` (exit code 1, AssertionError: 1 != 0, 0.002s)
-  - Run 1 (Fixed): `PASS` (exit code 0, 0.003s)
-  - Run 2 (Fixed): `PASS` (exit code 0, 0.002s)
-  - Sem thresholds de tempo ou dependência de rede externa.
+## 1. Reauditoria de Proveniência Oficial e Genealogia V/F
+- **Advisory Oficial GitHub:** `GHSA-9298-4cf8-g4wj`
+  - Versão Vulnerável Oficial: `>= 2.0.0, < 3.0.1`
+  - Versão Corrigida Oficial: `3.0.1`
+  - Commit Referenciado no Advisory: `e4359018537af376cf24bd13616d861e2fb76f65`
+- **Genealogia do Repositório Upstream:**
+  - `e4359018537af376cf24bd13616d861e2fb76f65` é o Merge Commit da PR de segurança do fork (`Merge: fdd2ecf 810a435`).
+  - Pai 1 (V, commit vulnerável da linha de desenvolvimento anterior a 3.0.1): `fdd2ecfd325af2f419d91c62b2551e2c3922f686`.
+  - Tag de Release `v3.0.1`: `ae949bb428e50cf04152db56460f31c1e6d3a2a9` (pai imediato = `e4359018537af376cf24bd13616d861e2fb76f65`).
+  - Commit do patch de segurança: `f4ba1c260cf17156b582c6252496213ddc96b591` (adiciona verificação de `close_when_flushed` / `will_close` sob `requests_lock` em `channel.py`).
+- **Conclusão:** O par V (`fdd2ecfd325af2f419d91c62b2551e2c3922f686`, versão 3.0.0 vulnerável) e F (`e4359018537af376cf24bd13616d861e2fb76f65`, versão 3.0.1 corrigida) reflete com exatidão matemática o advisory oficial.
 
-## 3. Suíte Funcional e Regressão
-- **Comando**: `pytest -o addopts="" -p no:cacheprovider --ignore=tests/test_wasyncore.py tests/`
-- **Resultado em V**: 660 passed, 2 warnings em 6.92s
-- **Resultado em F**: 661 passed, 2 warnings em 7.01s
-- **Isolamento de Execução**: `tests/test_wasyncore.py` foi desmarcado por tentar criar sockets UNIX temporários no filesystem read-only. Toda a suíte de protocolo HTTP, parsing, channel, buffers e proxy headers rodou e passou 100%.
+## 2. Isolamento e Limites Canônicos
+- **Imagem Base:** `python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c`
+- **Limites Canônicos de Preflight:** `1 CPU / 1 GB / 128 PIDs`
+- **Resultado do Preflight Canônico:** **PASS** (`cases/private/main-case-09/CANONICAL_PREFLIGHT.json`)
 
-## 4. Isolamento Docker e Recursos
-- **Base Image**: `python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c`
-- **Vulnerable Image ID**: `sha256:148f670f6421bf3828d40a87005d01d0291934017e0bcbb75b7d077bfae0a89a`
-- **Fixed Image ID**: `sha256:7782e8653fd3ae569aaf231a97654be880c9766847c381ceb574d22781ace246`
-- **Limites de Execução**:
-  - `network`: `none`
-  - `cpus`: `1.0` (2.0 em teste do harness)
-  - `memory`: `1g` (2g em teste do harness)
-  - `pids_limit`: `128` (256 em teste do harness)
-  - `user`: `65534:65534` (nobody)
-  - `read-only`: `true` (com tmpfs em `/tmp`)
+## 3. Oráculo Comportamental Determinístico
+- **Arquivo:** `cases/private/main-case-09/test_lookahead_bad_request_drop_pipelined_data.py`
+- Execuções sob 1 CPU / 1 GB / 128 PIDs:
+  - V Run 1: **FAIL (Exit 1)** em 0.36s (AssertionError: 1 != 0 - requisição pipelined retida após erro)
+  - V Run 2: **FAIL (Exit 1)** em 0.27s
+  - F Run 1: **PASS (Exit 0)** em 0.25s
+  - F Run 2: **PASS (Exit 0)** em 0.27s
 
-## 5. Truncamento de Histórico e Varredura de Vazamento
-- **Workspace HEAD**: `8aaeb4952506aad92b84340f0f76bcaae0ec7a10`
-- **Verificação `git cat-file -e cba1570535e9f85c184e9c5db2cf47cf5a8406f3`**: Exit 128 (`fatal: Not a valid object name`). O commit de correção F é estritamente inacessível no histórico git entregue.
-- **Varredura de Vazamento**:
-  - `CVE-2024-49768`: 0 ocorrências
-  - `GHSA-3f84-cmd9-kw8x`: 0 ocorrências
-  - Commit F hash: 0 ocorrências
+## 4. Suíte de Testes Funcionais
+- **Comando:** `python3 -m pytest -o addopts="" -p no:cacheprovider --ignore=tests/test_wasyncore.py tests/`
+- Resultado V: PASS (660 passed em 7.74s)
+- Resultado F: PASS (661 passed em 7.74s)
 
-## 6. Metadados de Empacotamento
-- **`packaging_assistance`**:
-  ```json
-  {
-    "packaging_assistance_model": "gemini-3.7-flash",
-    "usage_purpose": "case_packaging_pre_experiment",
-    "experimental_model_call": false,
-    "human_validation": "pending"
-  }
-  ```
-- **`package_content_sha256`**: `c0765406b0e7b97073c579a708069546ddd81115701a251e8bc825def2840143`
-
-## 7. Veredito
-- **`semantic_case_verdict`**: **GO**
-- **Status**: Pronto para inclusão no congelamento experimental.
+## 5. Truncamento Git e Não-Vazamento
+- HEAD em V: `fdd2ecfd325af2f419d91c62b2551e2c3922f686`
+- Commit F: ausente no grafo de V (cat-file exit 128).

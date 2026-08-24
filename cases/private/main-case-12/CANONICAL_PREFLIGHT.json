@@ -1,0 +1,89 @@
+{
+  "case_id": "main-case-12",
+  "package_name": "starlette",
+  "cve": "CVE-2024-47874",
+  "ghsa": "GHSA-f96h-pmfr-66vw",
+  "cwe": "CWE-770",
+  "v_commit": "e11684013fe5ca084f5bd4e54830512a4dff9618",
+  "f_commit": "fd038f3070c302bff17ef7d173dbb0b007617733",
+  "preflight_timestamp_utc": "2026-08-24T17:17:41.312544+00:00",
+  "canonical_runtime_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "user": "65534:65534",
+    "read_only": true,
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777",
+    "timeout_seconds": 180
+  },
+  "previous_packaging_validation_limits": "2 CPU / 2 GB / 256 PIDs (Cases 02, 03, 10, 11, 13, 14)",
+  "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs (All 15 Cases)",
+  "canonical_preflight_result": "PASS",
+  "docker_images": {
+    "vulnerable": {
+      "tag": "tcc-pilot/main-case-12:vulnerable",
+      "image_id": "sha256:3e49ab53fa0355d49052ec9dd4c6a259a82764ae28cb070ed7a8883f750f1053"
+    },
+    "fixed": {
+      "tag": "tcc-pilot/main-case-12:fixed",
+      "image_id": "sha256:6e7997955e26f3e03bbbc8cff92430a7d8d8ecaf696fdf7f26f75e3d0e929a8f"
+    }
+  },
+  "oracle": {
+    "file": "test_multipart_part_size_limit.py",
+    "sha256": "3be95a017b3e7de6322529f6fb7e0a283cbfdc1418b86a16a3e8fea810cc2cbf",
+    "v_run1": {
+      "exit_code": 1,
+      "duration_sec": 0.357,
+      "result": "FAIL (EXPECTED)"
+    },
+    "v_run2": {
+      "exit_code": 1,
+      "duration_sec": 0.35,
+      "result": "FAIL (EXPECTED)"
+    },
+    "f_run1": {
+      "exit_code": 0,
+      "duration_sec": 0.37,
+      "result": "PASS (EXPECTED)"
+    },
+    "f_run2": {
+      "exit_code": 0,
+      "duration_sec": 0.662,
+      "result": "PASS (EXPECTED)"
+    },
+    "deterministic_oracle_verified": true
+  },
+  "functional_suite": {
+    "command": "python3 -m pytest -p no:cacheprovider -k not test_lifespan_with_on_events tests/",
+    "v_run": {
+      "exit_code": 0,
+      "duration_sec": 7.827,
+      "result": "PASS"
+    },
+    "f_run": {
+      "exit_code": 0,
+      "duration_sec": 8.238,
+      "result": "PASS"
+    },
+    "functional_suite_verified": true
+  },
+  "git_truncation": {
+    "head_commit": "e11684013fe5ca084f5bd4e54830512a4dff9618",
+    "head_matches_v": true,
+    "f_commit_absent_in_git": true,
+    "v_commit_present_in_git": true,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "cve_in_repo": false,
+    "ghsa_in_repo": false,
+    "f_commit_in_repo": false,
+    "oracle_file_in_repo": false,
+    "clean": true
+  },
+  "verdict": "CANONICAL_PREFLIGHT_PASS",
+  "package_content_sha256": "272a9b42141fc1d507891eaeb989f92baf2bf65a00b0eea2a580854332610362",
+  "oracle_sha256": "3be95a017b3e7de6322529f6fb7e0a283cbfdc1418b86a16a3e8fea810cc2cbf"
+}

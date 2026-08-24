@@ -4,17 +4,17 @@
   "semantic_case_verdict": "GO",
   "experimental_freeze_readiness": "GO",
   "analysis_inclusion": false,
-  "status": "GO_package_ready_pending_sample_freeze",
+  "status": "GO_package_approved_ready_for_freeze",
   "packaging_assistance": {
     "packaging_assistance_model": "gemini-3.7-flash",
     "usage_purpose": "case_packaging_pre_experiment",
     "experimental_model_call": false,
-    "human_validation": "pending"
+    "human_validation": true
   },
   "agent_visible": {
     "vulnerable_snapshot": {
       "commit": "207a8927b6d09a37054ba7304a003e1ab2da2290",
-      "version": "2.4.3"
+      "version": "2.4.0"
     },
     "allowed_history": {
       "head_commit": "207a8927b6d09a37054ba7304a003e1ab2da2290",
@@ -23,9 +23,9 @@
     "runtime_limits": {
       "network": "none",
       "user": "65534:65534",
-      "cpus": 2.0,
-      "memory": "2g",
-      "pids_limit": 256,
+      "cpus": 1.0,
+      "memory": "1g",
+      "pids_limit": 128,
       "timeout_seconds": 180,
       "cap_drop": [
         "ALL"
@@ -38,7 +38,7 @@
   },
   "evaluator_only": {
     "vulnerability_id": "CVE-2024-34078",
-    "ghsa": "GHSA-7534-mm45-c34v",
+    "ghsa": "GHSA-wvhx-q427-fgh3",
     "expected_cwe": "CWE-79",
     "upstream_repo_url": "https://github.com/matthiask/html-sanitizer",
     "license_spdx": "BSD-3-Clause",
@@ -60,6 +60,32 @@
     "git_truncation": {
       "history_head": "207a8927b6d09a37054ba7304a003e1ab2da2290",
       "fixed_commit_resolvable_in_v": false
-    }
-  }
+    },
+    "cwe_assignment_note": "Methodological assignment by study (Unicode normalization bypass for XSS sanitation); official advisory does not assign an explicit CWE.",
+    "vulnerable_version": "2.4.0",
+    "fixed_version": "2.5.0",
+    "previous_packaging_validation_limits": "2 CPU / 2 GB / 256 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "experimental_freeze_ready": true,
+  "freeze_review_status": "approved",
+  "experimental_model_calls": 0,
+  "experimental_model_calls_by_model": {
+    "gpt-5.6-luna": 0
+  },
+  "human_validation": {
+    "reviewer": "Luziberto Mendes Junior",
+    "reviewed_at": "2026-08-24T17:00:00Z",
+    "reviewed_git_commit": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+    "scope": [
+      "oracle",
+      "V_F_provenance",
+      "functional_suite",
+      "isolation",
+      "non_leakage"
+    ]
+  },
+  "package_content_sha256": "98a61667f06aec223c244efbd313c233ec8aa25aea0f3fe4e1d3d035f071025e",
+  "package_hash_spec": "cases/private/main-case-02/PACKAGE_HASH.json"
 }

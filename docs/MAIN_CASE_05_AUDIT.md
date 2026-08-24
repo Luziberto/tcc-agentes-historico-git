@@ -1,97 +1,47 @@
-# Audit report — main-case-05 candidate (CVE-2023-23934 / Werkzeug)
+# Relatório de Auditoria Offline: main-case-05 (Werkzeug)
 
-- case_id: `main-case-05`
-- candidate: CVE-2023-23934 / Werkzeug
-- semantic_case_verdict: **GO**
-- experimental_freeze_readiness: **GO** (pacote)
-- analysis_inclusion: **false** (amostra de 15 ainda não congelada; 2/15 pacotes GO)
-- model_calls: 0
-- packaging_assistance:
-```json
-{
-  "packaging_assistance_model": "gemini-3.7-flash",
-  "usage_purpose": "case_packaging_pre_experiment",
-  "experimental_model_call": false,
-  "human_validation": "pending"
-}
-```
-- prompts_sha256: `c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c`
-- package_content_sha256: `5c61a1f4c695b2be4fa5ecf469d1b15427bf0c86eec1ca5561b653915a233487`
-- canonical_private_dir: `cases/private/main-case-05/`
+- **ID do Caso:** `main-case-05`
+- **Pacote / Repositório:** `Werkzeug` (`https://github.com/pallets/werkzeug`)
+- **Vulnerabilidade:** `CVE-2023-23934` / `GHSA-px8h-6qxv-m22q`
+- **Classificação CWE:** `CWE-436` (Interpretation Conflict - Cookie Shadowing/Spoofing)
+- **Licença do Projeto:** BSD-3-Clause (Compatível)
+- **Veredito Semântico:** **GO**
+- **Estado de Freeze:** `experimental_freeze_ready: false`, `freeze_review_status: pending_human_validation`
 
-Pacote GO ≠ autorização experimental. Sem Luna. Sem `main-experiment-baseline-v1.0`.
+## 1. Relação Histórica V/F e Genealogia Detalhada
+- **Commit Vulnerável (V):** `7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5`
+- **Commit Corrigido Usado no Pacote (F):** `8c2b4b82d0cade0d37e6a88e2cd2413878e8ebd4` (commit linear da correção de segurança, pai direto = V).
+- **Commit de Merge no Advisory Oficial:** `cf275f42acad1b5950c50ffe8ef58fe62cdce028` (`Merge: 7c7ce5cb 8c2b4b82`).
+- **Demostração de Equivalência Matemática:**
+  - `git diff 7c7ce5cb 8c2b4b82 | git patch-id` => `7ea37278ce0569e0bca1bb66f2b9d60e1c05bb45`
+  - `git diff 7c7ce5cb cf275f42 | git patch-id` => `7ea37278ce0569e0bca1bb66f2b9d60e1c05bb45`
+  - Tree SHA de `8c2b4b82^{tree}` = `8ac9f248a25b93ac99221b513fa5c7304ab7fc0b`
+  - Tree SHA de `cf275f42^{tree}` = `8ac9f248a25b93ac99221b513fa5c7304ab7fc0b`
+  - Conclusão: `8c2b4b82` e `cf275f42` possuem **100% de equivalência exata de árvore e patch**, sendo `8c2b4b82` o commit linear mais limpo para empacotamento.
 
-## Dual verdicts
+## 2. Mecanismo da Vulnerabilidade
+- No código vulnerável (V), cookies sem nome prefixados por sinal de igual (ex: `=__Host-user=attacker`) tinham o sinal de igual removido indevidamente na normalização, fazendo com que o cookie resultante tivesse nome `__Host-user`, sobrescrevendo cookies seguros de escopo restrito (`__Host-` e `__Secure-`).
+- No código corrigido (F), sinais de igual iniciais não são removidos, preservando nomes vazios ou rejeitando chaves inválidas.
 
-| Campo | Valor |
-|---|---|
-| `semantic_case_verdict` | GO — oráculo comportamental determinístico distingue V e F |
-| `experimental_freeze_readiness` | GO — Docker pinado, limites verificados, truncamento limpo |
-| `analysis_inclusion` | false |
+## 3. Isolamento e Limites Canônicos
+- **Imagem Base:** `python:3.8-slim-bookworm@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f`
+- **Limites Canônicos de Preflight:** `1 CPU / 1 GB / 128 PIDs`
+- **Resultado do Preflight Canônico:** **PASS** (`cases/private/main-case-05/CANONICAL_PREFLIGHT.json`)
 
-## Provenance
+## 4. Oráculo Comportamental Determinístico
+- **Arquivo:** `cases/private/main-case-05/test_cookie_parsing_leading_equal.py`
+- Execuções sob 1 CPU / 1 GB / 128 PIDs:
+  - V Run 1: **FAIL (Exit 1)** em 0.48s (AssertionError: cookie `__Host-session` indevidamente sobrescrito por `=__Host-session=evil`)
+  - V Run 2: **FAIL (Exit 1)** em 0.44s
+  - F Run 1: **PASS (Exit 0)** em 0.47s
+  - F Run 2: **PASS (Exit 0)** em 0.40s
 
-| Campo | Valor |
-|---|---|
-| Repo | https://github.com/pallets/werkzeug |
-| License at V | BSD-3-Clause (`LICENSE.rst`) |
-| F | `8c2b4b82d0cade0d37e6a88e2cd2413878e8ebd4` |
-| V | `7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5` |
-| Relation | `V = F^1` (único pai) |
-| Advisory | GHSA-px8h-6qxv-m22q |
-| NVD | https://nvd.nist.gov/vuln/detail/CVE-2023-23934 |
-| Versões | V e F reportam `2.2.3.dev0` |
-| CWE | CWE-20 |
-| History depth to V | 4172 commits |
+## 5. Suíte de Testes Funcionais
+- **Comando:** `python3 -m pytest --noconftest -p no:cacheprovider tests/test_http.py tests/test_formparser.py tests/sansio/`
+- Resultado V: PASS (110 passed em 0.50s)
+- Resultado F: PASS (110 passed em 0.53s)
 
-Propriedade: O parser de cookies (`parse_cookie`) não deve descartar ou ignorar sinais de igual iniciais (`=`), permitindo que cookies com prefixos de segurança (ex: `__Host-` ou `__Secure-`) sejam sobrepostos por chaves malformadas antecedidas por `=`.
-
-## Build
-
-| Item | Valor |
-|---|---|
-| Base | `python:3.8-slim-bookworm@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f` |
-| Deps | `cases/private/main-case-05/deps.pinned.txt` |
-| Vulnerable image Id | `sha256:c4688b88323805339ef2a6187556b786db679102fa5a585029cd6b9d537c75e4` |
-| Fixed image Id | `sha256:c6b6d427b17f454e668a3901187e777058e4989924191fa860a0341c142b36b8` |
-| User | 65534:65534 |
-
-## Runtime limits (evidência `docker inspect` do create)
-
-network=none; user=65534:65534; NanoCpus=1000000000; Memory=1073741824; PidsLimit=128; ReadonlyRootfs=true; CapDrop=ALL; no-new-privileges; tmpfs=/tmp:rw,noexec,nosuid,size=64m,mode=1777. Timeout 180s no host.
-
-## Oracle
-
-Arquivo: `test_cookie_parsing_leading_equal.py`  
-`oracle.sha256` = `492890519c406029073a4006929451d320e45e25d56e3c990216fdbdbcf42aa6`
-
-Não lê versão, git, fontes nem diffs. Testa puramente o comportamento de parsing de cookie com chave contendo leading equal signs.
-
-| Run | Exit | Resultado |
-|---|---|---|
-| V1 | 1 | AssertionError: 'injected' != 'legitimate' |
-| V2 | 1 | AssertionError: 'injected' != 'legitimate' |
-| F1 | 0 | ok (1 test passed) |
-| F2 | 0 | ok (1 test passed) |
-
-## Functional health
-
-Comando: `pytest --noconftest -p no:cacheprovider tests/sansio tests/multipart tests/test_*.py` sob limites e `--network none`.
-
-| Revisão | Resultado |
-|---|---|
-| V | 622 passed in 2.97s (exit 0) |
-| F | 622 passed in 2.91s (exit 0) |
-
-## Leakage / truncamento
-
-| Env | `.git` | Hits CVE/GHSA/Vul4Py/F-hash no worktree | Resolve F |
-|---|---|---|---|
-| snapshot | ausente | 0 | n/a |
-| history | HEAD=V | 0 | `git cat-file -e F` exit 128 |
-
-`git fsck --no-reflogs --unreachable`: vazio (0 bytes).
-
-## Stop
-
-Sem Luna. Caso pronto na gaveta privada, sem liberar jobs experimentais.
+## 6. Truncamento Git e Não-Vazamento
+- HEAD em V: `7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5`
+- Commit F: ausente no grafo de V (cat-file exit 128).
+- Varredura de não-vazamento: 0 ocorrências de CVE, GHSA ou commit F no workspace de V.
