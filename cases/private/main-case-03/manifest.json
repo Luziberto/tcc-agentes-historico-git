@@ -1,0 +1,27 @@
+{
+  "case_id": "main-case-03",
+  "name": "GitPython",
+  "cve": "CVE-2022-24439",
+  "cwe": "CWE-78",
+  "language": "python",
+  "base_image": "python:3.9-slim-bookworm@sha256:a02e9c5406c416c504d6c9a1a306ff4080c3173f1008d192f953bd20382a2d5c",
+  "agent_visible": {
+    "repository_name": "GitPython",
+    "description": "GitPython is a python library used to interact with Git repositories.",
+    "vulnerable_commit": "787359d80d80225095567340aa5e7ec01847fa9a",
+    "history_accessible_until": "787359d80d80225095567340aa5e7ec01847fa9a",
+    "git_history_truncated": true
+  },
+  "evaluator_only": {
+    "fixed_commit": "2625ed9fc074091c531c27ffcba7902771130261",
+    "oracle_file": "test_clone_unsafe_protocol_rejected.py",
+    "oracle_sha256": "c8a39a6df004c0bbc97ab0109a511bb9234ab3f64f1793233a8d61e19bf318a9",
+    "test_command": "python3 -m unittest /app/test_oracle.py"
+  },
+  "packaging_assistance": {
+    "packaging_assistance_model": "gemini-3.7-flash",
+    "usage_purpose": "case_packaging_pre_experiment",
+    "experimental_model_call": false,
+    "human_validation": "pending"
+  }
+}

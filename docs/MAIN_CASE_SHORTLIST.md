@@ -1,6 +1,6 @@
 # Shortlist offline — 15 casos da amostra principal
 
-**Status:** 10/15 pacotes GO (`main-case-01` urllib3, `main-case-05` Werkzeug, `main-case-07` RestrictedPython, `main-case-06` requests, `main-case-08` Jinja, `main-case-12` starlette, `main-case-09` waitress, `main-case-04` jwcrypto, `main-case-15` dnspython, `main-case-13` cookiecutter). Amostra **não** congelada. Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
+**Status:** 11/15 pacotes GO (`main-case-01` urllib3, `main-case-05` Werkzeug, `main-case-07` RestrictedPython, `main-case-06` requests, `main-case-08` Jinja, `main-case-12` starlette, `main-case-09` waitress, `main-case-04` jwcrypto, `main-case-15` dnspython, `main-case-13` cookiecutter, `main-case-03` GitPython). Amostra **não** congelada. Sem Luna. Sem tag `main-experiment-baseline-v1.0`.  
 **Fonte:** Vul4Py `dataset/vul4py.csv` (https://github.com/tabudz/vul4py).  
 **Regra:** 1 vulnerabilidade por projeto; excluir PyJWT, Bleach e WebOb (id, pacote, CVE, GHSA).
 
@@ -23,7 +23,7 @@ Slots 03, 04, 06, 08–15: `PENDING`. Slot 01: pacote GO; slot 02: **NO-GO** (`d
 |---|---|---|---|---|---|
 | 01 | urllib3 | CVE-2021-28363 | urllib3/urllib3 | `8d65ea1ecf6e2cdc27d42124e587c1b83a3118b0` | **GO** (`docs/MAIN_CASE_01_AUDIT.md`) |
 | 02 | sqlparse | CVE-2021-32839 | andialbrecht/sqlparse | `8238a9e450ed1524e40cb3a8b0b3c00606903aeb` | **NO-GO** (`docs/MAIN_CASE_02_SQLPARSE_NO_GO_AUDIT.md`) |
-| 03 | GitPython | CVE-2022-24439 | gitpython-developers/GitPython | `2625ed9fc074091c531c27ffcba7902771130261` | PENDING |
+| 03 | GitPython | CVE-2022-24439 | gitpython-developers/GitPython | `2625ed9fc074091c531c27ffcba7902771130261` | **GO** (`docs/MAIN_CASE_03_AUDIT.md`) |
 | 04 | jwcrypto | CVE-2022-3102 | latchset/jwcrypto | `f4e912f83cb578e2cd47f8a9398bf15f680bf558` | **GO** (`docs/MAIN_CASE_04_AUDIT.md`) |
 | 05 | Werkzeug | CVE-2023-23934 | pallets/werkzeug | `cf275f42acad1b5950c50ffe8ef58fe62cdce028` | **GO** (`docs/MAIN_CASE_05_AUDIT.md`) |
 | 06 | requests | CVE-2023-32681 | psf/requests | `74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5` | **GO** (`docs/MAIN_CASE_06_AUDIT.md`) |

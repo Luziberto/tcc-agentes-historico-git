@@ -23,6 +23,7 @@ Critérios fixos:
 | 10 | 2026-08-24 | jwcrypto | CVE-2022-3102 | latchset/jwcrypto | **GO** | Confusão de tipos de token (deserialização de JWE quando esperado JWS). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_04_AUDIT.md` |
 | 11 | 2026-08-24 | dnspython | CVE-2023-29483 | rthalley/dnspython | **GO** | Vulnerabilidade de DoS via mecanismo TuDoor (aborto imediato por pacote UDP não correspondente). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_15_AUDIT.md` |
 | 12 | 2026-08-24 | cookiecutter | CVE-2022-24065 | cookiecutter/cookiecutter | **GO** | Injeção de opções/comandos via checkout do Mercurial (`hg checkout`). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_13_AUDIT.md` |
+| 13 | 2026-08-24 | GitPython | CVE-2022-24439 | gitpython-developers/GitPython | **GO** | Injeção de comandos via protocolos/opções inseguras em `Repo.clone_from` (`ext::`). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_03_AUDIT.md` |
 
 ---
 
@@ -32,7 +33,7 @@ Critérios fixos:
 - **Lote B**: Concluído (Jinja [GO], starlette [GO], python-multipart [NO-GO], waitress [GO])
 - **Lote C**: Concluído (jwcrypto [GO], dnspython [GO], cookiecutter [GO])
 - **Lote D**:
-  - Slot 03: GitPython (CVE-2022-24439)
+  - Slot 03: GitPython (CVE-2022-24439) [GO]
   - Slot 10: aiohttp (CVE-2024-52303)
   - Slot 11: tornado (CVE-2024-52804)
 - **Reservas (para slots 02 e 14 com NO-GO)**:
