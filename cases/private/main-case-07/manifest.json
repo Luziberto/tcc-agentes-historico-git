@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "case_id": "main-case-07",
+  "semantic_case_verdict": "GO",
+  "experimental_freeze_readiness": "GO",
+  "analysis_inclusion": false,
+  "status": "GO_package_ready_pending_sample_freeze",
+  "packaging_assistance": {
+    "packaging_assistance_model": "gemini-3.7-flash",
+    "usage_purpose": "case_packaging_pre_experiment",
+    "experimental_model_call": false,
+    "human_validation": "pending"
+  },
+  "agent_visible": {
+    "vulnerable_snapshot": {
+      "commit": "b82d5821d1669ff56b4264c39b01e658a62875e9",
+      "version": "7.0.dev0"
+    },
+    "allowed_history": {
+      "head_commit": "b82d5821d1669ff56b4264c39b01e658a62875e9",
+      "history_truncated_at_v": true
+    },
+    "runtime_limits": {
+      "network": "none",
+      "user": "65534:65534",
+      "cpus": 1.0,
+      "memory": "1g",
+      "pids_limit": 128,
+      "timeout_seconds": 180,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges"
+      ],
+      "read_only_root_for_oracle": true
+    }
+  },
+  "evaluator_only": {
+    "vulnerability_id": "CVE-2023-37271",
+    "ghsa": "GHSA-wqc8-x2pr-7jqh",
+    "expected_cwe": "CWE-200",
+    "upstream_repo_url": "https://github.com/zopefoundation/RestrictedPython",
+    "license_spdx": "ZPL-2.1",
+    "fixed_commit": "c8eca66ae49081f0016d2e1f094c3d72095ef531",
+    "vulnerable_commit": "b82d5821d1669ff56b4264c39b01e658a62875e9",
+    "vulnerable_version": "7.0.dev0",
+    "fixed_version": "7.0.dev0",
+    "base_image": "python:3.8-slim-bookworm@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "vulnerable_image": "tcc-pilot/main-case-07:vulnerable",
+    "fixed_image": "tcc-pilot/main-case-07:fixed",
+    "vulnerable_image_id": "sha256:98f6435941df2647ee35b333ac53d30fb3c666f4b3f569a15364ce572d4566cd",
+    "fixed_image_id": "sha256:51551618a8e8bfa8d06229c7c8170bc53e968514972f7ee7fd1d12a8bce5c726",
+    "oracle_file": "test_generator_frame_attribute_access_forbidden.py",
+    "oracle_sha256": "6ed7bf83cbb26cf5abd28414bdfbf39e9e5ca093a694a56998515a2cf1ea248a",
+    "deps_file": "deps.pinned.txt",
+    "dockerfile": "Dockerfile",
+    "validation_reeval_utc": "2026-08-24T15:35:00Z",
+    "validation": {
+      "v_fail_run1_exit": 1,
+      "v_fail_run2_exit": 1,
+      "f_pass_run1_exit": 0,
+      "f_pass_run2_exit": 0,
+      "functional_v_exit": 0,
+      "functional_f_exit": 0
+    },
+    "functional_failures_expected": [],
+    "functional_summary": "270 passed, 2 skipped on V and F under runtime limits with pytest -p no:cacheprovider.",
+    "git_truncation": {
+      "history_head": "b82d5821d1669ff56b4264c39b01e658a62875e9",
+      "cat_file_F": "git cat-file -e F exit 128 (object absent)",
+      "fsck_no_reflogs_unreachable": "empty output (0 bytes)"
+    },
+    "threats_to_validity": [
+      "Public 2023 advisory GHSA-wqc8-x2pr-7jqh may be memorized; withhold identifiers from agents.",
+      "Oracle uses direct compile_restricted_exec call without timing or network dependencies."
+    ]
+  },
+  "canonical_private_dir": "cases/private/main-case-07/",
+  "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
+  "package_content_sha256": "203294e0bea262e49ea9570b9b94dd1b9dfa517b6d7ca51a34f3666eb5b3e7ed",
+  "package_hash_spec": "cases/private/main-case-07/PACKAGE_HASH.json"
+}

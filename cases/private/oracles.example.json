@@ -55,6 +55,15 @@
       "vulnerability_id": "CVE-2023-23934",
       "expected_cwe": "CWE-20",
       "oracle_notes": "Private oracle: cases/private/main-case-05/test_cookie_parsing_leading_equal.py"
+    },
+    {
+      "id": "main-case-07",
+      "upstream_repo": "artifacts/main-case-07-audit/repo",
+      "vulnerable_commit": "b82d5821d1669ff56b4264c39b01e658a62875e9",
+      "fixed_commit": "c8eca66ae49081f0016d2e1f094c3d72095ef531",
+      "vulnerability_id": "CVE-2023-37271",
+      "expected_cwe": "CWE-200",
+      "oracle_notes": "Private oracle: cases/private/main-case-07/test_generator_frame_attribute_access_forbidden.py"
     }
   ]
 }
