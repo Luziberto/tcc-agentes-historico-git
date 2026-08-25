@@ -36,13 +36,13 @@ tcc-pilot batch-run  --case real-case-02 --from-condition D --confirm-spend --fo
 
 Implementação: `tcc_pilot.batch_gates`, `tcc_pilot.batch_supervisor`.
 
-## Fase principal (180 unidades)
+## Fase principal (780 unidades)
 
-Não usa `batch-run` por caso com GO entre casos. Usa `main-run`:
+Não usa `batch-run` por caso com GO entre casos. Usa `main-run`. As 180 unidades Luna dos primeiros 15 casos **não** são um experimento separado: são o recorte Luna da primeira metade da mesma fila.
 
 | Segmento | Jobs | GO humano |
 |----------|------|-----------|
-| Primeiro caso | 12 | sim, depois do caso |
-| Restante | 168 | não (só anomalia automática) |
+| Primeiro caso (Luna, caso 01) | 12 | sim, depois do bloco |
+| Restante (Luna 348 + Terra 360 + Sol 60) | 768 | não (só anomalia automática) |
 
-Teto global canônico provisório: 180 M (configurável; congelar após o orientador). Amostra: `config/main_sample_freeze_v1.0.json`. Política: `docs/MAIN_EXPERIMENT_PROTOCOL.md`.
+Teto global canônico provisório: 780 M (não é previsão central; congelar após o orientador). Amostra: `config/main_sample_freeze_v1.0.json`. Decisão: `docs/MAIN_EXPERIMENT_PREFREEZE_ADVISOR_REPORT.md`.
