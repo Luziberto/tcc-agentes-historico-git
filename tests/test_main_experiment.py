@@ -10,14 +10,19 @@ from tcc_pilot.batch_supervisor import run_main_batch
 from tcc_pilot.domain import ProjectPaths
 from tcc_pilot.global_budget import accumulated_canonical_tokens, budget_allows_next_job
 from tcc_pilot.main_queue import (
+    DEFAULT_SOL_CASE_IDS,
+    LUNA_TERRA_UNIT_COUNT,
+    MAIN_CASE_COUNT,
     MAIN_UNIT_COUNT,
     PILOT_CASE_IDS,
+    SOL_UNIT_COUNT,
     UNITS_PER_CASE,
     UNITS_PER_CONDITION,
     UNITS_PER_REPETITION,
     assert_main_queue_executable,
     assert_pilot_cases_blocked,
     dry_run_ids,
+    expand_full_main_queue,
     expand_main_units,
     first_case_units,
     latin_square_conditions,
@@ -77,40 +82,47 @@ def _record(**overrides) -> dict:
 
 
 class MainQueueTests(unittest.TestCase):
-    def test_latin_square_and_180_units(self):
+    def test_latin_square_and_780_units(self):
         self.assertEqual(latin_square_conditions(0), ["A", "B", "C", "D"])
         self.assertEqual(latin_square_conditions(1), ["B", "C", "D", "A"])
-        ids = [f"main-case-{i:02d}" for i in range(1, 16)]
-        units = expand_main_units(ids)
+        ids = [f"main-case-{i:02d}" for i in range(1, 31)]
+        luna = expand_main_units(ids)
+        self.assertEqual(len(luna), LUNA_TERRA_UNIT_COUNT)
+        units = expand_full_main_queue(ids, DEFAULT_SOL_CASE_IDS)
         self.assertEqual(len(units), MAIN_UNIT_COUNT)
         first = first_case_units(units)
         self.assertEqual(len(first), 12)
+        self.assertTrue(all(u.model == "luna" for u in first))
         self.assertEqual(UNITS_PER_CASE, 12)
-        self.assertEqual(UNITS_PER_CONDITION, 45)
-        self.assertEqual(UNITS_PER_REPETITION, 60)
+        self.assertEqual(UNITS_PER_CONDITION, 195)
+        self.assertEqual(UNITS_PER_REPETITION, 260)
         from collections import Counter
 
-        ids = dry_run_ids(units)
-        self.assertEqual(len(ids), 180)
-        self.assertEqual(len(set(ids)), 180)
+        dry_ids = dry_run_ids(units)
+        self.assertEqual(len(dry_ids), 780)
+        self.assertEqual(len(set(dry_ids)), 780)
         self.assertTrue(all(u.condition in {"A", "B", "C", "D"} for u in units))
         self.assertFalse(any(u.condition.lower() == "auto" for u in units))
-        self.assertEqual(Counter(u.case_id for u in units).most_common(1)[0][1], 12)
-        self.assertEqual(Counter(u.condition for u in units)["A"], 45)
-        self.assertEqual(Counter(u.repetition for u in units)[1], 60)
+        self.assertEqual(Counter(u.model for u in units)["luna"], 360)
+        self.assertEqual(Counter(u.model for u in units)["terra"], 360)
+        self.assertEqual(Counter(u.model for u in units)["sol"], SOL_UNIT_COUNT)
+        self.assertEqual(Counter(u.condition for u in units)["A"], 195)
+        self.assertEqual(Counter(u.repetition for u in units)[1], 260)
         self.assertTrue(all(u.case_id == "main-case-01" for u in first))
         self.assertEqual([u.condition for u in first], ["A"] * 3 + ["B"] * 3 + ["C"] * 3 + ["D"] * 3)
         self.assertEqual(units[12].case_id, "main-case-02")
         self.assertEqual(units[12].condition, "B")
+        self.assertEqual(units[LUNA_TERRA_UNIT_COUNT].model, "terra")
+        self.assertEqual(units[-1].model, "sol")
 
     def test_rejects_pilot_cases(self):
         with self.assertRaises(ValueError):
-            expand_main_units(["real-case-01"] + [f"x-{i}" for i in range(14)])
+            expand_main_units(["real-case-01"] + [f"x-{i}" for i in range(MAIN_CASE_COUNT - 1)])
 
     def test_freeze_queue_matches_rule(self):
         freeze = ROOT / "config" / "main_sample_freeze_v1.0.json"
         queue = load_main_queue(freeze)
-        self.assertEqual(len(queue), 180)
+        self.assertEqual(len(queue), 780)
         data = json.loads(freeze.read_text(encoding="utf-8"))
         ids = [item["id"] for item in data["cases"]]
         self.assertTrue(PILOT_CASE_IDS.isdisjoint(ids))
@@ -171,7 +183,7 @@ class GlobalBudgetTests(unittest.TestCase):
 def _patch_loaders():
     cases = {
         f"main-case-{i:02d}": SimpleNamespace(id=f"main-case-{i:02d}", enabled=True)
-        for i in range(1, 16)
+        for i in range(1, 31)
     }
     oracles = dict(cases)
     return (
@@ -255,7 +267,7 @@ class MainBatchTests(unittest.TestCase):
         with p_cases, p_oracles, tempfile.TemporaryDirectory() as directory:
             with patch(
                 "tcc_pilot.batch_supervisor.accumulated_canonical_tokens",
-                return_value=180_000_000,
+                return_value=780_000_000,
             ):
                 reports = run_main_batch(
                     ProjectPaths(ROOT),
@@ -285,7 +297,7 @@ class MainBatchTests(unittest.TestCase):
                 )
         self.assertIn("draft", str(ctx.exception).lower())
 
-    def test_dry_run_writes_180_unique_ids(self):
+    def test_dry_run_writes_780_unique_ids(self):
         with tempfile.TemporaryDirectory() as directory:
             reports = run_main_batch(
                 ProjectPaths(ROOT),
@@ -295,8 +307,8 @@ class MainBatchTests(unittest.TestCase):
             )
             payload = json.loads((Path(directory) / "dry-run-ids.json").read_text())
         self.assertEqual(reports, [])
-        self.assertEqual(payload["count"], 180)
-        self.assertEqual(len(set(payload["unit_ids"])), 180)
+        self.assertEqual(payload["count"], 780)
+        self.assertEqual(len(set(payload["unit_ids"])), 780)
 
 
 if __name__ == "__main__":
