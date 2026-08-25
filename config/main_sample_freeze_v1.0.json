@@ -6207,11 +6207,20 @@
     "token_stop_metric": "input_plus_output",
     "global_canonical_token_budget": 780000000,
     "global_canonical_token_budget_frozen": false,
-    "projected_canonical_tokens": 505698185,
+    "projected_canonical_tokens": 505697855,
     "projected_canonical_tokens_max_job": 164500000,
     "jobs_parallelism": 1,
     "max_phases_per_job": 4,
-    "projected_canonical_tokens_note": "Scaled from the 180-job Luna central projection (116699505 \u00d7 780/180). Draft only."
+    "projected_canonical_tokens_note": "Central forecast is integer arithmetic: 7779967 * 780 / 12 = 505697855. Not 505698185. Rounded presentation remains ~506 million. Draft only.",
+    "projected_canonical_tokens_central_million": 506,
+    "projected_canonical_tokens_conservative": 712833333,
+    "projected_canonical_tokens_conservative_million": 713,
+    "theoretical_max_if_all_jobs_hit_2m": 1560000000,
+    "stop_before_next_job_if_global_remaining_insufficient": true,
+    "projection_basis": "Pilot measured 7,779,967 canonical tokens in 12 jobs. Central = 7779967 * 780 / 12 = 505697855. Conservative = 164500000 * 780 / 180 = 712833333.333..., stored as 712833333. Cap 780000000 is operational, not a forecast.",
+    "budget_exhaustion_hits_sol_first": true,
+    "per_model_budget_reservation_enabled": false,
+    "per_model_budget_reservation_status": "proposed_for_advisor: either accept Sol-last cut risk or reserve floor for Terra and Sol before freeze; not enabled."
   },
   "model_pin": {
     "label": "luna",
@@ -6269,5 +6278,13 @@
       "response_header_crlf": "Bottle (18) and Uvicorn (30) are mutually exclusive for Sol; neither selected."
     },
     "jobs": 60
+  },
+  "execution_queue": {
+    "status": "draft_pre_freeze",
+    "unit_count": 780,
+    "versioned_file": "docs/data/MAIN_QUEUE_DRAFT_v1.json",
+    "unit_ids_sha256": "f21a28634efc9c7bd48802d1cb1a0a4ae23649186309ac8f290105c036b0cb00",
+    "canonicalization": "SHA-256 of JSON array of unit_id strings, separators=(',', ':'), UTF-8, trailing newline",
+    "note": "artifacts/main-batch/dry-run-ids.json is gitignored; this digest is the versioned record."
   }
 }

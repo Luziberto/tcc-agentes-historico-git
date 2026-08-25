@@ -10,7 +10,7 @@
 2. Piloto metodológico com três casos.
 3. Ajustes documentados após o piloto.
 4. Congelamento do experimento principal.
-5. Execução confirmatória: **15 casos novos × 4 condições × 3 repetições = 180 unidades totais** (não 15×180).
+5. Execução confirmatória: **30 casos × (Luna 12 + Terra 12) + 5 casos Sol × 12 = 780 unidades**. Os 15×4×3=180 eram o recorte Luna da primeira metade; não são um experimento separado.
 
 Reaproveitamos a engenharia do piloto. Não reutilizamos seus casos e resultados como evidência confirmatória.
 
@@ -20,17 +20,17 @@ Repositório Git; harness e supervisor; isolamento Docker; condições A–D; pr
 
 ## O que ainda falta para o baseline publicado
 
-A tag `main-experiment-baseline-v1.0` **só deve ser aplicada depois** de:
+A tag `main-experiment-baseline-v1.0` **só deve ser aplicada depois** do GO do orientador e do freeze científico. Relatório de decisão: `docs/MAIN_EXPERIMENT_PREFREEZE_ADVISOR_REPORT.md`.
 
-| Item | Estado neste commit |
-|------|---------------------|
-| Selecionar e auditar 15 casos novos | **pendente** (offline, sem Luna) |
-| Empacotar V/F e oráculos | **pendente** |
-| Congelar hashes, imagens e manifesto | **pendente** (`experimental_sample_freeze=false`) |
-| Ordem das 180 unidades | **pronta** (regra determinística + lista no freeze) |
-| Limite global ≈ 150 milhões de tokens canônicos | **pronto** |
-| Supervisor da fila 180 + checkpoint do 1º caso | **pronto** |
-| Resultados em `results/main/` | **diretório pronto** |
+| Item | Estado |
+|------|--------|
+| Auditar e empacotar 30 casos | **30/30 GO técnico** (pré-freeze) |
+| Cinco casos do Sol estratificados | **draft** (lista no freeze; não congelada) |
+| Fila 780 IDs + SHA-256 versionado | **draft** (`docs/data/MAIN_QUEUE_DRAFT_v1.json`) |
+| Pin de Terra e Sol no catálogo | **pendente** |
+| `experimental_sample_frozen=true` | **false** |
+| Tag `main-experiment-baseline-v1.0` | **proibida até o freeze** |
+| Ultra e 12 jobs Luna | **proibidos até a tag** |
 
 Critério de seleção: Python, oráculo V=falha e F=passa reproduzível, CWE distinto quando possível, **exclusão explícita** dos três pacotes do piloto. Candidatos do freeze metodológico (RestrictedPython, Werkzeug) podem entrar na auditoria, não estão pré-aceitos.
 
@@ -57,7 +57,7 @@ tcc-pilot main-plan --continue-after-first-case
 tcc-pilot main-run --confirm-spend --continue-after-first-case
 ```
 
-`--dry-run` gera 180 IDs únicos e **não** gasta Luna. `main-run` sem freeze científico GO é recusado (fila draft).
+`--dry-run` gera 780 IDs únicos e **não** gasta Luna/Terra/Sol. A lista versionada e o SHA-256 estão em `docs/data/MAIN_QUEUE_DRAFT_v1.json` (`artifacts/` é ignorado pelo Git). `main-run` sem freeze científico GO é recusado (fila draft).
 
 Retomada: `skip_completed` (default). Reexecução paga: `--force-rerun`. Índice: `--from-index`.
 
@@ -66,9 +66,9 @@ Retomada: `skip_completed` (default). Reexecução paga: `--force-rerun`. Índic
 | Limite | Valor |
 |--------|------:|
 | Tokens canônicos por job | 2 000 000 |
-| Tokens canônicos globais (provisório, configurável) | 180 000 000 |
-| Projeção central (piloto) | 116 699 505 |
-| Projeção pelo maior job observado | ≈ 164 500 000 |
+| Tokens canônicos globais (provisório, não é previsão) | 780 000 000 |
+| Previsão central (7.779.967 × 780 / 12) | ≈ 506 000 000 |
+| Cenário conservador (maior job × 780) | ≈ 713 000 000 |
 | Ultrapassagem máxima do teto global | 1 job em voo |
 | Custo bruto por job | US$ 2,50 |
 | Paralelismo | 1 |
@@ -78,8 +78,8 @@ Retomada: `skip_completed` (default). Reexecução paga: `--force-rerun`. Índic
 
 Não copiar cada linha após cada job. Harness registra por job: input, output, `service_total`, condição, caso, repetição, modelo, parâmetros, resultado, causa de falha, acionamento de limites.
 
-Painel: (1) antes do experimento; (2) após o primeiro caso; (3) export após as 180.
+Painel: (1) antes do experimento; (2) após o primeiro caso (12 Luna); (3) export após as 780.
 
 ## Encerramento previsto
 
-Tag futura `main-experiment-complete-v1.0` após as 180 unidades e a reconciliação.
+Tag futura `main-experiment-complete-v1.0` após as 780 unidades e a reconciliação.
