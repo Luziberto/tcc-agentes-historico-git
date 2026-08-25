@@ -136,6 +136,54 @@ SETUP = [
         "v": "d89d553240f1c1e434bb137e5ce53877c54285e6",
         "f": "1da6022cc880bbcff59321abe02bf8498b89efb2",
     },
+    {
+        "audit_dir": "artifacts/main-case-30-audit",
+        "repo_src": "artifacts/main-case-30-audit/repo",
+        "v": "81f213619d05dd9eb4648271dc1df2cd8b6462d7",
+        "f": "789e2f135f361d26adda67918fe3f7c4b6ec01b8",
+    },
+    {
+        "audit_dir": "artifacts/main-case-25-audit",
+        "repo_src": "artifacts/main-case-25-audit/repo",
+        "v": "638d0470fd2d3e1d5b86c3813271946c805090e3",
+        "f": "12f30c8c87b343ad4f9e27e8b5b9e0ef7d665cb3",
+    },
+    {
+        "audit_dir": "artifacts/main-case-28-audit",
+        "repo_src": "artifacts/main-case-28-audit/repo",
+        "v": "fe150624146ee631bb0f95e45731e8b01281fed6",
+        "f": "a001f2782501ad2d24986959f0239a354675f9dc",
+    },
+    {
+        "audit_dir": "artifacts/main-case-23-audit",
+        "repo_src": "artifacts/main-case-23-audit/repo",
+        "v": "0b10cbab1d6368fcab2d5a7b6fe359a6cecc81a7",
+        "f": "ac29c9b0a758d21f1e0fb3b3457239e523fa9f1d",
+    },
+    {
+        "audit_dir": "artifacts/main-case-27-audit",
+        "repo_src": "artifacts/main-case-27-audit/repo",
+        "v": "fef65a75130989bb4c6b5e7f30a6d738d5b1a9e9",
+        "f": "2628b7b2e6a196afff58defee3d77671a28de631",
+    },
+    {
+        "audit_dir": "artifacts/main-case-22-audit",
+        "repo_src": "artifacts/main-case-22-audit/repo",
+        "v": "5f1757142febd95994caa1c0f64c1a0c161982c3",
+        "f": "c87bfaacf8fb84984243b5055dc70f97996cb115",
+    },
+    {
+        "audit_dir": "artifacts/main-case-29-audit",
+        "repo_src": "artifacts/main-case-29-audit/repo",
+        "v": "12fa9669007180a7bb87d990c375cf91ca5b664a",
+        "f": "f2330237440df7e8f39c3ad1b1aa8852be3b27c0",
+    },
+    {
+        "audit_dir": "artifacts/main-case-24-audit",
+        "repo_src": "artifacts/main-case-24-audit/repo",
+        "v": "8e389c77660c5cdae3069b478665427d23012853",
+        "f": "f0881ba8af57d1a122ef19c40d144afdcb6e0824",
+    },
 ]
 
 def prepare_case(cfg):

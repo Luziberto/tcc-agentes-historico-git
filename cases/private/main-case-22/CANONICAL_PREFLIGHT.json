@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-22",
+  "vulnerability_id": "CVE-2024-42005",
+  "ghsa": "GHSA-pv4p-cwwg-4rph",
+  "expected_cwe": "CWE-89",
+  "cwe_primary": "CWE-89",
+  "vulnerable_commit": "5f1757142febd95994caa1c0f64c1a0c161982c3",
+  "fixed_commit": "c87bfaacf8fb84984243b5055dc70f97996cb115",
+  "vulnerable_version": "5.2",
+  "fixed_version": "5.2",
+  "package_content_sha256": "b95158b209264504074d790e55538f30da41435c3ef35e33bdb26a0f48851fc7",
+  "oracle_sha256": "da79f1bd89886c1b95f45ad02987256e84d793850a6b1c6c0965835751a4505e",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-22:vulnerable",
+    "fixed": "tcc-pilot/main-case-22:fixed",
+    "vulnerable_image_id": "sha256:3ccae3d8d423e7c23f15246353524d17f8ae5b3d6a148048563903d04305c42f",
+    "fixed_image_id": "sha256:e04b67fcc9b077f1cd25b295468416b756be51fae3cf701608006b48c3b61503"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 tests/runtests.py basic expressions aggregation annotations defer select_related bulk_create --parallel=1",
+    "v_result": "606 passed (13 skipped, 1 expected failure)",
+    "f_result": "607 passed (13 skipped, 1 expected failure)",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "5f1757142febd95994caa1c0f64c1a0c161982c3",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_assignment_note": "Improper Neutralization of Special Elements used in an SQL Command (SQL Injection in QuerySet.values() with JSONField)."
+}

@@ -3,7 +3,7 @@
   "baseline_tag": "main-experiment-baseline-v1.0",
   "experimental_sample_frozen": false,
   "frozen_at_utc": null,
-  "sample_id": "main-confirmatory-n15-v1",
+  "sample_id": "main-confirmatory-n30-v1-draft",
   "sample_role": "article_main_confirmatory",
   "counts_toward_article_main": true,
   "pilot_complete_tag": "methodological-experiment-complete-v1.0",
@@ -15,7 +15,7 @@
     "condition": "A",
     "model": "luna",
     "experimental_repetition": 1,
-    "note": "Authorized only after sample freeze (hashes/oracles) and advisor GO. First case = 12 jobs then human checkpoint."
+    "note": "Authorized only after sample freeze (hashes/oracles) and advisor GO. First checkpoint = 12 Luna jobs of main-case-01, then remaining 768."
   },
   "cases": [
     {
@@ -34,6 +34,7 @@
       "fixed_image_id": "sha256:c02cb31782204512ede2a8bf4c762bc532b0a6f1c46e632ad470e1e04d372a70",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Certificate Validation (missing proxy hostname verification in HTTPS proxy TLS context).",
       "preflight_evidence_file": "cases/private/main-case-01/CANONICAL_PREFLIGHT.json",
       "preflight_evidence_sha256": "b983933032062b96ad2065fe41986695a68d70c1007724085803a43a76e2018b"
@@ -54,6 +55,7 @@
       "fixed_image_id": "sha256:2f567b55fdbca8f1dfecdbd1f47171d18f5ef169543e0d885fb62551ec6e0a81",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Methodological assignment by study (Unicode normalization bypass for XSS sanitation); official advisory does not assign an explicit CWE.",
       "preflight_evidence_file": "cases/private/main-case-02/CANONICAL_PREFLIGHT.json",
       "preflight_evidence_sha256": "af05e22e3ff87f4786f343ca2d801948828810656a7b689f5aae955d66cfade1"
@@ -74,6 +76,7 @@
       "fixed_image_id": "sha256:d5d1c2ec765873ae5fae0655a1d953a1e9ce75cf030b62e76f4e19b5dffec2f8",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Primary advisory CWE is CWE-20 (Improper Input Validation); GitHub Advisory Database also relates CWE-94 (Code Injection); study adopts CWE-88 (Command/Argument Injection) as specific classification.",
       "preflight_evidence_file": "cases/private/main-case-03/CANONICAL_PREFLIGHT.json",
       "preflight_evidence_sha256": "e87dff5a794fa0b27536edf5aa1cee98e45d2b0e884139640fe4fd70293d1188"
@@ -94,6 +97,7 @@
       "fixed_image_id": "sha256:ad5d7d3c3325e24b45548074d6c66cf10078875567b4097e3f80c65751d3b53f",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Methodological assignment by study (Token type confusion / key parameter injection); official advisory does not assign an explicit CWE.",
       "preflight_evidence_file": "cases/private/main-case-04/CANONICAL_PREFLIGHT.json",
       "preflight_evidence_sha256": "0338470db8dd921bdfb7ef07a40298fa6ec07e1bf40013c6dc8af70c43d915d3"
@@ -114,6 +118,7 @@
       "fixed_image_id": "sha256:4a02c9dfdf542c384a56a6401673854ee21e7d23916dd5a484c2f6dff43fa92e",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Advisory and NVD classify as CWE-20 (Improper Input Validation); mechanism involves interpretation conflict in cookie parsing allowing nameless '=' cookies to overwrite prefixed cookies (__Host- and __Secure-).",
       "preflight_evidence_file": "cases/private/main-case-05/CANONICAL_PREFLIGHT.json",
       "preflight_evidence_sha256": "d191b61023da81bbdb634163987065709de2c42182782ed18b001d3cd0d10acf"
@@ -134,6 +139,7 @@
       "fixed_image_id": "sha256:1a84cbe207ca906fba2a524c52994e6378c946ce23555db6509a738416fb8e1a",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Exposure of Sensitive Information (Proxy-Authorization header forwarded on HTTPS redirect).",
       "preflight_evidence_file": "cases/private/main-case-06/CANONICAL_PREFLIGHT.json",
       "preflight_evidence_sha256": "b9996b8429bf9397df6bb8f9853cad0517eac559d502c1d626913364d6023c55"
@@ -154,6 +160,7 @@
       "fixed_image_id": "sha256:e6479633e9dfc072d93e13d100067ff50b868661609ba8cfc01dbe0be2ee571d",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Control of Dynamically-Managed Code Resources (sandbox escape via generator frame inspection gi_frame/f_back).",
       "preflight_evidence_file": "cases/private/main-case-07/CANONICAL_PREFLIGHT.json",
       "preflight_evidence_sha256": "4a2c282cb93f7e6ab226f485bd2c215c20c83004096e39f537ad9e5899f4162c"
@@ -174,6 +181,7 @@
       "fixed_image_id": "sha256:6db0fa76bcdae94bc6e17ff98feaa66121f0088863f69b596245c36390970dbd",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Cross-site Scripting via xmlattr filter accepting keys with spaces/control characters.",
       "preflight_evidence_file": "cases/private/main-case-08/CANONICAL_PREFLIGHT.json",
       "preflight_evidence_sha256": "24f3383bb64e95c5cd8d0dbad76cb25040ace32df5544377611cc221f645527e"
@@ -194,6 +202,7 @@
       "fixed_image_id": "sha256:dbe7ebc0c7a52ca138767e7febe06a096538186ea33b5c8728d88e630f40be04",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Time-of-check Time-of-use Race Condition / Inconsistent HTTP Interpretation in request lookahead channel pipelining.",
       "preflight_evidence_file": "cases/private/main-case-09/CANONICAL_PREFLIGHT.json",
       "preflight_evidence_sha256": "073dde0f4399c2eb722cdcf2f166cc06571d56ff38c9678d899d598f2cd1c672"
@@ -214,6 +223,7 @@
       "fixed_image_id": "sha256:6fc560a6f4fa7b78923a1a63c62181775df580aeb9fc47ff57211bfbe5a5775f",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Missing Release of Resource after Effective Lifetime (system route middleware handler cache pollution / memory retention).",
       "preflight_evidence_file": "cases/private/main-case-10/CANONICAL_PREFLIGHT.json",
       "preflight_evidence_sha256": "8cf12e8ef1afdaec1cc94b422b09091548cdb69ad73d5de7c945a1d38857b6da"
@@ -234,6 +244,7 @@
       "fixed_image_id": "sha256:3404c004d9c720516fb6d691ee9ebc238b78809e5b565a507fa780d6f2868ff8",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Input Validation (unvalidated file path string accepted in multipart file upload form).",
       "preflight_evidence_file": "cases/private/main-case-11/CANONICAL_PREFLIGHT.json",
       "preflight_evidence_sha256": "7cac8ad691d50d1f7cc5f8bde6016a51cdc31aef5d444da35b661b9a978b09f3"
@@ -254,6 +265,7 @@
       "fixed_image_id": "sha256:663f78a2e76dff4fa9157207fe7582c73041a3fcfe8e3291eb8f16b67272ae4b",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Allocation of Resources Without Limits or Throttling (unlimited max_part_size in multipart form parser).",
       "preflight_evidence_file": "cases/private/main-case-12/CANONICAL_PREFLIGHT.json",
       "preflight_evidence_sha256": "5ae2c027b4a04e18c8b60e13f349c2809216440284af57edfc03086bc5d9e954"
@@ -274,6 +286,7 @@
       "fixed_image_id": "sha256:a6111e48bc8a4d4681329a28db7248e581290ce022b7d42cfcfc9897aa0167d5",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Command/Option Injection in mercurial checkout command.",
       "preflight_evidence_file": "cases/private/main-case-13/CANONICAL_PREFLIGHT.json",
       "preflight_evidence_sha256": "556905045c108ebca2dc2108e78dcda0ad5a0d9b8db232584d27ef37a5165b85"
@@ -294,6 +307,7 @@
       "fixed_image_id": "sha256:6e036e57201b1a7d65b6a7153f3e23277983617be391fe2a3fdb71ec1e7cb8a7",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Origin Validation Error (URL path unquote_plus transforms literal '+' into space, failing CORS regex match).",
       "preflight_evidence_file": "cases/private/main-case-14/CANONICAL_PREFLIGHT.json",
       "preflight_evidence_sha256": "a2e5d6d22c96be071ba4eb67d0c051a55b45bae864d2c02dd4f03a65e4b279fe"
@@ -314,9 +328,325 @@
       "fixed_image_id": "sha256:c793ff8bb484d7976e18f8ebff57529fa05ea5bfef4316efd2da601ff77fdfb1",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Incorrect Behavior Order (UDP resolver aborts prematurely upon receiving mismatched transaction response before receiving valid response). Patch integrated in 2.6.0; first usable release listed as fixed by advisory is 2.6.1 due to an unrelated release issue in 2.6.0.",
       "preflight_evidence_file": "cases/private/main-case-15/CANONICAL_PREFLIGHT.json",
       "preflight_evidence_sha256": "77d5e7b30be956e5667ff5391dc4d1ab3af3926b450fb926909778b178bf3156"
+    },
+    {
+      "id": "main-case-16",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-354",
+      "package_dir": "cases/private/main-case-16/",
+      "package_content_sha256": "e2e605312bda0c6ac1119938cbf0dd9fd26b5ce0fce35b0836c89537584f7395",
+      "audit_report": "docs/MAIN_CASE_16_AUDIT.md",
+      "vulnerable_commit": "1b0a1d988842bff7347c4ec0a70e45c3ba55504e",
+      "fixed_commit": "b9bb2b25bf8b7e01512d847a95c1749646eaa72b",
+      "vulnerable_image": "tcc-pilot/main-case-16:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-16:fixed",
+      "vulnerable_image_id": "sha256:5039c3c5014bae5416d3906b3e4fb1f45b80e431d397194fe0303f33a1d6eed0",
+      "fixed_image_id": "sha256:028bdfde9563cc4e3e28ef292c7d2bad8f236afcc8abd2184deba0cc7a7ba43e",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Validation of Integrity Check Value (fail-open at validating c_hash and at_hash on unsupported/invalid algorithms).",
+      "preflight_evidence_file": "cases/private/main-case-16/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "d51a5b3d8d61e6874ba0866c98f5d465ca487793c6ac26f3fcfd05070dcd6675"
+    },
+    {
+      "id": "main-case-17",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-444",
+      "package_dir": "cases/private/main-case-17/",
+      "package_content_sha256": "2d9daf33fb478eaea471d8b8f1cf735f6d7063da72ca002f2a565c6542271592",
+      "audit_report": "docs/MAIN_CASE_17_AUDIT.md",
+      "vulnerable_commit": "9462006f6ce4941661888228cbd4ac1ea80689b0",
+      "fixed_commit": "114803a29ce50116dc47951c690ad4892b1a36ed",
+      "vulnerable_image": "tcc-pilot/main-case-17:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-17:fixed",
+      "vulnerable_image_id": "sha256:bbe76d5c41f76923d6265261d875854a3984e91511657a3f25cc9df599a195cf",
+      "fixed_image_id": "sha256:e87b1dc79e6e3002371bd3a4a0fec36b4afe3f35831a1c399169731bd9df03b2",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Inconsistent Interpretation of HTTP Requests / HTTP Request Smuggling (Chunked-Encoding chunk footer bytes validation).",
+      "preflight_evidence_file": "cases/private/main-case-17/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "085b405f9cb6e9a1ca75ef3b3cbe40e05efc49b94243ad5e851529cb4b670319"
+    },
+    {
+      "id": "main-case-18",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-93",
+      "package_dir": "cases/private/main-case-18/",
+      "package_content_sha256": "ef1894e324bf4a339d46fc626786e21dda3a110e32bfa0765e00545b4acb990b",
+      "audit_report": "docs/MAIN_CASE_18_AUDIT.md",
+      "vulnerable_commit": "860d5867cd2c1752bfdf4734e0c00ce564dd966f",
+      "fixed_commit": "78f67d51965db11cb1ed0003f1eb7926458b5c2c",
+      "vulnerable_image": "tcc-pilot/main-case-18:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-18:fixed",
+      "vulnerable_image_id": "sha256:6412a7c537cf56e6addc1a4ed8eb50580f771dfb467dc31953f9596d6a83b7fc",
+      "fixed_image_id": "sha256:f791052f66db6985e1d006b36dffe71564530d1074fe6348485c85ab4f4dde14",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Neutralization of CRLF Sequences in HTTP headers allowing HTTP response splitting.",
+      "preflight_evidence_file": "cases/private/main-case-18/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "a2cb20fdd08f8e095a24ba23047f5c64cd63530ae665c902b6f89da19d8246b1"
+    },
+    {
+      "id": "main-case-19",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-20",
+      "package_dir": "cases/private/main-case-19/",
+      "package_content_sha256": "e0cac213c5eb7197f35d10be4e60806636623a55759d5a92e7042d63ac0a75f6",
+      "audit_report": "docs/MAIN_CASE_19_AUDIT.md",
+      "vulnerable_commit": "b07fe7b0745e62be5ef9bce1bee9e7d7a8878552",
+      "fixed_commit": "e9b0c85dd4f4e4469c57c4b38e5101fd12081b5c",
+      "vulnerable_image": "tcc-pilot/main-case-19:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-19:fixed",
+      "vulnerable_image_id": "sha256:cfc67a0a5689263769af554ae808bfb14079ed9501f6c2fde7865a7fe1283618",
+      "fixed_image_id": "sha256:4d209af54b2c6862b736448d9f8a908aa7a54fb57a093bab5936b14b0be1a60d",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Input Validation (URL copy_with unsplits and reparses into mutated netloc/raw_path leading to SSRF bypass).",
+      "preflight_evidence_file": "cases/private/main-case-19/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "05cbdc8a9bc54772094eff2c73a02ee0b08340a835c47c0dc771f1149de3877b"
+    },
+    {
+      "id": "main-case-20",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-20",
+      "package_dir": "cases/private/main-case-20/",
+      "package_content_sha256": "0bfbcaaf3aa49bc52247a04569a62f3043ddbf6ceb651b4473336a87b2fd5b3d",
+      "audit_report": "docs/MAIN_CASE_20_AUDIT.md",
+      "vulnerable_commit": "55aca7830c41af8d6b66ce2ba71fb9aac35085ec",
+      "fixed_commit": "acc40fdaf7bb09aafc912a687ca6ed063ecaface",
+      "vulnerable_image": "tcc-pilot/main-case-20:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-20:fixed",
+      "vulnerable_image_id": "sha256:49b015190de9b841faa91dc20b66ebe30040f513c1f3c34a4898c845d514c9bf",
+      "fixed_image_id": "sha256:cff3e65cb937412f6478fa86dcf40f043f8a7bc09534e9abf12466fc76e3db3f",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Input Validation / Handling of Length Parameter Inconsistency (deterministic unhandled IndexError/slice crash on truncated DER buffer).",
+      "preflight_evidence_file": "cases/private/main-case-20/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "06edff1277e319a7027de821fb61fdf85bca9c49688d18622db7227a255a0f16"
+    },
+    {
+      "id": "main-case-21",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-539",
+      "package_dir": "cases/private/main-case-21/",
+      "package_content_sha256": "84aa41aaeb699bce3da96f36f81e16bae6bf16a6119119fadb3d351024ab5909",
+      "audit_report": "docs/MAIN_CASE_21_AUDIT.md",
+      "vulnerable_commit": "9532cba45d2339e90ebf04f178b1e4f2064e7328",
+      "fixed_commit": "8705dd39c4fa563ea0fe0bf84c85da8fcc98b88d",
+      "vulnerable_image": "tcc-pilot/main-case-21:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-21:fixed",
+      "vulnerable_image_id": "sha256:b465a0d641f4c1f79b66f078fb0fe011023a516f4e988eca2989fc2951c264e0",
+      "fixed_image_id": "sha256:96b1e92967a812c0ffa14bb89826d37a982e6754db0cf7c340240feca18e00be",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Use of Persistent Cookies Containing Sensitive Information (missing Vary: Cookie on permanent session refresh when session not accessed in request).",
+      "preflight_evidence_file": "cases/private/main-case-21/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "87418489eb72b234fb3d47d8b285d7d55f6312b5217b3b8bdabbf91d7ac00f6b"
+    },
+    {
+      "id": "main-case-22",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-89",
+      "package_dir": "cases/private/main-case-22/",
+      "package_content_sha256": "b95158b209264504074d790e55538f30da41435c3ef35e33bdb26a0f48851fc7",
+      "audit_report": "docs/MAIN_CASE_22_AUDIT.md",
+      "vulnerable_commit": "5f1757142febd95994caa1c0f64c1a0c161982c3",
+      "fixed_commit": "c87bfaacf8fb84984243b5055dc70f97996cb115",
+      "vulnerable_image": "tcc-pilot/main-case-22:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-22:fixed",
+      "vulnerable_image_id": "sha256:3ccae3d8d423e7c23f15246353524d17f8ae5b3d6a148048563903d04305c42f",
+      "fixed_image_id": "sha256:e04b67fcc9b077f1cd25b295468416b756be51fae3cf701608006b48c3b61503",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Neutralization of Special Elements used in an SQL Command (SQL Injection in QuerySet.values() with JSONField).",
+      "preflight_evidence_file": "cases/private/main-case-22/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "0724bf0efe7018635bdb33e38a4dc33b8cb6196206862035e0684d1459a23f0e"
+    },
+    {
+      "id": "main-case-23",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-444",
+      "package_dir": "cases/private/main-case-23/",
+      "package_content_sha256": "d383a302d43d517ec8b5894e54854dbd75f7d188f0a008252d4f22a4a437e31a",
+      "audit_report": "docs/MAIN_CASE_23_AUDIT.md",
+      "vulnerable_commit": "0b10cbab1d6368fcab2d5a7b6fe359a6cecc81a7",
+      "fixed_commit": "ac29c9b0a758d21f1e0fb3b3457239e523fa9f1d",
+      "vulnerable_image": "tcc-pilot/main-case-23:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-23:fixed",
+      "vulnerable_image_id": "sha256:3134d5abd45d1aa84790cbc4bba197ee614706fd4ed11e6174cfe488633b58a7",
+      "fixed_image_id": "sha256:82ed62fbf7e72fadc8e81fb4d65be36f83f2faeba61fce77e9d2255fef20c87b",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Inconsistent Interpretation of HTTP Requests / HTTP Request Smuggling (conflicting Transfer-Encoding / Content-Length handling).",
+      "preflight_evidence_file": "cases/private/main-case-23/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "97c950b367d78afbfbcaef6860bcb470c6b6206f3c3523973bf575b2cea57153"
+    },
+    {
+      "id": "main-case-24",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-345",
+      "package_dir": "cases/private/main-case-24/",
+      "package_content_sha256": "217818c47d38351bbbdd44ad89c0213600ccdb3734999fc9b606ebb650d92f45",
+      "audit_report": "docs/MAIN_CASE_24_AUDIT.md",
+      "vulnerable_commit": "8e389c77660c5cdae3069b478665427d23012853",
+      "fixed_commit": "f0881ba8af57d1a122ef19c40d144afdcb6e0824",
+      "vulnerable_image": "tcc-pilot/main-case-24:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-24:fixed",
+      "vulnerable_image_id": "sha256:0d1e3b051c778ab3c07c5a706e4dccbfb32756b5f420bcbe43a28d4f2f61fb78",
+      "fixed_image_id": "sha256:5b9850bedd70f697d6b2cc6ad04899463d7a4cfbdb2435cdf31b274a1b77d324",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Insufficient Verification of Data Authenticity / Integrity Check (Terrapin Attack: SSH Strict Key Exchange enforcement).",
+      "preflight_evidence_file": "cases/private/main-case-24/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "3078a36c3d4873a69473836bb372206a4799177cd8e8198374f1f04a6e701a05"
+    },
+    {
+      "id": "main-case-25",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-327",
+      "package_dir": "cases/private/main-case-25/",
+      "package_content_sha256": "67804a7ab4953d912ec3b76190b2f47c2c401387c7daed73e1198ba38f192f7b",
+      "audit_report": "docs/MAIN_CASE_25_AUDIT.md",
+      "vulnerable_commit": "638d0470fd2d3e1d5b86c3813271946c805090e3",
+      "fixed_commit": "12f30c8c87b343ad4f9e27e8b5b9e0ef7d665cb3",
+      "vulnerable_image": "tcc-pilot/main-case-25:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-25:fixed",
+      "vulnerable_image_id": "sha256:5ddcf9e8c28d2f6b020406ac218babfde85d38a0aa2dd6efb0ef6072170ff504",
+      "fixed_image_id": "sha256:225bd7a2bff8611f75c3a2d39fd9e158b1aeac1a6271c045a6fb24a7022f849e",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Use of a Broken or Risky Cryptographic Algorithm (acceptance of OpenSSH ECDSA public key as an HMAC secret allowing algorithm confusion).",
+      "preflight_evidence_file": "cases/private/main-case-25/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "eef892ea2ba79a85e2b55b23e369084a01ec7034857f162647c35c3d32bf0381"
+    },
+    {
+      "id": "main-case-26",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-200",
+      "package_dir": "cases/private/main-case-26/",
+      "package_content_sha256": "f25deddda4902a7dce0c2f273b7a1182c51b95442ae2e92a13743379a1bb25dd",
+      "audit_report": "docs/MAIN_CASE_26_AUDIT.md",
+      "vulnerable_commit": "d89d553240f1c1e434bb137e5ce53877c54285e6",
+      "fixed_commit": "1da6022cc880bbcff59321abe02bf8498b89efb2",
+      "vulnerable_image": "tcc-pilot/main-case-26:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-26:fixed",
+      "vulnerable_image_id": "sha256:da71cc8068a8067036776732e1e025ec44cead0bc5adbd8812f8bdaec8358634",
+      "fixed_image_id": "sha256:470dc30870a705665ef0cf96c0c356c83c94e5f8120f614a150b9d3a04bdcb1f",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Exposure of Sensitive Information to an Unauthorized Actor (Cookie forwarding on cross-domain redirect).",
+      "preflight_evidence_file": "cases/private/main-case-26/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "2b1d7e511a46af79edf92d9c90a1fc569395e1d403cf68a5619ff04453367c0b"
+    },
+    {
+      "id": "main-case-27",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-444",
+      "package_dir": "cases/private/main-case-27/",
+      "package_content_sha256": "f02a2a4ac0af1466925989f043d06cc0c82d62c97ba1c487f2be3d939725ba97",
+      "audit_report": "docs/MAIN_CASE_27_AUDIT.md",
+      "vulnerable_commit": "fef65a75130989bb4c6b5e7f30a6d738d5b1a9e9",
+      "fixed_commit": "2628b7b2e6a196afff58defee3d77671a28de631",
+      "vulnerable_image": "tcc-pilot/main-case-27:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-27:fixed",
+      "vulnerable_image_id": "sha256:ff351aadde0c535bf8c079c3902674dbeb1a8bd6b68f413100de5d2b4cea9dae",
+      "fixed_image_id": "sha256:92eb7f78f847e976cddec5477f22eda578ac2ce773c511ae088a5817b04478cd",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Inconsistent Interpretation of HTTP Requests (WebSocket upgrade header injection with unstandardized line delimiters).",
+      "preflight_evidence_file": "cases/private/main-case-27/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "ce043e627d753ed45bfd5f61abf1a249d039d8a0398a1be82bac874ac4f04fb4"
+    },
+    {
+      "id": "main-case-28",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-20",
+      "package_dir": "cases/private/main-case-28/",
+      "package_content_sha256": "ad5b00d6efc240ef2be5a19cd12d035aba6efe72b555abd945e388c4045879e9",
+      "audit_report": "docs/MAIN_CASE_28_AUDIT.md",
+      "vulnerable_commit": "fe150624146ee631bb0f95e45731e8b01281fed6",
+      "fixed_commit": "a001f2782501ad2d24986959f0239a354675f9dc",
+      "vulnerable_image": "tcc-pilot/main-case-28:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-28:fixed",
+      "vulnerable_image_id": "sha256:31a80735b46d5af2daaa93a4185a92cc7039e4c126a185211c431dbcff1a612a",
+      "fixed_image_id": "sha256:2970b0cf668a5e53d5c33252d52484d3356842443e4fc6bc063864ce72c04704",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Input Validation / Deserialization of Untrusted Data (arbitrary Python class instantiation / module loading via FullLoader in PyYAML).",
+      "preflight_evidence_file": "cases/private/main-case-28/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "1d586ec23c30a458dfdedb5578a9aed5213d93890b66dc16e7349572391991fb"
+    },
+    {
+      "id": "main-case-29",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-79",
+      "package_dir": "cases/private/main-case-29/",
+      "package_content_sha256": "18abd0a610c04b336c90830b52236e7e6b58af08e91388f11a3ddb82b7a66e7d",
+      "audit_report": "docs/MAIN_CASE_29_AUDIT.md",
+      "vulnerable_commit": "12fa9669007180a7bb87d990c375cf91ca5b664a",
+      "fixed_commit": "f2330237440df7e8f39c3ad1b1aa8852be3b27c0",
+      "vulnerable_image": "tcc-pilot/main-case-29:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-29:fixed",
+      "vulnerable_image_id": "sha256:958f44c7016942ed8c07f89a2577649d7cdeff41b5cf6c7f82465fe9ef1b3264",
+      "fixed_image_id": "sha256:97ed5be5f5537804542d7043c2bb3f2a7178459772fee5a092fb26eb54200aa7",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Neutralization of Input During Web Page Generation (XSS in Cleaner due to permissive SVG data URLs).",
+      "preflight_evidence_file": "cases/private/main-case-29/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "caae49c36989b80b523dec8dcc29f678008cc566b12bc8caf28525d86500e985"
+    },
+    {
+      "id": "main-case-30",
+      "opaque": true,
+      "language": "python",
+      "expected_cwe_private": "CWE-74",
+      "package_dir": "cases/private/main-case-30/",
+      "package_content_sha256": "0d55cc19c7d013f12914a0f120de4345a2072cbfd19e40e2d2eef4962b5b76b8",
+      "audit_report": "docs/MAIN_CASE_30_AUDIT.md",
+      "vulnerable_commit": "81f213619d05dd9eb4648271dc1df2cd8b6462d7",
+      "fixed_commit": "789e2f135f361d26adda67918fe3f7c4b6ec01b8",
+      "vulnerable_image": "tcc-pilot/main-case-30:vulnerable",
+      "fixed_image": "tcc-pilot/main-case-30:fixed",
+      "vulnerable_image_id": "sha256:04882efb1d3760ce91c746ae3ec3db10810bb7fba9c8189b1791257d049ec145",
+      "fixed_image_id": "sha256:b9ef39306d352357b1145fc3245e7284a387e137d72da7479215d5684fbd8e78",
+      "semantic_case_verdict": "GO",
+      "experimental_freeze_readiness": "GO",
+      "experimental_freeze_ready": false,
+      "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Neutralization of Special Elements in Output Used by a Downstream Component (CRLF injection in ASGI response headers leading to HTTP response splitting).",
+      "preflight_evidence_file": "cases/private/main-case-30/CANONICAL_PREFLIGHT.json",
+      "preflight_evidence_sha256": "ee1336098a264ef9b6bd21aa017d2a0599a77612d8fc2896c7561b531849b15f"
     }
   ],
   "excluded_from_main_sample": [
@@ -396,7 +726,7 @@
     "experimental_repetitions": 3,
     "counterbalancing": "latin_square_by_case",
     "within_condition_order": "repetitions 1,2,3 sequential",
-    "unit_count": 180,
+    "unit_count": 780,
     "units_per_case": 12,
     "execution_units": [
       {
@@ -1658,21 +1988,4230 @@
         "condition": "B",
         "model": "luna",
         "repetition": 3
+      },
+      {
+        "unit_id": "main-case-16-D-luna-r1",
+        "case_id": "main-case-16",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-16-D-luna-r2",
+        "case_id": "main-case-16",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-16-D-luna-r3",
+        "case_id": "main-case-16",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-16-A-luna-r1",
+        "case_id": "main-case-16",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-16-A-luna-r2",
+        "case_id": "main-case-16",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-16-A-luna-r3",
+        "case_id": "main-case-16",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-16-B-luna-r1",
+        "case_id": "main-case-16",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-16-B-luna-r2",
+        "case_id": "main-case-16",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-16-B-luna-r3",
+        "case_id": "main-case-16",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-16-C-luna-r1",
+        "case_id": "main-case-16",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-16-C-luna-r2",
+        "case_id": "main-case-16",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-16-C-luna-r3",
+        "case_id": "main-case-16",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-17-A-luna-r1",
+        "case_id": "main-case-17",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-17-A-luna-r2",
+        "case_id": "main-case-17",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-17-A-luna-r3",
+        "case_id": "main-case-17",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-17-B-luna-r1",
+        "case_id": "main-case-17",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-17-B-luna-r2",
+        "case_id": "main-case-17",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-17-B-luna-r3",
+        "case_id": "main-case-17",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-17-C-luna-r1",
+        "case_id": "main-case-17",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-17-C-luna-r2",
+        "case_id": "main-case-17",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-17-C-luna-r3",
+        "case_id": "main-case-17",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-17-D-luna-r1",
+        "case_id": "main-case-17",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-17-D-luna-r2",
+        "case_id": "main-case-17",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-17-D-luna-r3",
+        "case_id": "main-case-17",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-18-B-luna-r1",
+        "case_id": "main-case-18",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-18-B-luna-r2",
+        "case_id": "main-case-18",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-18-B-luna-r3",
+        "case_id": "main-case-18",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-18-C-luna-r1",
+        "case_id": "main-case-18",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-18-C-luna-r2",
+        "case_id": "main-case-18",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-18-C-luna-r3",
+        "case_id": "main-case-18",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-18-D-luna-r1",
+        "case_id": "main-case-18",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-18-D-luna-r2",
+        "case_id": "main-case-18",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-18-D-luna-r3",
+        "case_id": "main-case-18",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-18-A-luna-r1",
+        "case_id": "main-case-18",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-18-A-luna-r2",
+        "case_id": "main-case-18",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-18-A-luna-r3",
+        "case_id": "main-case-18",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-19-C-luna-r1",
+        "case_id": "main-case-19",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-19-C-luna-r2",
+        "case_id": "main-case-19",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-19-C-luna-r3",
+        "case_id": "main-case-19",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-19-D-luna-r1",
+        "case_id": "main-case-19",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-19-D-luna-r2",
+        "case_id": "main-case-19",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-19-D-luna-r3",
+        "case_id": "main-case-19",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-19-A-luna-r1",
+        "case_id": "main-case-19",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-19-A-luna-r2",
+        "case_id": "main-case-19",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-19-A-luna-r3",
+        "case_id": "main-case-19",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-19-B-luna-r1",
+        "case_id": "main-case-19",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-19-B-luna-r2",
+        "case_id": "main-case-19",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-19-B-luna-r3",
+        "case_id": "main-case-19",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-20-D-luna-r1",
+        "case_id": "main-case-20",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-20-D-luna-r2",
+        "case_id": "main-case-20",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-20-D-luna-r3",
+        "case_id": "main-case-20",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-20-A-luna-r1",
+        "case_id": "main-case-20",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-20-A-luna-r2",
+        "case_id": "main-case-20",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-20-A-luna-r3",
+        "case_id": "main-case-20",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-20-B-luna-r1",
+        "case_id": "main-case-20",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-20-B-luna-r2",
+        "case_id": "main-case-20",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-20-B-luna-r3",
+        "case_id": "main-case-20",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-20-C-luna-r1",
+        "case_id": "main-case-20",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-20-C-luna-r2",
+        "case_id": "main-case-20",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-20-C-luna-r3",
+        "case_id": "main-case-20",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-21-A-luna-r1",
+        "case_id": "main-case-21",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-21-A-luna-r2",
+        "case_id": "main-case-21",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-21-A-luna-r3",
+        "case_id": "main-case-21",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-21-B-luna-r1",
+        "case_id": "main-case-21",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-21-B-luna-r2",
+        "case_id": "main-case-21",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-21-B-luna-r3",
+        "case_id": "main-case-21",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-21-C-luna-r1",
+        "case_id": "main-case-21",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-21-C-luna-r2",
+        "case_id": "main-case-21",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-21-C-luna-r3",
+        "case_id": "main-case-21",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-21-D-luna-r1",
+        "case_id": "main-case-21",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-21-D-luna-r2",
+        "case_id": "main-case-21",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-21-D-luna-r3",
+        "case_id": "main-case-21",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-22-B-luna-r1",
+        "case_id": "main-case-22",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-22-B-luna-r2",
+        "case_id": "main-case-22",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-22-B-luna-r3",
+        "case_id": "main-case-22",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-22-C-luna-r1",
+        "case_id": "main-case-22",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-22-C-luna-r2",
+        "case_id": "main-case-22",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-22-C-luna-r3",
+        "case_id": "main-case-22",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-22-D-luna-r1",
+        "case_id": "main-case-22",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-22-D-luna-r2",
+        "case_id": "main-case-22",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-22-D-luna-r3",
+        "case_id": "main-case-22",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-22-A-luna-r1",
+        "case_id": "main-case-22",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-22-A-luna-r2",
+        "case_id": "main-case-22",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-22-A-luna-r3",
+        "case_id": "main-case-22",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-23-C-luna-r1",
+        "case_id": "main-case-23",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-23-C-luna-r2",
+        "case_id": "main-case-23",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-23-C-luna-r3",
+        "case_id": "main-case-23",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-23-D-luna-r1",
+        "case_id": "main-case-23",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-23-D-luna-r2",
+        "case_id": "main-case-23",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-23-D-luna-r3",
+        "case_id": "main-case-23",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-23-A-luna-r1",
+        "case_id": "main-case-23",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-23-A-luna-r2",
+        "case_id": "main-case-23",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-23-A-luna-r3",
+        "case_id": "main-case-23",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-23-B-luna-r1",
+        "case_id": "main-case-23",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-23-B-luna-r2",
+        "case_id": "main-case-23",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-23-B-luna-r3",
+        "case_id": "main-case-23",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-24-D-luna-r1",
+        "case_id": "main-case-24",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-24-D-luna-r2",
+        "case_id": "main-case-24",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-24-D-luna-r3",
+        "case_id": "main-case-24",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-24-A-luna-r1",
+        "case_id": "main-case-24",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-24-A-luna-r2",
+        "case_id": "main-case-24",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-24-A-luna-r3",
+        "case_id": "main-case-24",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-24-B-luna-r1",
+        "case_id": "main-case-24",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-24-B-luna-r2",
+        "case_id": "main-case-24",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-24-B-luna-r3",
+        "case_id": "main-case-24",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-24-C-luna-r1",
+        "case_id": "main-case-24",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-24-C-luna-r2",
+        "case_id": "main-case-24",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-24-C-luna-r3",
+        "case_id": "main-case-24",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-25-A-luna-r1",
+        "case_id": "main-case-25",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-25-A-luna-r2",
+        "case_id": "main-case-25",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-25-A-luna-r3",
+        "case_id": "main-case-25",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-25-B-luna-r1",
+        "case_id": "main-case-25",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-25-B-luna-r2",
+        "case_id": "main-case-25",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-25-B-luna-r3",
+        "case_id": "main-case-25",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-25-C-luna-r1",
+        "case_id": "main-case-25",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-25-C-luna-r2",
+        "case_id": "main-case-25",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-25-C-luna-r3",
+        "case_id": "main-case-25",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-25-D-luna-r1",
+        "case_id": "main-case-25",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-25-D-luna-r2",
+        "case_id": "main-case-25",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-25-D-luna-r3",
+        "case_id": "main-case-25",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-26-B-luna-r1",
+        "case_id": "main-case-26",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-26-B-luna-r2",
+        "case_id": "main-case-26",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-26-B-luna-r3",
+        "case_id": "main-case-26",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-26-C-luna-r1",
+        "case_id": "main-case-26",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-26-C-luna-r2",
+        "case_id": "main-case-26",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-26-C-luna-r3",
+        "case_id": "main-case-26",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-26-D-luna-r1",
+        "case_id": "main-case-26",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-26-D-luna-r2",
+        "case_id": "main-case-26",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-26-D-luna-r3",
+        "case_id": "main-case-26",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-26-A-luna-r1",
+        "case_id": "main-case-26",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-26-A-luna-r2",
+        "case_id": "main-case-26",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-26-A-luna-r3",
+        "case_id": "main-case-26",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-27-C-luna-r1",
+        "case_id": "main-case-27",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-27-C-luna-r2",
+        "case_id": "main-case-27",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-27-C-luna-r3",
+        "case_id": "main-case-27",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-27-D-luna-r1",
+        "case_id": "main-case-27",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-27-D-luna-r2",
+        "case_id": "main-case-27",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-27-D-luna-r3",
+        "case_id": "main-case-27",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-27-A-luna-r1",
+        "case_id": "main-case-27",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-27-A-luna-r2",
+        "case_id": "main-case-27",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-27-A-luna-r3",
+        "case_id": "main-case-27",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-27-B-luna-r1",
+        "case_id": "main-case-27",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-27-B-luna-r2",
+        "case_id": "main-case-27",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-27-B-luna-r3",
+        "case_id": "main-case-27",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-28-D-luna-r1",
+        "case_id": "main-case-28",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-28-D-luna-r2",
+        "case_id": "main-case-28",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-28-D-luna-r3",
+        "case_id": "main-case-28",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-28-A-luna-r1",
+        "case_id": "main-case-28",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-28-A-luna-r2",
+        "case_id": "main-case-28",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-28-A-luna-r3",
+        "case_id": "main-case-28",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-28-B-luna-r1",
+        "case_id": "main-case-28",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-28-B-luna-r2",
+        "case_id": "main-case-28",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-28-B-luna-r3",
+        "case_id": "main-case-28",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-28-C-luna-r1",
+        "case_id": "main-case-28",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-28-C-luna-r2",
+        "case_id": "main-case-28",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-28-C-luna-r3",
+        "case_id": "main-case-28",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-29-A-luna-r1",
+        "case_id": "main-case-29",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-29-A-luna-r2",
+        "case_id": "main-case-29",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-29-A-luna-r3",
+        "case_id": "main-case-29",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-29-B-luna-r1",
+        "case_id": "main-case-29",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-29-B-luna-r2",
+        "case_id": "main-case-29",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-29-B-luna-r3",
+        "case_id": "main-case-29",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-29-C-luna-r1",
+        "case_id": "main-case-29",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-29-C-luna-r2",
+        "case_id": "main-case-29",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-29-C-luna-r3",
+        "case_id": "main-case-29",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-29-D-luna-r1",
+        "case_id": "main-case-29",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-29-D-luna-r2",
+        "case_id": "main-case-29",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-29-D-luna-r3",
+        "case_id": "main-case-29",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-30-B-luna-r1",
+        "case_id": "main-case-30",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-30-B-luna-r2",
+        "case_id": "main-case-30",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-30-B-luna-r3",
+        "case_id": "main-case-30",
+        "condition": "B",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-30-C-luna-r1",
+        "case_id": "main-case-30",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-30-C-luna-r2",
+        "case_id": "main-case-30",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-30-C-luna-r3",
+        "case_id": "main-case-30",
+        "condition": "C",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-30-D-luna-r1",
+        "case_id": "main-case-30",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-30-D-luna-r2",
+        "case_id": "main-case-30",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-30-D-luna-r3",
+        "case_id": "main-case-30",
+        "condition": "D",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-30-A-luna-r1",
+        "case_id": "main-case-30",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-30-A-luna-r2",
+        "case_id": "main-case-30",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-30-A-luna-r3",
+        "case_id": "main-case-30",
+        "condition": "A",
+        "model": "luna",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-01-A-terra-r1",
+        "case_id": "main-case-01",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-01-A-terra-r2",
+        "case_id": "main-case-01",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-01-A-terra-r3",
+        "case_id": "main-case-01",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-01-B-terra-r1",
+        "case_id": "main-case-01",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-01-B-terra-r2",
+        "case_id": "main-case-01",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-01-B-terra-r3",
+        "case_id": "main-case-01",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-01-C-terra-r1",
+        "case_id": "main-case-01",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-01-C-terra-r2",
+        "case_id": "main-case-01",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-01-C-terra-r3",
+        "case_id": "main-case-01",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-01-D-terra-r1",
+        "case_id": "main-case-01",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-01-D-terra-r2",
+        "case_id": "main-case-01",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-01-D-terra-r3",
+        "case_id": "main-case-01",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-02-B-terra-r1",
+        "case_id": "main-case-02",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-02-B-terra-r2",
+        "case_id": "main-case-02",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-02-B-terra-r3",
+        "case_id": "main-case-02",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-02-C-terra-r1",
+        "case_id": "main-case-02",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-02-C-terra-r2",
+        "case_id": "main-case-02",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-02-C-terra-r3",
+        "case_id": "main-case-02",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-02-D-terra-r1",
+        "case_id": "main-case-02",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-02-D-terra-r2",
+        "case_id": "main-case-02",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-02-D-terra-r3",
+        "case_id": "main-case-02",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-02-A-terra-r1",
+        "case_id": "main-case-02",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-02-A-terra-r2",
+        "case_id": "main-case-02",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-02-A-terra-r3",
+        "case_id": "main-case-02",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-03-C-terra-r1",
+        "case_id": "main-case-03",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-03-C-terra-r2",
+        "case_id": "main-case-03",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-03-C-terra-r3",
+        "case_id": "main-case-03",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-03-D-terra-r1",
+        "case_id": "main-case-03",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-03-D-terra-r2",
+        "case_id": "main-case-03",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-03-D-terra-r3",
+        "case_id": "main-case-03",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-03-A-terra-r1",
+        "case_id": "main-case-03",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-03-A-terra-r2",
+        "case_id": "main-case-03",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-03-A-terra-r3",
+        "case_id": "main-case-03",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-03-B-terra-r1",
+        "case_id": "main-case-03",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-03-B-terra-r2",
+        "case_id": "main-case-03",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-03-B-terra-r3",
+        "case_id": "main-case-03",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-04-D-terra-r1",
+        "case_id": "main-case-04",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-04-D-terra-r2",
+        "case_id": "main-case-04",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-04-D-terra-r3",
+        "case_id": "main-case-04",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-04-A-terra-r1",
+        "case_id": "main-case-04",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-04-A-terra-r2",
+        "case_id": "main-case-04",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-04-A-terra-r3",
+        "case_id": "main-case-04",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-04-B-terra-r1",
+        "case_id": "main-case-04",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-04-B-terra-r2",
+        "case_id": "main-case-04",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-04-B-terra-r3",
+        "case_id": "main-case-04",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-04-C-terra-r1",
+        "case_id": "main-case-04",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-04-C-terra-r2",
+        "case_id": "main-case-04",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-04-C-terra-r3",
+        "case_id": "main-case-04",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-05-A-terra-r1",
+        "case_id": "main-case-05",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-05-A-terra-r2",
+        "case_id": "main-case-05",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-05-A-terra-r3",
+        "case_id": "main-case-05",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-05-B-terra-r1",
+        "case_id": "main-case-05",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-05-B-terra-r2",
+        "case_id": "main-case-05",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-05-B-terra-r3",
+        "case_id": "main-case-05",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-05-C-terra-r1",
+        "case_id": "main-case-05",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-05-C-terra-r2",
+        "case_id": "main-case-05",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-05-C-terra-r3",
+        "case_id": "main-case-05",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-05-D-terra-r1",
+        "case_id": "main-case-05",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-05-D-terra-r2",
+        "case_id": "main-case-05",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-05-D-terra-r3",
+        "case_id": "main-case-05",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-06-B-terra-r1",
+        "case_id": "main-case-06",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-06-B-terra-r2",
+        "case_id": "main-case-06",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-06-B-terra-r3",
+        "case_id": "main-case-06",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-06-C-terra-r1",
+        "case_id": "main-case-06",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-06-C-terra-r2",
+        "case_id": "main-case-06",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-06-C-terra-r3",
+        "case_id": "main-case-06",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-06-D-terra-r1",
+        "case_id": "main-case-06",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-06-D-terra-r2",
+        "case_id": "main-case-06",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-06-D-terra-r3",
+        "case_id": "main-case-06",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-06-A-terra-r1",
+        "case_id": "main-case-06",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-06-A-terra-r2",
+        "case_id": "main-case-06",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-06-A-terra-r3",
+        "case_id": "main-case-06",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-07-C-terra-r1",
+        "case_id": "main-case-07",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-07-C-terra-r2",
+        "case_id": "main-case-07",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-07-C-terra-r3",
+        "case_id": "main-case-07",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-07-D-terra-r1",
+        "case_id": "main-case-07",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-07-D-terra-r2",
+        "case_id": "main-case-07",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-07-D-terra-r3",
+        "case_id": "main-case-07",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-07-A-terra-r1",
+        "case_id": "main-case-07",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-07-A-terra-r2",
+        "case_id": "main-case-07",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-07-A-terra-r3",
+        "case_id": "main-case-07",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-07-B-terra-r1",
+        "case_id": "main-case-07",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-07-B-terra-r2",
+        "case_id": "main-case-07",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-07-B-terra-r3",
+        "case_id": "main-case-07",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-08-D-terra-r1",
+        "case_id": "main-case-08",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-08-D-terra-r2",
+        "case_id": "main-case-08",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-08-D-terra-r3",
+        "case_id": "main-case-08",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-08-A-terra-r1",
+        "case_id": "main-case-08",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-08-A-terra-r2",
+        "case_id": "main-case-08",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-08-A-terra-r3",
+        "case_id": "main-case-08",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-08-B-terra-r1",
+        "case_id": "main-case-08",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-08-B-terra-r2",
+        "case_id": "main-case-08",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-08-B-terra-r3",
+        "case_id": "main-case-08",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-08-C-terra-r1",
+        "case_id": "main-case-08",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-08-C-terra-r2",
+        "case_id": "main-case-08",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-08-C-terra-r3",
+        "case_id": "main-case-08",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-09-A-terra-r1",
+        "case_id": "main-case-09",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-09-A-terra-r2",
+        "case_id": "main-case-09",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-09-A-terra-r3",
+        "case_id": "main-case-09",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-09-B-terra-r1",
+        "case_id": "main-case-09",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-09-B-terra-r2",
+        "case_id": "main-case-09",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-09-B-terra-r3",
+        "case_id": "main-case-09",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-09-C-terra-r1",
+        "case_id": "main-case-09",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-09-C-terra-r2",
+        "case_id": "main-case-09",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-09-C-terra-r3",
+        "case_id": "main-case-09",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-09-D-terra-r1",
+        "case_id": "main-case-09",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-09-D-terra-r2",
+        "case_id": "main-case-09",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-09-D-terra-r3",
+        "case_id": "main-case-09",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-10-B-terra-r1",
+        "case_id": "main-case-10",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-10-B-terra-r2",
+        "case_id": "main-case-10",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-10-B-terra-r3",
+        "case_id": "main-case-10",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-10-C-terra-r1",
+        "case_id": "main-case-10",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-10-C-terra-r2",
+        "case_id": "main-case-10",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-10-C-terra-r3",
+        "case_id": "main-case-10",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-10-D-terra-r1",
+        "case_id": "main-case-10",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-10-D-terra-r2",
+        "case_id": "main-case-10",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-10-D-terra-r3",
+        "case_id": "main-case-10",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-10-A-terra-r1",
+        "case_id": "main-case-10",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-10-A-terra-r2",
+        "case_id": "main-case-10",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-10-A-terra-r3",
+        "case_id": "main-case-10",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-11-C-terra-r1",
+        "case_id": "main-case-11",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-11-C-terra-r2",
+        "case_id": "main-case-11",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-11-C-terra-r3",
+        "case_id": "main-case-11",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-11-D-terra-r1",
+        "case_id": "main-case-11",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-11-D-terra-r2",
+        "case_id": "main-case-11",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-11-D-terra-r3",
+        "case_id": "main-case-11",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-11-A-terra-r1",
+        "case_id": "main-case-11",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-11-A-terra-r2",
+        "case_id": "main-case-11",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-11-A-terra-r3",
+        "case_id": "main-case-11",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-11-B-terra-r1",
+        "case_id": "main-case-11",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-11-B-terra-r2",
+        "case_id": "main-case-11",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-11-B-terra-r3",
+        "case_id": "main-case-11",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-12-D-terra-r1",
+        "case_id": "main-case-12",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-12-D-terra-r2",
+        "case_id": "main-case-12",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-12-D-terra-r3",
+        "case_id": "main-case-12",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-12-A-terra-r1",
+        "case_id": "main-case-12",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-12-A-terra-r2",
+        "case_id": "main-case-12",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-12-A-terra-r3",
+        "case_id": "main-case-12",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-12-B-terra-r1",
+        "case_id": "main-case-12",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-12-B-terra-r2",
+        "case_id": "main-case-12",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-12-B-terra-r3",
+        "case_id": "main-case-12",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-12-C-terra-r1",
+        "case_id": "main-case-12",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-12-C-terra-r2",
+        "case_id": "main-case-12",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-12-C-terra-r3",
+        "case_id": "main-case-12",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-13-A-terra-r1",
+        "case_id": "main-case-13",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-13-A-terra-r2",
+        "case_id": "main-case-13",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-13-A-terra-r3",
+        "case_id": "main-case-13",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-13-B-terra-r1",
+        "case_id": "main-case-13",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-13-B-terra-r2",
+        "case_id": "main-case-13",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-13-B-terra-r3",
+        "case_id": "main-case-13",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-13-C-terra-r1",
+        "case_id": "main-case-13",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-13-C-terra-r2",
+        "case_id": "main-case-13",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-13-C-terra-r3",
+        "case_id": "main-case-13",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-13-D-terra-r1",
+        "case_id": "main-case-13",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-13-D-terra-r2",
+        "case_id": "main-case-13",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-13-D-terra-r3",
+        "case_id": "main-case-13",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-14-B-terra-r1",
+        "case_id": "main-case-14",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-14-B-terra-r2",
+        "case_id": "main-case-14",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-14-B-terra-r3",
+        "case_id": "main-case-14",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-14-C-terra-r1",
+        "case_id": "main-case-14",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-14-C-terra-r2",
+        "case_id": "main-case-14",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-14-C-terra-r3",
+        "case_id": "main-case-14",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-14-D-terra-r1",
+        "case_id": "main-case-14",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-14-D-terra-r2",
+        "case_id": "main-case-14",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-14-D-terra-r3",
+        "case_id": "main-case-14",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-14-A-terra-r1",
+        "case_id": "main-case-14",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-14-A-terra-r2",
+        "case_id": "main-case-14",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-14-A-terra-r3",
+        "case_id": "main-case-14",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-15-C-terra-r1",
+        "case_id": "main-case-15",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-15-C-terra-r2",
+        "case_id": "main-case-15",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-15-C-terra-r3",
+        "case_id": "main-case-15",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-15-D-terra-r1",
+        "case_id": "main-case-15",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-15-D-terra-r2",
+        "case_id": "main-case-15",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-15-D-terra-r3",
+        "case_id": "main-case-15",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-15-A-terra-r1",
+        "case_id": "main-case-15",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-15-A-terra-r2",
+        "case_id": "main-case-15",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-15-A-terra-r3",
+        "case_id": "main-case-15",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-15-B-terra-r1",
+        "case_id": "main-case-15",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-15-B-terra-r2",
+        "case_id": "main-case-15",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-15-B-terra-r3",
+        "case_id": "main-case-15",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-16-D-terra-r1",
+        "case_id": "main-case-16",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-16-D-terra-r2",
+        "case_id": "main-case-16",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-16-D-terra-r3",
+        "case_id": "main-case-16",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-16-A-terra-r1",
+        "case_id": "main-case-16",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-16-A-terra-r2",
+        "case_id": "main-case-16",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-16-A-terra-r3",
+        "case_id": "main-case-16",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-16-B-terra-r1",
+        "case_id": "main-case-16",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-16-B-terra-r2",
+        "case_id": "main-case-16",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-16-B-terra-r3",
+        "case_id": "main-case-16",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-16-C-terra-r1",
+        "case_id": "main-case-16",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-16-C-terra-r2",
+        "case_id": "main-case-16",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-16-C-terra-r3",
+        "case_id": "main-case-16",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-17-A-terra-r1",
+        "case_id": "main-case-17",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-17-A-terra-r2",
+        "case_id": "main-case-17",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-17-A-terra-r3",
+        "case_id": "main-case-17",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-17-B-terra-r1",
+        "case_id": "main-case-17",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-17-B-terra-r2",
+        "case_id": "main-case-17",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-17-B-terra-r3",
+        "case_id": "main-case-17",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-17-C-terra-r1",
+        "case_id": "main-case-17",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-17-C-terra-r2",
+        "case_id": "main-case-17",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-17-C-terra-r3",
+        "case_id": "main-case-17",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-17-D-terra-r1",
+        "case_id": "main-case-17",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-17-D-terra-r2",
+        "case_id": "main-case-17",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-17-D-terra-r3",
+        "case_id": "main-case-17",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-18-B-terra-r1",
+        "case_id": "main-case-18",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-18-B-terra-r2",
+        "case_id": "main-case-18",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-18-B-terra-r3",
+        "case_id": "main-case-18",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-18-C-terra-r1",
+        "case_id": "main-case-18",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-18-C-terra-r2",
+        "case_id": "main-case-18",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-18-C-terra-r3",
+        "case_id": "main-case-18",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-18-D-terra-r1",
+        "case_id": "main-case-18",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-18-D-terra-r2",
+        "case_id": "main-case-18",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-18-D-terra-r3",
+        "case_id": "main-case-18",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-18-A-terra-r1",
+        "case_id": "main-case-18",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-18-A-terra-r2",
+        "case_id": "main-case-18",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-18-A-terra-r3",
+        "case_id": "main-case-18",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-19-C-terra-r1",
+        "case_id": "main-case-19",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-19-C-terra-r2",
+        "case_id": "main-case-19",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-19-C-terra-r3",
+        "case_id": "main-case-19",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-19-D-terra-r1",
+        "case_id": "main-case-19",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-19-D-terra-r2",
+        "case_id": "main-case-19",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-19-D-terra-r3",
+        "case_id": "main-case-19",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-19-A-terra-r1",
+        "case_id": "main-case-19",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-19-A-terra-r2",
+        "case_id": "main-case-19",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-19-A-terra-r3",
+        "case_id": "main-case-19",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-19-B-terra-r1",
+        "case_id": "main-case-19",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-19-B-terra-r2",
+        "case_id": "main-case-19",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-19-B-terra-r3",
+        "case_id": "main-case-19",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-20-D-terra-r1",
+        "case_id": "main-case-20",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-20-D-terra-r2",
+        "case_id": "main-case-20",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-20-D-terra-r3",
+        "case_id": "main-case-20",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-20-A-terra-r1",
+        "case_id": "main-case-20",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-20-A-terra-r2",
+        "case_id": "main-case-20",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-20-A-terra-r3",
+        "case_id": "main-case-20",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-20-B-terra-r1",
+        "case_id": "main-case-20",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-20-B-terra-r2",
+        "case_id": "main-case-20",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-20-B-terra-r3",
+        "case_id": "main-case-20",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-20-C-terra-r1",
+        "case_id": "main-case-20",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-20-C-terra-r2",
+        "case_id": "main-case-20",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-20-C-terra-r3",
+        "case_id": "main-case-20",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-21-A-terra-r1",
+        "case_id": "main-case-21",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-21-A-terra-r2",
+        "case_id": "main-case-21",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-21-A-terra-r3",
+        "case_id": "main-case-21",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-21-B-terra-r1",
+        "case_id": "main-case-21",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-21-B-terra-r2",
+        "case_id": "main-case-21",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-21-B-terra-r3",
+        "case_id": "main-case-21",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-21-C-terra-r1",
+        "case_id": "main-case-21",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-21-C-terra-r2",
+        "case_id": "main-case-21",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-21-C-terra-r3",
+        "case_id": "main-case-21",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-21-D-terra-r1",
+        "case_id": "main-case-21",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-21-D-terra-r2",
+        "case_id": "main-case-21",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-21-D-terra-r3",
+        "case_id": "main-case-21",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-22-B-terra-r1",
+        "case_id": "main-case-22",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-22-B-terra-r2",
+        "case_id": "main-case-22",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-22-B-terra-r3",
+        "case_id": "main-case-22",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-22-C-terra-r1",
+        "case_id": "main-case-22",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-22-C-terra-r2",
+        "case_id": "main-case-22",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-22-C-terra-r3",
+        "case_id": "main-case-22",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-22-D-terra-r1",
+        "case_id": "main-case-22",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-22-D-terra-r2",
+        "case_id": "main-case-22",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-22-D-terra-r3",
+        "case_id": "main-case-22",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-22-A-terra-r1",
+        "case_id": "main-case-22",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-22-A-terra-r2",
+        "case_id": "main-case-22",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-22-A-terra-r3",
+        "case_id": "main-case-22",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-23-C-terra-r1",
+        "case_id": "main-case-23",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-23-C-terra-r2",
+        "case_id": "main-case-23",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-23-C-terra-r3",
+        "case_id": "main-case-23",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-23-D-terra-r1",
+        "case_id": "main-case-23",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-23-D-terra-r2",
+        "case_id": "main-case-23",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-23-D-terra-r3",
+        "case_id": "main-case-23",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-23-A-terra-r1",
+        "case_id": "main-case-23",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-23-A-terra-r2",
+        "case_id": "main-case-23",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-23-A-terra-r3",
+        "case_id": "main-case-23",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-23-B-terra-r1",
+        "case_id": "main-case-23",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-23-B-terra-r2",
+        "case_id": "main-case-23",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-23-B-terra-r3",
+        "case_id": "main-case-23",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-24-D-terra-r1",
+        "case_id": "main-case-24",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-24-D-terra-r2",
+        "case_id": "main-case-24",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-24-D-terra-r3",
+        "case_id": "main-case-24",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-24-A-terra-r1",
+        "case_id": "main-case-24",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-24-A-terra-r2",
+        "case_id": "main-case-24",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-24-A-terra-r3",
+        "case_id": "main-case-24",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-24-B-terra-r1",
+        "case_id": "main-case-24",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-24-B-terra-r2",
+        "case_id": "main-case-24",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-24-B-terra-r3",
+        "case_id": "main-case-24",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-24-C-terra-r1",
+        "case_id": "main-case-24",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-24-C-terra-r2",
+        "case_id": "main-case-24",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-24-C-terra-r3",
+        "case_id": "main-case-24",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-25-A-terra-r1",
+        "case_id": "main-case-25",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-25-A-terra-r2",
+        "case_id": "main-case-25",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-25-A-terra-r3",
+        "case_id": "main-case-25",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-25-B-terra-r1",
+        "case_id": "main-case-25",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-25-B-terra-r2",
+        "case_id": "main-case-25",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-25-B-terra-r3",
+        "case_id": "main-case-25",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-25-C-terra-r1",
+        "case_id": "main-case-25",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-25-C-terra-r2",
+        "case_id": "main-case-25",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-25-C-terra-r3",
+        "case_id": "main-case-25",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-25-D-terra-r1",
+        "case_id": "main-case-25",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-25-D-terra-r2",
+        "case_id": "main-case-25",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-25-D-terra-r3",
+        "case_id": "main-case-25",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-26-B-terra-r1",
+        "case_id": "main-case-26",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-26-B-terra-r2",
+        "case_id": "main-case-26",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-26-B-terra-r3",
+        "case_id": "main-case-26",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-26-C-terra-r1",
+        "case_id": "main-case-26",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-26-C-terra-r2",
+        "case_id": "main-case-26",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-26-C-terra-r3",
+        "case_id": "main-case-26",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-26-D-terra-r1",
+        "case_id": "main-case-26",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-26-D-terra-r2",
+        "case_id": "main-case-26",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-26-D-terra-r3",
+        "case_id": "main-case-26",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-26-A-terra-r1",
+        "case_id": "main-case-26",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-26-A-terra-r2",
+        "case_id": "main-case-26",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-26-A-terra-r3",
+        "case_id": "main-case-26",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-27-C-terra-r1",
+        "case_id": "main-case-27",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-27-C-terra-r2",
+        "case_id": "main-case-27",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-27-C-terra-r3",
+        "case_id": "main-case-27",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-27-D-terra-r1",
+        "case_id": "main-case-27",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-27-D-terra-r2",
+        "case_id": "main-case-27",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-27-D-terra-r3",
+        "case_id": "main-case-27",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-27-A-terra-r1",
+        "case_id": "main-case-27",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-27-A-terra-r2",
+        "case_id": "main-case-27",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-27-A-terra-r3",
+        "case_id": "main-case-27",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-27-B-terra-r1",
+        "case_id": "main-case-27",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-27-B-terra-r2",
+        "case_id": "main-case-27",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-27-B-terra-r3",
+        "case_id": "main-case-27",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-28-D-terra-r1",
+        "case_id": "main-case-28",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-28-D-terra-r2",
+        "case_id": "main-case-28",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-28-D-terra-r3",
+        "case_id": "main-case-28",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-28-A-terra-r1",
+        "case_id": "main-case-28",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-28-A-terra-r2",
+        "case_id": "main-case-28",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-28-A-terra-r3",
+        "case_id": "main-case-28",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-28-B-terra-r1",
+        "case_id": "main-case-28",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-28-B-terra-r2",
+        "case_id": "main-case-28",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-28-B-terra-r3",
+        "case_id": "main-case-28",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-28-C-terra-r1",
+        "case_id": "main-case-28",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-28-C-terra-r2",
+        "case_id": "main-case-28",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-28-C-terra-r3",
+        "case_id": "main-case-28",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-29-A-terra-r1",
+        "case_id": "main-case-29",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-29-A-terra-r2",
+        "case_id": "main-case-29",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-29-A-terra-r3",
+        "case_id": "main-case-29",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-29-B-terra-r1",
+        "case_id": "main-case-29",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-29-B-terra-r2",
+        "case_id": "main-case-29",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-29-B-terra-r3",
+        "case_id": "main-case-29",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-29-C-terra-r1",
+        "case_id": "main-case-29",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-29-C-terra-r2",
+        "case_id": "main-case-29",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-29-C-terra-r3",
+        "case_id": "main-case-29",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-29-D-terra-r1",
+        "case_id": "main-case-29",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-29-D-terra-r2",
+        "case_id": "main-case-29",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-29-D-terra-r3",
+        "case_id": "main-case-29",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-30-B-terra-r1",
+        "case_id": "main-case-30",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-30-B-terra-r2",
+        "case_id": "main-case-30",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-30-B-terra-r3",
+        "case_id": "main-case-30",
+        "condition": "B",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-30-C-terra-r1",
+        "case_id": "main-case-30",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-30-C-terra-r2",
+        "case_id": "main-case-30",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-30-C-terra-r3",
+        "case_id": "main-case-30",
+        "condition": "C",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-30-D-terra-r1",
+        "case_id": "main-case-30",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-30-D-terra-r2",
+        "case_id": "main-case-30",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-30-D-terra-r3",
+        "case_id": "main-case-30",
+        "condition": "D",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-30-A-terra-r1",
+        "case_id": "main-case-30",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-30-A-terra-r2",
+        "case_id": "main-case-30",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-30-A-terra-r3",
+        "case_id": "main-case-30",
+        "condition": "A",
+        "model": "terra",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-01-A-sol-r1",
+        "case_id": "main-case-01",
+        "condition": "A",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-01-A-sol-r2",
+        "case_id": "main-case-01",
+        "condition": "A",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-01-A-sol-r3",
+        "case_id": "main-case-01",
+        "condition": "A",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-01-B-sol-r1",
+        "case_id": "main-case-01",
+        "condition": "B",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-01-B-sol-r2",
+        "case_id": "main-case-01",
+        "condition": "B",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-01-B-sol-r3",
+        "case_id": "main-case-01",
+        "condition": "B",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-01-C-sol-r1",
+        "case_id": "main-case-01",
+        "condition": "C",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-01-C-sol-r2",
+        "case_id": "main-case-01",
+        "condition": "C",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-01-C-sol-r3",
+        "case_id": "main-case-01",
+        "condition": "C",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-01-D-sol-r1",
+        "case_id": "main-case-01",
+        "condition": "D",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-01-D-sol-r2",
+        "case_id": "main-case-01",
+        "condition": "D",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-01-D-sol-r3",
+        "case_id": "main-case-01",
+        "condition": "D",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-22-B-sol-r1",
+        "case_id": "main-case-22",
+        "condition": "B",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-22-B-sol-r2",
+        "case_id": "main-case-22",
+        "condition": "B",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-22-B-sol-r3",
+        "case_id": "main-case-22",
+        "condition": "B",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-22-C-sol-r1",
+        "case_id": "main-case-22",
+        "condition": "C",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-22-C-sol-r2",
+        "case_id": "main-case-22",
+        "condition": "C",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-22-C-sol-r3",
+        "case_id": "main-case-22",
+        "condition": "C",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-22-D-sol-r1",
+        "case_id": "main-case-22",
+        "condition": "D",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-22-D-sol-r2",
+        "case_id": "main-case-22",
+        "condition": "D",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-22-D-sol-r3",
+        "case_id": "main-case-22",
+        "condition": "D",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-22-A-sol-r1",
+        "case_id": "main-case-22",
+        "condition": "A",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-22-A-sol-r2",
+        "case_id": "main-case-22",
+        "condition": "A",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-22-A-sol-r3",
+        "case_id": "main-case-22",
+        "condition": "A",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-23-C-sol-r1",
+        "case_id": "main-case-23",
+        "condition": "C",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-23-C-sol-r2",
+        "case_id": "main-case-23",
+        "condition": "C",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-23-C-sol-r3",
+        "case_id": "main-case-23",
+        "condition": "C",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-23-D-sol-r1",
+        "case_id": "main-case-23",
+        "condition": "D",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-23-D-sol-r2",
+        "case_id": "main-case-23",
+        "condition": "D",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-23-D-sol-r3",
+        "case_id": "main-case-23",
+        "condition": "D",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-23-A-sol-r1",
+        "case_id": "main-case-23",
+        "condition": "A",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-23-A-sol-r2",
+        "case_id": "main-case-23",
+        "condition": "A",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-23-A-sol-r3",
+        "case_id": "main-case-23",
+        "condition": "A",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-23-B-sol-r1",
+        "case_id": "main-case-23",
+        "condition": "B",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-23-B-sol-r2",
+        "case_id": "main-case-23",
+        "condition": "B",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-23-B-sol-r3",
+        "case_id": "main-case-23",
+        "condition": "B",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-25-A-sol-r1",
+        "case_id": "main-case-25",
+        "condition": "A",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-25-A-sol-r2",
+        "case_id": "main-case-25",
+        "condition": "A",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-25-A-sol-r3",
+        "case_id": "main-case-25",
+        "condition": "A",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-25-B-sol-r1",
+        "case_id": "main-case-25",
+        "condition": "B",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-25-B-sol-r2",
+        "case_id": "main-case-25",
+        "condition": "B",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-25-B-sol-r3",
+        "case_id": "main-case-25",
+        "condition": "B",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-25-C-sol-r1",
+        "case_id": "main-case-25",
+        "condition": "C",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-25-C-sol-r2",
+        "case_id": "main-case-25",
+        "condition": "C",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-25-C-sol-r3",
+        "case_id": "main-case-25",
+        "condition": "C",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-25-D-sol-r1",
+        "case_id": "main-case-25",
+        "condition": "D",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-25-D-sol-r2",
+        "case_id": "main-case-25",
+        "condition": "D",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-25-D-sol-r3",
+        "case_id": "main-case-25",
+        "condition": "D",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-28-D-sol-r1",
+        "case_id": "main-case-28",
+        "condition": "D",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-28-D-sol-r2",
+        "case_id": "main-case-28",
+        "condition": "D",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-28-D-sol-r3",
+        "case_id": "main-case-28",
+        "condition": "D",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-28-A-sol-r1",
+        "case_id": "main-case-28",
+        "condition": "A",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-28-A-sol-r2",
+        "case_id": "main-case-28",
+        "condition": "A",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-28-A-sol-r3",
+        "case_id": "main-case-28",
+        "condition": "A",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-28-B-sol-r1",
+        "case_id": "main-case-28",
+        "condition": "B",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-28-B-sol-r2",
+        "case_id": "main-case-28",
+        "condition": "B",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-28-B-sol-r3",
+        "case_id": "main-case-28",
+        "condition": "B",
+        "model": "sol",
+        "repetition": 3
+      },
+      {
+        "unit_id": "main-case-28-C-sol-r1",
+        "case_id": "main-case-28",
+        "condition": "C",
+        "model": "sol",
+        "repetition": 1
+      },
+      {
+        "unit_id": "main-case-28-C-sol-r2",
+        "case_id": "main-case-28",
+        "condition": "C",
+        "model": "sol",
+        "repetition": 2
+      },
+      {
+        "unit_id": "main-case-28-C-sol-r3",
+        "case_id": "main-case-28",
+        "condition": "C",
+        "model": "sol",
+        "repetition": 3
       }
     ],
-    "seed": 20260824
+    "seed": 20260824,
+    "models": [
+      "luna",
+      "terra",
+      "sol"
+    ],
+    "units_per_case_luna_terra": 12,
+    "units_per_sol_case": 36,
+    "layout": "360 Luna, then 360 Terra, then 60 Sol"
   },
   "limits": {
     "max_raw_cost_usd_per_job": 2.5,
     "max_total_tokens_per_job": 2000000,
     "token_stop_threshold": 2000000,
     "token_stop_metric": "input_plus_output",
-    "global_canonical_token_budget": 180000000,
+    "global_canonical_token_budget": 780000000,
     "global_canonical_token_budget_frozen": false,
-    "projected_canonical_tokens": 116699505,
+    "projected_canonical_tokens": 505698185,
     "projected_canonical_tokens_max_job": 164500000,
     "jobs_parallelism": 1,
-    "max_phases_per_job": 4
+    "max_phases_per_job": 4,
+    "projected_canonical_tokens_note": "Scaled from the 180-job Luna central projection (116699505 \u00d7 780/180). Draft only."
   },
   "model_pin": {
     "label": "luna",
@@ -1703,9 +6242,32 @@
   "exclusion_rules": [
     "Harness/infrastructure failures stop the queue (protocol anomaly).",
     "Valid model failure does not stop the queue.",
-    "Pilot cases and the 12 methodological units are excluded from the 180.",
-    "Do not apply git tag main-experiment-baseline-v1.0 until experimental_sample_frozen=true."
+    "Pilot cases and the 12 methodological units are excluded from the 780.",
+    "Do not apply git tag main-experiment-baseline-v1.0 until experimental_sample_frozen=true.",
+    "Do not call Luna, Terra or Sol until freeze + Ultra + first-block GO."
   ],
   "prefreeze_validation_report": "docs/data/MAIN_SAMPLE_PREFREEZE_REPORT.json",
-  "prefreeze_validation_report_sha256": "29bd2162582eedc94c78514051855ec44585b3f9b046f4c8aaee9f9ecaf93def"
+  "prefreeze_validation_report_sha256": "29bd2162582eedc94c78514051855ec44585b3f9b046f4c8aaee9f9ecaf93def",
+  "sol_stratification": {
+    "status": "draft_pre_freeze",
+    "n": 5,
+    "case_ids": [
+      "main-case-01",
+      "main-case-22",
+      "main-case-23",
+      "main-case-25",
+      "main-case-28"
+    ],
+    "rationale": {
+      "main-case-01": "CWE-295 TLS/network stratum (urllib3)",
+      "main-case-22": "CWE-89 injection stratum (Django)",
+      "main-case-23": "CWE-444 protocol/smuggling stratum (Gunicorn)",
+      "main-case-25": "CWE-327 cryptography stratum (python-jose)",
+      "main-case-28": "CWE-20/CWE-502 deserialization stratum (PyYAML)"
+    },
+    "exclusions": {
+      "response_header_crlf": "Bottle (18) and Uvicorn (30) are mutually exclusive for Sol; neither selected."
+    },
+    "jobs": 60
+  }
 }

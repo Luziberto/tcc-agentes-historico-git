@@ -276,10 +276,10 @@ def run_main_batch(
     require_frozen: bool = True,
     dry_run: bool = False,
 ) -> list[BatchJobReport]:
-    """Run the confirmatory 180-unit queue (sequential; never auto-retry).
+    """Run the confirmatory 780-unit queue (sequential; never auto-retry).
 
-    Default: first case only (12 jobs), then ``first_case_checkpoint``.
-    After human GO, ``continue_after_first_case=True`` runs the remaining 168
+    Default: first Luna case only (12 jobs), then ``first_case_checkpoint``.
+    After human GO, ``continue_after_first_case=True`` runs the remaining 768
     without per-case approval. Valid model failure does not stop the queue.
     Draft sample (``experimental_sample_frozen=false``) cannot execute.
     """
@@ -339,15 +339,18 @@ def run_main_batch(
         ]
         if missing_first:
             raise RuntimeError(
-                "continue-after-first-case exige as 12 unidades do primeiro caso "
+                "continue-after-first-case exige as 12 unidades Luna do primeiro caso "
                 f"já concluídas; faltam {len(missing_first)}"
             )
         if from_index == 0:
             from_index = UNITS_PER_CASE
     remaining = remaining_main_queue(full_queue, from_index=from_index)
-    if not continue_after_first_case:
-        first_ids = {unit.case_id for unit in first}
-        remaining = [unit for unit in remaining if unit.case_id in first_ids]
+    if not continue_after_first_case and first:
+        remaining = [
+            unit
+            for unit in remaining
+            if unit.case_id == first[0].case_id and unit.model == first[0].model
+        ]
 
     out_dir = reports_dir or (paths.root / "artifacts" / "main-batch")
     out_dir.mkdir(parents=True, exist_ok=True)

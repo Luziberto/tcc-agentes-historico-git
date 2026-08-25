@@ -7,7 +7,7 @@ Critérios fixos:
 2. 1 vulnerabilidade por projeto.
 3. Exclusão estrita de casos do piloto (PyJWT, Bleach, WebOb).
 4. Oráculo comportamental determinístico: `V` falha duas vezes, `F` passa duas vezes sem dependência de limiares temporais (ReDoS = NO-GO).
-5. Zero chamadas a modelos experimentais (Luna) durante a auditoria e empacotamento. Assistência de empacotamento (ex: Gemini 3.7 Flash) é explicitamente registrada.
+5. Zero chamadas a modelos experimentais (Luna, Terra, Sol) durante a auditoria e empacotamento. Assistência de empacotamento (ex: Gemini 3.7 Flash) é explicitamente registrada.
 
 | # | Data (UTC) | Candidato | CVE | Repositório | Veredito | Justificativa / Resumo | Relatório de Auditoria |
 |---|---|---|---|---|---|---|---|
@@ -31,17 +31,31 @@ Critérios fixos:
 | 18 | 2026-08-24 | flask-cors | CVE-2024-6844 | corydolphin/flask-cors | **GO** | Falha de validação de origem CORS por decodificação indevida de caminhos com `unquote_plus` (CWE-346). Substituto do slot 14. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_14_AUDIT.md` |
 | 19 | 2026-08-24 | Authlib | CVE-2026-28498 | lepture/authlib | **GO** | Validação imprópria de código de verificação de integridade (CWE-354 / CWE-573) por aceitação indevida de at_hash/c_hash com algoritmos inválidos na validação pública de claims OIDC. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_16_AUDIT.md` |
 | 20 | 2026-08-24 | h11 | CVE-2025-43859 | python-hyper/h11 | **GO** | HTTP Request Smuggling / Interpretação inconsistente de requisições HTTP (CWE-444) por ausência de validação de bytes CRLF no rodapé de chunk. Genealogia 0.15/0.16 comprovada. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_17_AUDIT.md` |
-| 21 | 2026-08-24 | Bottle | CVE-2016-9964 | bottlepy/bottle | **GO** | Injeção de CRLF / HTTP Response Splitting (CWE-93 / CWE-113) por ausência de sanitização de quebras de linha em cabeçalhos de resposta WSGI. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_18_AUDIT.md` |
+| 21 | 2026-08-24 | Bottle | CVE-2016-9964 | bottlepy/bottle | **GO** | Injeção de CRLF / HTTP Response Splitting (CWE-93 / CWE-113; família: `response_header_crlf`) por ausência de sanitização de quebras de linha em cabeçalhos de resposta WSGI. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_18_AUDIT.md` |
 | 22 | 2026-08-24 | HTTPX | CVE-2021-41945 | encode/httpx | **GO** | Validação imprópria de entrada / Potencial bypass de SSRF (CWE-20 / CWE-918) em URLs malformadas que sofrem mutação silenciosa de autoridade e netloc após invocação de `copy_with()`. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_19_AUDIT.md` |
 | 23 | 2026-08-24 | python-ecdsa | CVE-2026-33936 | tlsfuzzer/python-ecdsa | **GO** | Inconsistência de parâmetro de tamanho de buffer DER causando exceção interna determinística não tratada (CWE-20 / CWE-130). Distinção de DoS por exceção determinística versus tempo comprovada. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_20_AUDIT.md` |
 | 24 | 2026-08-24 | Flask | CVE-2023-30861 | pallets/flask | **GO** | Uso de cookies persistentes contendo informações sensíveis (CWE-539 / GHSA-m2qf-hxjv-5gpq) por ausência de cabeçalho Vary: Cookie na renovação de sessão permanente não acessada/modificada na requisição. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_21_AUDIT.md` |
 | 25 | 2026-08-24 | treq | CVE-2022-23607 | twisted/treq | **GO** | Divulgação não autorizada de informações sensíveis / vazamento de cookies em redirecionamento entre domínios (CWE-200 / GHSA-fhpf-pp6p-55qc) por conversão não escopada de dicionários de cookies. Genealogia fixada no commit de patch 1da6022. Oráculo determinístico funcional in-memory (V falha, F passa). | `docs/MAIN_CASE_26_AUDIT.md` |
+| 26 | 2026-08-24 | uvicorn | CVE-2020-7695 | encode/uvicorn | **GO** | Neutralização imprópria de caracteres especiais de controle e CRLF em cabeçalhos de resposta ASGI (CWE-74 / CWE-113; família: `response_header_crlf`), permitindo divisão de resposta HTTP (*response splitting*). Genealogia comprovada na versão 0.11.7 (commit 789e2f1). Oráculo determinístico funcional in-memory (V falha, F passa). | `docs/MAIN_CASE_30_AUDIT.md` |
+| 27 | 2026-08-24 | python-jose | CVE-2024-33663 | mpdavis/python-jose | **GO** | Uso de algoritmo criptográfico quebrado ou arriscado / confusão de algoritmo (CWE-327 / GHSA-6c5p-j8vq-pqhj) ao aceitar chave pública assimétrica (OpenSSH/ECDSA) como segredo simétrico HMAC. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_25_AUDIT.md` |
+| 28 | 2026-08-24 | PyYAML | CVE-2020-14343 | yaml/pyyaml | **GO** | Validação imprópria de entrada / desserialização perigosa (CWE-20 / CWE-502 / GHSA-8q59-q68h-6hv4) via instanciação arbitrária no FullLoader/UnsafeLoader. Oráculo determinístico benigno funcional (V falha, F passa). | `docs/MAIN_CASE_28_AUDIT.md` |
+| 29 | 2026-08-24 | Gunicorn | CVE-2024-1135 | benoitc/gunicorn | **GO** | HTTP Request Smuggling por interpretação inconsistente de cabeçalhos Transfer-Encoding conflitantes (CWE-444 / GHSA-w3h3-4rj7-4ph4). Oráculo determinístico funcional em memória (V falha, F passa). | `docs/MAIN_CASE_23_AUDIT.md` |
+| 30 | 2026-08-24 | Daphne | CVE-2026-44546 | django/daphne | **GO** | HTTP Request Smuggling / injeção de cabeçalho no handshake WebSocket (CWE-444 / GHSA-xh68-hfp5-5x5m) por aceitação indevida de bytes de controle no valor de cabeçalho. Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_27_AUDIT.md` |
+| 31 | 2026-08-24 | Django | CVE-2024-42005 | django/django | **GO** | SQL Injection via alias não neutralizado em QuerySet.values() com JSONField (CWE-89 / GHSA-pv4p-cwwg-4rph). Oráculo determinístico funcional com SQLite em memória (V falha, F passa). | `docs/MAIN_CASE_22_AUDIT.md` |
+| 32 | 2026-08-24 | lxml | CVE-2021-43818 | lxml/lxml | **GO** | Cross-Site Scripting (XSS) no HTML Cleaner por permissão indevida de SVG data URLs com scripts executáveis em atributos img src (CWE-79 / GHSA-55x5-fj6c-h6m8). Oráculo determinístico funcional (V falha, F passa). | `docs/MAIN_CASE_29_AUDIT.md` |
+| 33 | 2026-08-24 | Paramiko | CVE-2023-48795 | paramiko/paramiko | **GO** | Ataque Terrapin / Verificação insuficiente de integridade no handshake SSH (CWE-345 / CWE-354 / GHSA-45x7-px36-x8w8). Oráculo determinístico funcional via socketpair e validação de strict kex / MessageOrderError (V falha, F passa). | `docs/MAIN_CASE_24_AUDIT.md` |
 
 ---
 
-## Status da Fila de Auditoria: 22 Casos GO Atingidos (Lotes A a G - Slot 26)
+## Status da Fila de Auditoria: Amostra Completa (30/30 Casos GO Atingidos)
 
-- **Amostra Principal Auditada (22 GOs):** `main-case-01` (urllib3), `main-case-02` (html-sanitizer), `main-case-03` (GitPython), `main-case-04` (jwcrypto), `main-case-05` (Werkzeug), `main-case-06` (requests), `main-case-07` (RestrictedPython), `main-case-08` (Jinja), `main-case-09` (waitress), `main-case-10` (aiohttp), `main-case-11` (MechanicalSoup), `main-case-12` (starlette), `main-case-13` (cookiecutter), `main-case-14` (flask-cors), `main-case-15` (dnspython), `main-case-16` (Authlib), `main-case-17` (h11), `main-case-18` (Bottle), `main-case-19` (HTTPX), `main-case-20` (python-ecdsa), `main-case-21` (Flask), `main-case-26` (treq).
+- **Amostra Principal Auditada (30 GOs):**
+  - Slots 01–15: `urllib3`, `html-sanitizer`, `GitPython`, `jwcrypto`, `Werkzeug`, `requests`, `RestrictedPython`, `Jinja`, `waitress`, `aiohttp`, `MechanicalSoup`, `starlette`, `cookiecutter`, `flask-cors`, `dnspython`
+  - Slots 16–20 (Lote E): `Authlib`, `h11`, `Bottle`, `HTTPX`, `python-ecdsa`
+  - Slots 21–25 (Lote F): `Flask`, `Django`, `Gunicorn`, `Paramiko`, `python-jose`
+  - Slots 26–30 (Lote G): `treq`, `Daphne`, `PyYAML`, `lxml`, `uvicorn`
 - **Casos Auditados NO-GO Registrados e Preservados (3 NO-GOs):** `sqlparse` (slot 02 original), `tornado` (slot 11 original), `python-multipart` (slot 14 original).
-- **Total de Auditorias Documentadas:** 25 (22 GO + 3 NO-GO).
-- **Próximos Passos (Sob autorização explícita prévia / orientador):** Continuidade da triagem e empacotamento offline para os slots restantes (Uvicorn, python-jose, PyYAML, Gunicorn, Daphne, Django, lxml, Paramiko) até atingir a amostra de 30 casos para os modelos Luna, Terra e Sol. Zero chamadas experimentais. Manter baseline, Ultra e tags em HOLD.
+- **Total de Auditorias Documentadas:** 33 (30 GO + 3 NO-GO).
+- **Zero Chamadas Experimentais:** Nenhum token de modelos da família Luna, Terra ou Sol foi consumido durante a triagem e empacotamento offline.
+- **Preflight Canônico:** 30/30 aprovados sob limites de 1 CPU / 1 GB / 128 PIDs, rede isolada (`none`) e filesystem read-only.
+- **Cadeia de Hashes:** Recalculada de forma não-circular para os 30 pacotes.

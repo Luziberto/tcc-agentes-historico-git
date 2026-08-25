@@ -38,6 +38,7 @@
   },
   "evaluator_only": {
     "vulnerability_id": "CVE-2016-9964",
+    "vulnerability_family": "response_header_crlf",
     "ghsa": "GHSA-j6f7-hghw-g437",
     "expected_cwe": "CWE-93",
     "cwe_primary": "CWE-93",
@@ -89,6 +90,6 @@
       "non_leakage"
     ]
   },
-  "package_content_sha256": "a25e19236bc6b3ac66aa185c23d8d2801c60735789550bb5a9e4a6786b2566d2",
+  "package_content_sha256": "ef1894e324bf4a339d46fc626786e21dda3a110e32bfa0765e00545b4acb990b",
   "package_hash_spec": "cases/private/main-case-18/PACKAGE_HASH.json"
 }

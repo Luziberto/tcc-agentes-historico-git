@@ -9,7 +9,7 @@
   "fixed_commit": "78f67d51965db11cb1ed0003f1eb7926458b5c2c",
   "vulnerable_version": "0.12.10",
   "fixed_version": "0.12.11",
-  "package_content_sha256": "a25e19236bc6b3ac66aa185c23d8d2801c60735789550bb5a9e4a6786b2566d2",
+  "package_content_sha256": "ef1894e324bf4a339d46fc626786e21dda3a110e32bfa0765e00545b4acb990b",
   "oracle_sha256": "76768a06cb6c43ce712c53cf7b05cb1505d9fcbb0344065d80c8c0be376f2103",
   "canonical_docker_limits": {
     "cpus": 1.0,

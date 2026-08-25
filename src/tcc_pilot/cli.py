@@ -370,7 +370,7 @@ def cmd_main_plan(args: argparse.Namespace, paths: ProjectPaths) -> int:
         out = paths.root / "artifacts" / "main-batch" / "dry-run-ids.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         write_json(out, {"count": len(ids), "unit_ids": ids})
-        print(f"dry-run: {len(ids)} unique unit IDs (15×4×3=180)")
+        print(f"dry-run: {len(ids)} unique unit IDs (30×4×3 Luna + 30×4×3 Terra + 5×4×3 Sol = 780)")
         for unit_id in ids:
             print(unit_id)
         print(f"Salvo em: {out.relative_to(paths.root)}")
@@ -380,9 +380,12 @@ def cmd_main_plan(args: argparse.Namespace, paths: ProjectPaths) -> int:
     if args.continue_after_first_case and from_index == 0:
         from_index = UNITS_PER_CASE
     remaining = remaining_main_queue(queue, from_index=from_index)
-    if not args.continue_after_first_case:
-        first_id = queue[0].case_id if queue else None
-        remaining = [unit for unit in remaining if unit.case_id == first_id]
+    if not args.continue_after_first_case and queue:
+        remaining = [
+            unit
+            for unit in remaining
+            if unit.case_id == queue[0].case_id and unit.model == queue[0].model
+        ]
     print(f"Main plan: baseline={raw.get('baseline_tag')}")
     print(f"Freeze: {freeze.relative_to(paths.root)}")
     print(f"Results: {raw.get('results_dir')}")
@@ -392,7 +395,7 @@ def cmd_main_plan(args: argparse.Namespace, paths: ProjectPaths) -> int:
         f"(frozen={raw.get('global_canonical_token_budget_frozen', False)})"
     )
     print(f"from_index={from_index} continue_after_first_case={args.continue_after_first_case}")
-    print(f"Queue units: {len(remaining)} (full={len(queue)}=15×4×3)")
+    print(f"Queue units: {len(remaining)} (full={len(queue)}=780)")
     print("Sequential; no auto-retry; valid model failure does not stop.")
     for unit in remaining[:12]:
         print(f"  - {unit.unit_id}")
@@ -416,11 +419,11 @@ def cmd_main_run(args: argparse.Namespace, paths: ProjectPaths) -> int:
         )
         ids_path = paths.root / "artifacts" / "main-batch" / "dry-run-ids.json"
         payload = json.loads(ids_path.read_text(encoding="utf-8")) if ids_path.is_file() else {}
-        print(f"dry-run: {payload.get('count', 0)} unique unit IDs (15×4×3=180)")
+        print(f"dry-run: {payload.get('count', 0)} unique unit IDs (780)")
         for unit_id in payload.get("unit_ids") or []:
             print(unit_id)
         print("Nenhuma chamada de IA foi feita.")
-        return 0 if payload.get("count") == 180 else 1
+        return 0 if payload.get("count") == 780 else 1
     if not args.confirm_spend:
         print("Main recusado: use --confirm-spend após revisar `tcc-pilot main-plan`.", file=sys.stderr)
         return 2
@@ -521,30 +524,30 @@ def build_parser() -> argparse.ArgumentParser:
 
     main_plan = sub.add_parser(
         "main-plan",
-        help="Mostra a fila congelada de 180 unidades (sem IA)",
+        help="Mostra a fila draft/congelada de 780 unidades (sem IA)",
     )
     main_plan.add_argument("--from-index", type=int, default=0)
     main_plan.add_argument(
         "--continue-after-first-case",
         action="store_true",
-        help="Planeja os 168 jobs restantes (após checkpoint do primeiro caso)",
+        help="Planeja os 768 jobs restantes (após checkpoint do primeiro caso)",
     )
     main_plan.add_argument(
         "--dry-run",
         action="store_true",
-        help="Emite 180 IDs únicos (15×4×3) sem Luna",
+        help="Emite 780 IDs únicos sem Luna/Terra/Sol",
     )
 
     main_run = sub.add_parser(
         "main-run",
-        help="Executa a fase principal: 12 jobs do 1º caso, ou 168 restantes após GO",
+        help="Executa a fase principal: 12 jobs Luna do 1º caso, ou 768 restantes após GO",
     )
     main_run.add_argument("--confirm-spend", action="store_true")
     main_run.add_argument("--from-index", type=int, default=0)
     main_run.add_argument(
         "--continue-after-first-case",
         action="store_true",
-        help="Após GO humano do 1º caso, segue 168 jobs sem aprovação entre casos",
+        help="Após GO humano do 1º caso, segue 768 jobs sem aprovação entre casos",
     )
     main_run.add_argument(
         "--force-rerun",
@@ -554,7 +557,7 @@ def build_parser() -> argparse.ArgumentParser:
     main_run.add_argument(
         "--dry-run",
         action="store_true",
-        help="Emite 180 IDs únicos sem gastar Luna e sem exigir freeze científico",
+        help="Emite 780 IDs únicos sem gastar modelos e sem exigir freeze científico",
     )
     return parser
 

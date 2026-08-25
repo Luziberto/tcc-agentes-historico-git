@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-30",
+  "vulnerability_id": "CVE-2020-7695",
+  "ghsa": "GHSA-f97h-2pfx-f59f",
+  "expected_cwe": "CWE-74",
+  "cwe_primary": "CWE-74",
+  "vulnerable_commit": "81f213619d05dd9eb4648271dc1df2cd8b6462d7",
+  "fixed_commit": "789e2f135f361d26adda67918fe3f7c4b6ec01b8",
+  "vulnerable_version": "0.11.6",
+  "fixed_version": "0.11.7",
+  "package_content_sha256": "0d55cc19c7d013f12914a0f120de4345a2072cbfd19e40e2d2eef4962b5b76b8",
+  "oracle_sha256": "e28af60232c6f45388b812655e5ce4b11396064ae41dc2b39446626a7832c33f",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-30:vulnerable",
+    "fixed": "tcc-pilot/main-case-30:fixed",
+    "vulnerable_image_id": "sha256:04882efb1d3760ce91c746ae3ec3db10810bb7fba9c8189b1791257d049ec145",
+    "fixed_image_id": "sha256:b9ef39306d352357b1145fc3245e7284a387e137d72da7479215d5684fbd8e78"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 -m pytest -o addopts=\"\" -p no:cov -p no:pytest_cov -p no:cacheprovider -k \"not test_supported_upgrade_request\" tests/protocols/test_http.py tests/protocols/test_utils.py tests/test_config.py tests/test_default_headers.py",
+    "v_result": "97 passed, 2 deselected",
+    "f_result": "97 passed, 2 deselected",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "81f213619d05dd9eb4648271dc1df2cd8b6462d7",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_secondary": [
+    "CWE-113"
+  ],
+  "cwe_assignment_note": "Improper Neutralization of Special Elements in Output Used by a Downstream Component (CRLF injection in ASGI response headers leading to HTTP response splitting)."
+}
