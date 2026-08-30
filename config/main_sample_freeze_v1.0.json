@@ -6271,8 +6271,8 @@
     "sample_freeze": "config/main_sample_freeze_v1.0.json",
     "results_dir": "results/main",
     "luna_variant_evidence": "config/evidence/luna_variant_v1.4.json",
-    "harness_git_commit": "abfcb3c4193f07ff14a7391f067e4705e83e9153",
-    "harness_git_dirty": true
+    "harness_git_commit": "350ea104cf2edd4bc9588f23b0240ac66f43555d",
+    "harness_git_dirty": false
   },
   "panel_cadence": {
     "before_experiment": "pool, percent, model, balance",
@@ -6329,7 +6329,7 @@
       "global_token_budget",
       "sol_stratification"
     ],
-    "harness_git_commit_at_freeze": "abfcb3c4193f07ff14a7391f067e4705e83e9153",
+    "harness_git_commit_at_freeze": "350ea104cf2edd4bc9588f23b0240ac66f43555d",
     "ultra_subscribed": true,
     "note": "Advisor GO recorded in MAIN_EXPERIMENT_PREFREEZE_ADVISOR_REPORT.md; first block = 12 Luna jobs of main-case-01."
   },
