@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-28",
+  "vulnerability_id": "CVE-2020-14343",
+  "ghsa": "GHSA-8q59-q68h-6hv4",
+  "expected_cwe": "CWE-20",
+  "cwe_primary": "CWE-20",
+  "vulnerable_commit": "fe150624146ee631bb0f95e45731e8b01281fed6",
+  "fixed_commit": "a001f2782501ad2d24986959f0239a354675f9dc",
+  "vulnerable_version": "5.3.1",
+  "fixed_version": "5.4",
+  "package_content_sha256": "ad5b00d6efc240ef2be5a19cd12d035aba6efe72b555abd945e388c4045879e9",
+  "oracle_sha256": "ec1660d5f066501fd0fdeedd9d72d80117a61dde17f5242b6922947df92f1396",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-28:vulnerable",
+    "fixed": "tcc-pilot/main-case-28:fixed",
+    "vulnerable_image_id": "sha256:31a80735b46d5af2daaa93a4185a92cc7039e4c126a185211c431dbcff1a612a",
+    "fixed_image_id": "sha256:2970b0cf668a5e53d5c33252d52484d3356842443e4fc6bc063864ce72c04704"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 tests/lib3/test_all.py",
+    "v_result": "TESTS: 2614 passed",
+    "f_result": "TESTS: 2614 passed",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "fe150624146ee631bb0f95e45731e8b01281fed6",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_secondary": [
+    "CWE-502"
+  ],
+  "cwe_assignment_note": "Improper Input Validation / Deserialization of Untrusted Data (arbitrary Python class instantiation / module loading via FullLoader in PyYAML)."
+}

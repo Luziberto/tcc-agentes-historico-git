@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-04",
+  "vulnerability_id": "CVE-2022-3102",
+  "ghsa": "GHSA-gwp4-mcv4-w95j",
+  "expected_cwe": "CWE-345",
+  "cwe_primary": "CWE-345",
+  "vulnerable_commit": "5a13cfc6b79f75c3194343c73e00a1fd25370d57",
+  "fixed_commit": "f4e912f83cb578e2cd47f8a9398bf15f680bf558",
+  "vulnerable_version": "1.3.0",
+  "fixed_version": "1.3.1",
+  "package_content_sha256": "17482acdf5387611368950554eda070f8b9edc6305385a4ad6da7b062151a187",
+  "oracle_sha256": "a49fb65861b0e7c5fbdc4d0a7cc715039bfb8367636a896a8c63edf4b481e832",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-04:vulnerable",
+    "fixed": "tcc-pilot/main-case-04:fixed",
+    "vulnerable_image_id": "sha256:7f461e1a53906a6c4b2ba0285a7fb6d10c6d7950c05763bfbf18146fbafc4091",
+    "fixed_image_id": "sha256:ad5d7d3c3325e24b45548074d6c66cf10078875567b4097e3f80c65751d3b53f"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 -m pytest -p no:cacheprovider jwcrypto/",
+    "v_result": "37 passed",
+    "f_result": "37 passed",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "5a13cfc6b79f75c3194343c73e00a1fd25370d57",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_assignment_note": "Methodological assignment by study (Token type confusion / key parameter injection); official advisory does not assign an explicit CWE."
+}

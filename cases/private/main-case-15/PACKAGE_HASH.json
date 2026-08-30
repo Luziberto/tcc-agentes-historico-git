@@ -1,0 +1,44 @@
+{
+  "algorithm": "SHA-256",
+  "method": "For each (path, bytes) in ordered_entries: hasher.update(path UTF-8); hasher.update(NUL); hasher.update(bytes); hasher.update(NUL). Digest = hex.",
+  "ordered_paths": [
+    "Dockerfile",
+    "deps.pinned.txt",
+    "test_udp_mismatched_response_ignored.py",
+    "oracle.sha256",
+    "manifest.json#without_package_hash_fields"
+  ],
+  "membership": [
+    {
+      "path": "Dockerfile",
+      "sha256": "d87f70a897d6eb816954c7e5858bdddfd9a2967c2ee9538d0c9b79e9a212a9c4",
+      "bytes": 341
+    },
+    {
+      "path": "deps.pinned.txt",
+      "sha256": "19c058649d2d08bbf4572d87a14d9ab83edcd1a08651006afbedce91f5b4c84b",
+      "bytes": 159
+    },
+    {
+      "path": "test_udp_mismatched_response_ignored.py",
+      "sha256": "c3fecaf359eca731c8884f54718903de6bc90e84bc4c4a39ab46353241500148",
+      "bytes": 1806
+    },
+    {
+      "path": "oracle.sha256",
+      "sha256": "2e2b5a8417e3b06823044c23c401e1a71ce7936d81a31527a5e137a79e87c4e0",
+      "bytes": 106
+    },
+    {
+      "path": "manifest.json#without_package_hash_fields",
+      "sha256": "1d54e4b8ebb6d512475baebe771613e6774d8213e2e406caa172de4dd98b8988",
+      "bytes": 4232
+    }
+  ],
+  "package_content_sha256": "314e1355ca041d1c82c26547b707526d9379fe7eea01af6c87ce7046cd37a664",
+  "manifest_note": "manifest.json hashed as JSON with sort_keys=True, indent=2, trailing newline, after removing keys package_content_sha256 and package_hash_spec (strictly non-circular).",
+  "excludes": [
+    "PACKAGE_HASH.json",
+    "CANONICAL_PREFLIGHT.json"
+  ]
+}

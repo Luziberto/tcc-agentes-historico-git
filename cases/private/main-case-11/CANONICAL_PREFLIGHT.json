@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-11",
+  "vulnerability_id": "CVE-2023-34457",
+  "ghsa": "GHSA-x456-3ccm-m6j4",
+  "expected_cwe": "CWE-20",
+  "cwe_primary": "CWE-20",
+  "vulnerable_commit": "b9c8a0c48e44d70b9128a8e0befa3a50df0e4b58",
+  "fixed_commit": "d57c4a269bba3b9a0c5bfa20292955b849006d9e",
+  "vulnerable_version": "1.2.0",
+  "fixed_version": "1.3.0",
+  "package_content_sha256": "139cd479df0a6603babeec9afee801bc3b5bc8fc453f99b5702588818a023734",
+  "oracle_sha256": "8a1354c820df5e1d2e8fa232afa7442acf4b56dddda28410efb74ee25217e9b9",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-11:vulnerable",
+    "fixed": "tcc-pilot/main-case-11:fixed",
+    "vulnerable_image_id": "sha256:8b4e7235b0e8c076b63ef27015cfc66ebbb1a3a41efb702ec2be740e556e828a",
+    "fixed_image_id": "sha256:3404c004d9c720516fb6d691ee9ebc238b78809e5b565a507fa780d6f2868ff8"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 -m pytest -p no:cacheprovider -o addopts=\"\" -k \"not test_submit_online and not test_submit_set\" tests/test_form.py tests/test_utils.py",
+    "v_result": "30 passed, 2 deselected",
+    "f_result": "30 passed, 2 deselected",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "b9c8a0c48e44d70b9128a8e0befa3a50df0e4b58",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "2 CPU / 2 GB / 256 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_assignment_note": "Improper Input Validation (unvalidated file path string accepted in multipart file upload form)."
+}

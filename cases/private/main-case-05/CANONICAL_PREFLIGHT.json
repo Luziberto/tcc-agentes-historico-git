@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-05",
+  "vulnerability_id": "CVE-2023-23934",
+  "ghsa": "GHSA-px8h-6qxv-m22q",
+  "expected_cwe": "CWE-20",
+  "cwe_primary": "CWE-20",
+  "vulnerable_commit": "7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5",
+  "fixed_commit": "8c2b4b82d0cade0d37e6a88e2cd2413878e8ebd4",
+  "vulnerable_version": "2.2.2",
+  "fixed_version": "2.2.3",
+  "package_content_sha256": "5dc77189598cd0eb4089647b370157420826dc05ddb2f28ebd78f40a2e0683af",
+  "oracle_sha256": "492890519c406029073a4006929451d320e45e25d56e3c990216fdbdbcf42aa6",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-05:vulnerable",
+    "fixed": "tcc-pilot/main-case-05:fixed",
+    "vulnerable_image_id": "sha256:71d87e0fa0c14da3331b51e4443194a21132e4d081f2ec4917a86847be0b9432",
+    "fixed_image_id": "sha256:4a02c9dfdf542c384a56a6401673854ee21e7d23916dd5a484c2f6dff43fa92e"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 -m pytest --noconftest -p no:cacheprovider tests/test_http.py tests/test_formparser.py tests/sansio/",
+    "v_result": "110 passed",
+    "f_result": "110 passed",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "7c7ce5cb73f3f7d3b9c09340e4f322aeb583dbc5",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_secondary": [
+    "CWE-436"
+  ],
+  "cwe_assignment_note": "Advisory and NVD classify as CWE-20 (Improper Input Validation); mechanism involves interpretation conflict in cookie parsing allowing nameless '=' cookies to overwrite prefixed cookies (__Host- and __Secure-)."
+}

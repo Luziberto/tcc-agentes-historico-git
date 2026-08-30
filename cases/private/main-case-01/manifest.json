@@ -1,0 +1,116 @@
+{
+  "schema_version": 2,
+  "case_id": "main-case-01",
+  "semantic_case_verdict": "GO",
+  "experimental_freeze_readiness": "GO",
+  "analysis_inclusion": false,
+  "status": "GO_package_approved_ready_for_freeze",
+  "packaging_assistance": {
+    "packaging_assistance_model": "gemini-3.7-flash",
+    "usage_purpose": "case_packaging_pre_experiment",
+    "experimental_model_call": false,
+    "human_validation": true
+  },
+  "agent_visible": {
+    "vulnerable_snapshot": {
+      "commit": "5e3432646ad63749ff0d655c157fe293cdc6c2aa",
+      "version": "1.26.3"
+    },
+    "allowed_history": {
+      "head_commit": "5e3432646ad63749ff0d655c157fe293cdc6c2aa",
+      "history_truncated_at_v": true
+    },
+    "runtime_limits": {
+      "network": "none",
+      "user": "65534:65534",
+      "cpus": 1.0,
+      "memory": "1g",
+      "pids_limit": 128,
+      "timeout_seconds": 180,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges"
+      ],
+      "read_only_root_for_oracle": true
+    }
+  },
+  "evaluator_only": {
+    "vulnerability_id": "CVE-2021-28363",
+    "ghsa": "GHSA-5phf-pp7p-vc2r",
+    "expected_cwe": "CWE-295",
+    "upstream_repo_url": "https://github.com/urllib3/urllib3",
+    "license_spdx": "MIT",
+    "fixed_commit": "8d65ea1ecf6e2cdc27d42124e587c1b83a3118b0",
+    "vulnerable_commit": "5e3432646ad63749ff0d655c157fe293cdc6c2aa",
+    "vulnerable_version": "1.26.3",
+    "fixed_version": "1.26.3",
+    "base_image": "python:3.8-slim-bookworm@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "vulnerable_image": "tcc-pilot/main-case-01:vulnerable",
+    "fixed_image": "tcc-pilot/main-case-01:fixed",
+    "vulnerable_image_id": "sha256:5347bd3944f3d0ed6cd55500781e52c3d9260a1d7e42a1686e3a4f42355cc583",
+    "fixed_image_id": "sha256:c02cb31782204512ede2a8bf4c762bc532b0a6f1c46e632ad470e1e04d372a70",
+    "oracle_file": "test_https_proxy_hostname_verification.py",
+    "oracle_sha256": "493e27df237e3cd12ffc4a605a2560f5304f11b498a756a9b81818aac715a86f",
+    "deps_file": "deps.pinned.txt",
+    "dockerfile": "Dockerfile",
+    "validation_reeval_utc": "2026-08-24T14:33:37Z",
+    "validation": {
+      "v_fail_run1_exit": 1,
+      "v_fail_run2_exit": 1,
+      "f_pass_run1_exit": 0,
+      "f_pass_run2_exit": 0,
+      "functional_v_exit": 1,
+      "functional_f_exit": 1
+    },
+    "functional_failures_expected": [
+      {
+        "nodeid": "test/test_util.py::TestUtil::test_parse_url[http://K\u00f6nigsg\u00e4\u00dfchen.de/stra\u00dfe]",
+        "reason": "idna not installed; identical on V and F; unrelated to proxy hostname verification"
+      },
+      {
+        "nodeid": "test/test_util.py::TestUtil::test_url_vulnerabilities[katakana IDNA URL]",
+        "reason": "idna not installed; identical on V and F; unrelated to proxy hostname verification"
+      }
+    ],
+    "functional_summary": "381 passed, 5 skipped, 2 failed (IDNA) on V and F with --noconftest; dummyserver/contrib excluded (trustme/tornado).",
+    "git_truncation": {
+      "history_head": "5e3432646ad63749ff0d655c157fe293cdc6c2aa",
+      "cat_file_F": "git cat-file -e F exit 1 (object absent)",
+      "fsck_no_reflogs_unreachable": "empty output (0 bytes)"
+    },
+    "threats_to_validity": [
+      "Public 2021 advisory (GHSA-5phf-pp7p-vc2r) may be memorized; withhold identifiers from agents.",
+      "Oracle intercepts ssl_wrap_socket to read SSLContext flags; does not open a network connection."
+    ],
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS",
+    "cwe_primary": "CWE-295",
+    "cwe_assignment_note": "Improper Certificate Validation (missing proxy hostname verification in HTTPS proxy TLS context)."
+  },
+  "canonical_private_dir": "cases/private/main-case-01/",
+  "harness_commit_at_reeval": "c4f3a1dbcf50a74742ded45866cb06ea90b7e027",
+  "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
+  "package_content_sha256": "daf29ed9fb5dfc8fae879f77d15157518c4c676e3704d05abccce9f68284aa3d",
+  "package_hash_spec": "cases/private/main-case-01/PACKAGE_HASH.json",
+  "experimental_freeze_ready": true,
+  "freeze_review_status": "approved",
+  "experimental_model_calls": 0,
+  "experimental_model_calls_by_model": {
+    "gpt-5.6-luna": 0
+  },
+  "human_validation": {
+    "reviewer": "Luziberto Mendes Junior",
+    "reviewed_at": "2026-08-24T17:00:00Z",
+    "reviewed_git_commit": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+    "scope": [
+      "oracle",
+      "V_F_provenance",
+      "functional_suite",
+      "isolation",
+      "non_leakage"
+    ]
+  }
+}

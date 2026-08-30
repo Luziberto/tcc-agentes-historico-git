@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-18",
+  "vulnerability_id": "CVE-2016-9964",
+  "ghsa": "GHSA-j6f7-hghw-g437",
+  "expected_cwe": "CWE-93",
+  "cwe_primary": "CWE-93",
+  "vulnerable_commit": "860d5867cd2c1752bfdf4734e0c00ce564dd966f",
+  "fixed_commit": "78f67d51965db11cb1ed0003f1eb7926458b5c2c",
+  "vulnerable_version": "0.12.10",
+  "fixed_version": "0.12.11",
+  "package_content_sha256": "ef1894e324bf4a339d46fc626786e21dda3a110e32bfa0765e00545b4acb990b",
+  "oracle_sha256": "76768a06cb6c43ce712c53cf7b05cb1505d9fcbb0344065d80c8c0be376f2103",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-18:vulnerable",
+    "fixed": "tcc-pilot/main-case-18:fixed",
+    "vulnerable_image_id": "sha256:6412a7c537cf56e6addc1a4ed8eb50580f771dfb467dc31953f9596d6a83b7fc",
+    "fixed_image_id": "sha256:f791052f66db6985e1d006b36dffe71564530d1074fe6348485c85ab4f4dde14"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 -m unittest test/test_router.py test/test_route.py test/test_mdict.py test/test_formsdict.py test/test_contextlocals.py test/test_auth.py test/test_plugins.py",
+    "v_result": "63 passed",
+    "f_result": "63 passed",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "860d5867cd2c1752bfdf4734e0c00ce564dd966f",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_secondary": [
+    "CWE-113"
+  ],
+  "cwe_assignment_note": "Improper Neutralization of CRLF Sequences in HTTP headers allowing HTTP response splitting."
+}

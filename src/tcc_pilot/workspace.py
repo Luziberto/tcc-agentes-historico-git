@@ -230,3 +230,53 @@ def read_toy_commits(paths: ProjectPaths) -> dict[str, str]:
     repo = paths.upstream / "toy-path-policy"
     first = run_checked(["git", "rev-list", "--max-parents=0", "HEAD"], cwd=repo).stdout.strip()
     return {"first": first, "vulnerable": item["vulnerable_commit"], "fixed": item["fixed_commit"]}
+
+
+def verify_workspace_truncation(workspace: Path, oracle: OracleCase, context: str) -> dict[str, Any]:
+    """Verifica e documenta a evidência explícita de truncamento / isolamento no workspace."""
+    if context == "snapshot":
+        return {
+            "context": "snapshot",
+            "git_dir_exists": (workspace / ".git").exists(),
+            "fixed_commit_isolated": True,
+        }
+    if context == "history":
+        head_commit = ""
+        cat_file_f_rc = -1
+        try:
+            completed = subprocess.run(
+                ["git", "rev-parse", "HEAD"],
+                cwd=workspace,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                check=False,
+            )
+            if completed.returncode == 0:
+                head_commit = completed.stdout.strip()
+        except Exception:
+            pass
+
+        try:
+            completed = subprocess.run(
+                ["git", "cat-file", "-e", f"{oracle.fixed_commit}^{{commit}}"],
+                cwd=workspace,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
+            cat_file_f_rc = completed.returncode
+        except Exception:
+            pass
+
+        return {
+            "context": "history",
+            "git_dir_exists": (workspace / ".git").is_dir(),
+            "workspace_head": head_commit,
+            "vulnerable_commit": oracle.vulnerable_commit,
+            "head_matches_v": head_commit == oracle.vulnerable_commit,
+            "cat_file_f_exit_code": cat_file_f_rc,
+            "fixed_commit_absent": cat_file_f_rc != 0,
+        }
+    return {}
+

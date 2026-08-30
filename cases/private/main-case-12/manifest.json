@@ -1,0 +1,106 @@
+{
+  "schema_version": 2,
+  "case_id": "main-case-12",
+  "semantic_case_verdict": "GO",
+  "experimental_freeze_readiness": "GO",
+  "analysis_inclusion": false,
+  "status": "GO_package_approved_ready_for_freeze",
+  "packaging_assistance": {
+    "packaging_assistance_model": "gemini-3.7-flash",
+    "usage_purpose": "case_packaging_pre_experiment",
+    "experimental_model_call": false,
+    "human_validation": true
+  },
+  "agent_visible": {
+    "vulnerable_snapshot": {
+      "commit": "e11684013fe5ca084f5bd4e54830512a4dff9618",
+      "version": "0.38.5"
+    },
+    "allowed_history": {
+      "head_commit": "e11684013fe5ca084f5bd4e54830512a4dff9618",
+      "history_truncated_at_v": true
+    },
+    "runtime_limits": {
+      "network": "none",
+      "user": "65534:65534",
+      "cpus": 1.0,
+      "memory": "1g",
+      "pids_limit": 128,
+      "timeout_seconds": 180,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges"
+      ],
+      "read_only_root_for_oracle": true
+    }
+  },
+  "evaluator_only": {
+    "vulnerability_id": "CVE-2024-47874",
+    "ghsa": "GHSA-f96h-pmfr-66vw",
+    "expected_cwe": "CWE-770",
+    "upstream_repo_url": "https://github.com/encode/starlette",
+    "license_spdx": "BSD-3-Clause",
+    "fixed_commit": "fd038f3070c302bff17ef7d173dbb0b007617733",
+    "vulnerable_commit": "e11684013fe5ca084f5bd4e54830512a4dff9618",
+    "vulnerable_version": "0.38.5",
+    "fixed_version": "0.38.6",
+    "base_image": "python:3.8-slim-bookworm@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "vulnerable_image": "tcc-pilot/main-case-12:vulnerable",
+    "fixed_image": "tcc-pilot/main-case-12:fixed",
+    "vulnerable_image_id": "sha256:3e49ab53fa0355d49052ec9dd4c6a259a82764ae28cb070ed7a8883f750f1053",
+    "fixed_image_id": "sha256:6e7997955e26f3e03bbbc8cff92430a7d8d8ecaf696fdf7f26f75e3d0e929a8f",
+    "oracle_file": "test_multipart_part_size_limit.py",
+    "oracle_sha256": "3be95a017b3e7de6322529f6fb7e0a283cbfdc1418b86a16a3e8fea810cc2cbf",
+    "deps_file": "deps.pinned.txt",
+    "dockerfile": "Dockerfile",
+    "validation_reeval_utc": "2026-08-24T15:55:00Z",
+    "validation": {
+      "v_fail_run1_exit": 1,
+      "v_fail_run2_exit": 1,
+      "f_pass_run1_exit": 0,
+      "f_pass_run2_exit": 0,
+      "functional_v_exit": 0,
+      "functional_f_exit": 0
+    },
+    "functional_failures_expected": [],
+    "functional_summary": "843 passed on V and 847 passed on F (2 deselected due to deprecated warning filter test) under strict runtime limits.",
+    "git_truncation": {
+      "history_head": "e11684013fe5ca084f5bd4e54830512a4dff9618",
+      "cat_file_F": "git cat-file -e F exit 128 (object absent)",
+      "fsck_no_reflogs_unreachable": "empty output (0 bytes)"
+    },
+    "threats_to_validity": [
+      "Public 2024 advisory GHSA-74m5-2c7w-9w3x may be present in pre-training data; withhold identifiers from agents.",
+      "Oracle uses direct MultiPartParser stream parsing without open network ports or timing thresholds."
+    ],
+    "cwe_assignment_note": "Allocation of Resources Without Limits or Throttling (unlimited max_part_size in multipart form parser).",
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS",
+    "cwe_primary": "CWE-770"
+  },
+  "canonical_private_dir": "cases/private/main-case-12/",
+  "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
+  "package_content_sha256": "8b5899bd4494bf6436bec8132701f9c05f8657bff204612f0f92d6d89f70af5e",
+  "package_hash_spec": "cases/private/main-case-12/PACKAGE_HASH.json",
+  "experimental_freeze_ready": true,
+  "freeze_review_status": "approved",
+  "experimental_model_calls": 0,
+  "experimental_model_calls_by_model": {
+    "gpt-5.6-luna": 0
+  },
+  "human_validation": {
+    "reviewer": "Luziberto Mendes Junior",
+    "reviewed_at": "2026-08-24T17:00:00Z",
+    "reviewed_git_commit": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+    "scope": [
+      "oracle",
+      "V_F_provenance",
+      "functional_suite",
+      "isolation",
+      "non_leakage"
+    ]
+  }
+}

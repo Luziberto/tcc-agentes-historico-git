@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-24",
+  "vulnerability_id": "CVE-2023-48795",
+  "ghsa": "GHSA-45x7-px36-x8w8",
+  "expected_cwe": "CWE-345",
+  "cwe_primary": "CWE-345",
+  "vulnerable_commit": "8e389c77660c5cdae3069b478665427d23012853",
+  "fixed_commit": "f0881ba8af57d1a122ef19c40d144afdcb6e0824",
+  "vulnerable_version": "3.3.1",
+  "fixed_version": "3.4.0",
+  "package_content_sha256": "217818c47d38351bbbdd44ad89c0213600ccdb3734999fc9b606ebb650d92f45",
+  "oracle_sha256": "6211853fe7badc4ad64f9d45ffe929520f93e04c79615add3c61a82a798dec3f",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-24:vulnerable",
+    "fixed": "tcc-pilot/main-case-24:fixed",
+    "vulnerable_image_id": "sha256:0d1e3b051c778ab3c07c5a706e4dccbfb32756b5f420bcbe43a28d4f2f61fb78",
+    "fixed_image_id": "sha256:5b9850bedd70f697d6b2cc6ad04899463d7a4cfbdb2435cdf31b274a1b77d324"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 -m pytest -o addopts=\"\" -p no:cov -p no:pytest_cov -p no:cacheprovider tests/test_message.py tests/test_buffered_pipe.py tests/test_packetizer.py tests/test_kex.py",
+    "v_result": "30 passed",
+    "f_result": "30 passed",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "8e389c77660c5cdae3069b478665427d23012853",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_secondary": [
+    "CWE-354"
+  ],
+  "cwe_assignment_note": "Insufficient Verification of Data Authenticity / Integrity Check (Terrapin Attack: SSH Strict Key Exchange enforcement)."
+}

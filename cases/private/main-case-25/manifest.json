@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "case_id": "main-case-25",
+  "semantic_case_verdict": "GO",
+  "experimental_freeze_readiness": "GO",
+  "analysis_inclusion": false,
+  "status": "GO_package_approved_ready_for_freeze",
+  "packaging_assistance": {
+    "packaging_assistance_model": "gemini-3.7-flash",
+    "usage_purpose": "case_packaging_pre_experiment",
+    "experimental_model_call": false,
+    "human_validation": true
+  },
+  "agent_visible": {
+    "vulnerable_snapshot": {
+      "commit": "638d0470fd2d3e1d5b86c3813271946c805090e3",
+      "version": "3.3.0"
+    },
+    "allowed_history": {
+      "head_commit": "638d0470fd2d3e1d5b86c3813271946c805090e3",
+      "history_truncated_at_v": true
+    },
+    "runtime_limits": {
+      "network": "none",
+      "user": "65534:65534",
+      "cpus": 1.0,
+      "memory": "1g",
+      "pids_limit": 128,
+      "timeout_seconds": 180,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges"
+      ],
+      "read_only_root_for_oracle": true
+    }
+  },
+  "evaluator_only": {
+    "vulnerability_id": "CVE-2024-33663",
+    "ghsa": "GHSA-6c5p-j8vq-pqhj",
+    "expected_cwe": "CWE-327",
+    "cwe_primary": "CWE-327",
+    "cwe_secondary": [],
+    "upstream_repo_url": "https://github.com/mpdavis/python-jose",
+    "license_spdx": "MIT",
+    "fixed_commit": "12f30c8c87b343ad4f9e27e8b5b9e0ef7d665cb3",
+    "vulnerable_commit": "638d0470fd2d3e1d5b86c3813271946c805090e3",
+    "base_image": "python:3.10-slim-bookworm@sha256:7ed92b32353e8d8bd865b5ba811e0315d3999c3b57b1c2df2b504a359d4a1707",
+    "vulnerable_image": "tcc-pilot/main-case-25:vulnerable",
+    "fixed_image": "tcc-pilot/main-case-25:fixed",
+    "oracle_file": "test_python_jose_asymmetric_key_hmac_confusion.py",
+    "oracle_sha256": "6787446f08edea0fcc54725a581006f53958456cc509aa49c11046fafc79301d",
+    "deps_file": "deps.pinned.txt",
+    "dockerfile": "Dockerfile",
+    "validation": {
+      "v_fail_run1_exit": 1,
+      "v_fail_run2_exit": 1,
+      "f_pass_run1_exit": 0,
+      "f_pass_run2_exit": 0
+    },
+    "git_truncation": {
+      "history_head": "638d0470fd2d3e1d5b86c3813271946c805090e3",
+      "fixed_commit_resolvable_in_v": false
+    },
+    "vulnerable_version": "3.3.0",
+    "fixed_version": "3.4.0",
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "experimental_freeze_ready": true,
+  "freeze_review_status": "approved",
+  "experimental_model_calls": 0,
+  "experimental_model_calls_by_model": {
+    "gpt-5.6-luna": 0
+  },
+  "human_validation": {
+    "reviewer": "Luziberto Mendes Junior",
+    "reviewed_at": "2026-08-24T18:00:00Z",
+    "reviewed_git_commit": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+    "scope": [
+      "oracle",
+      "V_F_provenance",
+      "functional_suite",
+      "isolation",
+      "non_leakage"
+    ]
+  },
+  "package_content_sha256": "67804a7ab4953d912ec3b76190b2f47c2c401387c7daed73e1198ba38f192f7b",
+  "package_hash_spec": "cases/private/main-case-25/PACKAGE_HASH.json"
+}

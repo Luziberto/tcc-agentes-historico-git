@@ -1,0 +1,44 @@
+{
+  "algorithm": "SHA-256",
+  "method": "For each (path, bytes) in ordered_entries: hasher.update(path UTF-8); hasher.update(NUL); hasher.update(bytes); hasher.update(NUL). Digest = hex.",
+  "ordered_paths": [
+    "Dockerfile",
+    "deps.pinned.txt",
+    "test_paramiko_terrapin_strict_kex_negotiation.py",
+    "oracle.sha256",
+    "manifest.json#without_package_hash_fields"
+  ],
+  "membership": [
+    {
+      "path": "Dockerfile",
+      "sha256": "4e50f4e0aec83deb0920c8953a941b1ffece1497b24e66fb3773e91d9d8f0692",
+      "bytes": 342
+    },
+    {
+      "path": "deps.pinned.txt",
+      "sha256": "7d574373295e2f1da2e09379ffa398ef9a15537eb5ea925d44a74329fde4e6e8",
+      "bytes": 211
+    },
+    {
+      "path": "test_paramiko_terrapin_strict_kex_negotiation.py",
+      "sha256": "6211853fe7badc4ad64f9d45ffe929520f93e04c79615add3c61a82a798dec3f",
+      "bytes": 1726
+    },
+    {
+      "path": "oracle.sha256",
+      "sha256": "7a8fa9522bb4c7c28213b35e67d01a088b9aaf2d326170a3ec424e8f00e26c75",
+      "bytes": 115
+    },
+    {
+      "path": "manifest.json#without_package_hash_fields",
+      "sha256": "c5bf19a47970ebb26cf6976d5e627f311f4106028ec0b131890eef9c83aecdac",
+      "bytes": 2943
+    }
+  ],
+  "package_content_sha256": "217818c47d38351bbbdd44ad89c0213600ccdb3734999fc9b606ebb650d92f45",
+  "manifest_note": "manifest.json hashed as JSON with sort_keys=True, indent=2, trailing newline, after removing keys package_content_sha256 and package_hash_spec (strictly non-circular).",
+  "excludes": [
+    "PACKAGE_HASH.json",
+    "CANONICAL_PREFLIGHT.json"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-21",
+  "vulnerability_id": "CVE-2023-30861",
+  "ghsa": "GHSA-m2qf-hxjv-5gpq",
+  "expected_cwe": "CWE-539",
+  "cwe_primary": "CWE-539",
+  "vulnerable_commit": "9532cba45d2339e90ebf04f178b1e4f2064e7328",
+  "fixed_commit": "8705dd39c4fa563ea0fe0bf84c85da8fcc98b88d",
+  "vulnerable_version": "2.3.1",
+  "fixed_version": "2.3.2",
+  "package_content_sha256": "84aa41aaeb699bce3da96f36f81e16bae6bf16a6119119fadb3d351024ab5909",
+  "oracle_sha256": "cfc2a4beaf9ec2b97042bfbac2416d6f90fc908d2f68b5d3ceeaf2190d498c7c",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-21:vulnerable",
+    "fixed": "tcc-pilot/main-case-21:fixed",
+    "vulnerable_image_id": "sha256:b465a0d641f4c1f79b66f078fb0fe011023a516f4e988eca2989fc2951c264e0",
+    "fixed_image_id": "sha256:96b1e92967a812c0ffa14bb89826d37a982e6754db0cf7c340240feca18e00be"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 -m pytest -o addopts=\"\" -p no:cov -p no:pytest_cov -p no:cacheprovider tests/test_basic.py tests/test_converters.py tests/test_helpers.py tests/test_blueprints.py",
+    "v_result": "219 passed",
+    "f_result": "220 passed",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "9532cba45d2339e90ebf04f178b1e4f2064e7328",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_assignment_note": "Use of Persistent Cookies Containing Sensitive Information (missing Vary: Cookie on permanent session refresh when session not accessed in request)."
+}

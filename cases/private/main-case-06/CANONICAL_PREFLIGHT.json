@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-06",
+  "vulnerability_id": "CVE-2023-32681",
+  "ghsa": "GHSA-j8r2-6x86-q33q",
+  "expected_cwe": "CWE-200",
+  "cwe_primary": "CWE-200",
+  "vulnerable_commit": "302225334678490ec66b3614a9dddb8a02c5f4fe",
+  "fixed_commit": "74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5",
+  "vulnerable_version": "2.30.0",
+  "fixed_version": "2.31.0",
+  "package_content_sha256": "0655edca0df0a085eece77305d8d75947635ef0592381b957670c4ffcfe2292e",
+  "oracle_sha256": "1fe17219eb2de5177ab599760e80af52dd92f1b6d8a8c22501cf1a902dd8f76f",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-06:vulnerable",
+    "fixed": "tcc-pilot/main-case-06:fixed",
+    "vulnerable_image_id": "sha256:b17f354972e3aeb5c20078170d4c944743118cf9e68c174bfe9bc54dc0cba33f",
+    "fixed_image_id": "sha256:1a84cbe207ca906fba2a524c52994e6378c946ce23555db6509a738416fb8e1a"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 -m pytest -p no:cacheprovider tests/test_structures.py tests/test_utils.py tests/test_hooks.py",
+    "v_result": "92 passed",
+    "f_result": "92 passed",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "302225334678490ec66b3614a9dddb8a02c5f4fe",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_assignment_note": "Exposure of Sensitive Information (Proxy-Authorization header forwarded on HTTPS redirect)."
+}
