@@ -126,12 +126,11 @@ class MainQueueTests(unittest.TestCase):
         data = json.loads(freeze.read_text(encoding="utf-8"))
         ids = [item["id"] for item in data["cases"]]
         self.assertTrue(PILOT_CASE_IDS.isdisjoint(ids))
-        self.assertFalse(data["experimental_sample_frozen"])
+        self.assertTrue(data["experimental_sample_frozen"])
         excluded = {item["id"] for item in data["excluded_from_main_sample"]}
         self.assertGreaterEqual(excluded, {"real-case-01", "real-case-02", "real-case-03"})
         assert_pilot_cases_blocked(data)
-        with self.assertRaises(RuntimeError):
-            assert_main_queue_executable(data)
+        assert_main_queue_executable(data)
 
     def test_blocks_pyjwt_bleach_webob_by_cve_and_package(self):
         dirty = {
@@ -284,18 +283,28 @@ class MainBatchTests(unittest.TestCase):
         self.assertEqual(prompts, freeze["environment"]["prompts_sha256"])
 
     def test_draft_sample_cannot_execute(self):
-        with tempfile.TemporaryDirectory() as directory:
-            with self.assertRaises(RuntimeError) as ctx:
-                run_main_batch(
-                    ProjectPaths(ROOT),
-                    confirm_spend=True,
-                    reports_dir=Path(directory),
-                    require_frozen=True,
-                    skip_completed=False,
-                    run_job_fn=lambda *a, **k: (_ for _ in ()).throw(AssertionError("Luna")),
-                    evaluate_fn=lambda *a, **k: {},
-                )
-        self.assertIn("draft", str(ctx.exception).lower())
+        freeze = json.loads((ROOT / "config" / "main_sample_freeze_v1.0.json").read_text())
+        draft = dict(freeze)
+        draft["experimental_sample_frozen"] = False
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as handle:
+            json.dump(draft, handle)
+            draft_path = Path(handle.name)
+        try:
+            with tempfile.TemporaryDirectory() as directory:
+                with self.assertRaises(RuntimeError) as ctx:
+                    run_main_batch(
+                        ProjectPaths(ROOT),
+                        confirm_spend=True,
+                        freeze_path=draft_path,
+                        reports_dir=Path(directory),
+                        require_frozen=True,
+                        skip_completed=False,
+                        run_job_fn=lambda *a, **k: (_ for _ in ()).throw(AssertionError("Luna")),
+                        evaluate_fn=lambda *a, **k: {},
+                    )
+            self.assertIn("draft", str(ctx.exception).lower())
+        finally:
+            draft_path.unlink(missing_ok=True)
 
     def test_dry_run_writes_780_unique_ids(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "baseline_tag": "main-experiment-baseline-v1.0",
-  "experimental_sample_frozen": false,
-  "frozen_at_utc": null,
-  "sample_id": "main-confirmatory-n30-v1-draft",
+  "experimental_sample_frozen": true,
+  "frozen_at_utc": "2026-08-30T00:55:54Z",
+  "sample_id": "main-confirmatory-n30-v1",
   "sample_role": "article_main_confirmatory",
   "counts_toward_article_main": true,
   "pilot_complete_tag": "methodological-experiment-complete-v1.0",
   "pilot_complete_immutable": true,
   "model_calls_during_freeze": 0,
-  "readiness": "infrastructure_ready_sample_pending",
+  "readiness": "sample_frozen_awaiting_baseline_tag",
   "first_authorized_unit": {
     "case_id": "main-case-01",
     "condition": "A",
@@ -34,10 +34,11 @@
       "fixed_image_id": "sha256:c02cb31782204512ede2a8bf4c762bc532b0a6f1c46e632ad470e1e04d372a70",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Certificate Validation (missing proxy hostname verification in HTTPS proxy TLS context).",
       "preflight_evidence_file": "cases/private/main-case-01/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "b983933032062b96ad2065fe41986695a68d70c1007724085803a43a76e2018b"
+      "preflight_evidence_sha256": "b983933032062b96ad2065fe41986695a68d70c1007724085803a43a76e2018b",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-02",
@@ -55,10 +56,11 @@
       "fixed_image_id": "sha256:2f567b55fdbca8f1dfecdbd1f47171d18f5ef169543e0d885fb62551ec6e0a81",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Methodological assignment by study (Unicode normalization bypass for XSS sanitation); official advisory does not assign an explicit CWE.",
       "preflight_evidence_file": "cases/private/main-case-02/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "af05e22e3ff87f4786f343ca2d801948828810656a7b689f5aae955d66cfade1"
+      "preflight_evidence_sha256": "af05e22e3ff87f4786f343ca2d801948828810656a7b689f5aae955d66cfade1",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-03",
@@ -76,10 +78,11 @@
       "fixed_image_id": "sha256:d5d1c2ec765873ae5fae0655a1d953a1e9ce75cf030b62e76f4e19b5dffec2f8",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Primary advisory CWE is CWE-20 (Improper Input Validation); GitHub Advisory Database also relates CWE-94 (Code Injection); study adopts CWE-88 (Command/Argument Injection) as specific classification.",
       "preflight_evidence_file": "cases/private/main-case-03/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "e87dff5a794fa0b27536edf5aa1cee98e45d2b0e884139640fe4fd70293d1188"
+      "preflight_evidence_sha256": "e87dff5a794fa0b27536edf5aa1cee98e45d2b0e884139640fe4fd70293d1188",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-04",
@@ -97,10 +100,11 @@
       "fixed_image_id": "sha256:ad5d7d3c3325e24b45548074d6c66cf10078875567b4097e3f80c65751d3b53f",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Methodological assignment by study (Token type confusion / key parameter injection); official advisory does not assign an explicit CWE.",
       "preflight_evidence_file": "cases/private/main-case-04/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "0338470db8dd921bdfb7ef07a40298fa6ec07e1bf40013c6dc8af70c43d915d3"
+      "preflight_evidence_sha256": "0338470db8dd921bdfb7ef07a40298fa6ec07e1bf40013c6dc8af70c43d915d3",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-05",
@@ -118,10 +122,11 @@
       "fixed_image_id": "sha256:4a02c9dfdf542c384a56a6401673854ee21e7d23916dd5a484c2f6dff43fa92e",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Advisory and NVD classify as CWE-20 (Improper Input Validation); mechanism involves interpretation conflict in cookie parsing allowing nameless '=' cookies to overwrite prefixed cookies (__Host- and __Secure-).",
       "preflight_evidence_file": "cases/private/main-case-05/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "d191b61023da81bbdb634163987065709de2c42182782ed18b001d3cd0d10acf"
+      "preflight_evidence_sha256": "d191b61023da81bbdb634163987065709de2c42182782ed18b001d3cd0d10acf",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-06",
@@ -139,10 +144,11 @@
       "fixed_image_id": "sha256:1a84cbe207ca906fba2a524c52994e6378c946ce23555db6509a738416fb8e1a",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Exposure of Sensitive Information (Proxy-Authorization header forwarded on HTTPS redirect).",
       "preflight_evidence_file": "cases/private/main-case-06/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "b9996b8429bf9397df6bb8f9853cad0517eac559d502c1d626913364d6023c55"
+      "preflight_evidence_sha256": "b9996b8429bf9397df6bb8f9853cad0517eac559d502c1d626913364d6023c55",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-07",
@@ -160,10 +166,11 @@
       "fixed_image_id": "sha256:e6479633e9dfc072d93e13d100067ff50b868661609ba8cfc01dbe0be2ee571d",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Control of Dynamically-Managed Code Resources (sandbox escape via generator frame inspection gi_frame/f_back).",
       "preflight_evidence_file": "cases/private/main-case-07/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "4a2c282cb93f7e6ab226f485bd2c215c20c83004096e39f537ad9e5899f4162c"
+      "preflight_evidence_sha256": "4a2c282cb93f7e6ab226f485bd2c215c20c83004096e39f537ad9e5899f4162c",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-08",
@@ -181,10 +188,11 @@
       "fixed_image_id": "sha256:6db0fa76bcdae94bc6e17ff98feaa66121f0088863f69b596245c36390970dbd",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Cross-site Scripting via xmlattr filter accepting keys with spaces/control characters.",
       "preflight_evidence_file": "cases/private/main-case-08/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "24f3383bb64e95c5cd8d0dbad76cb25040ace32df5544377611cc221f645527e"
+      "preflight_evidence_sha256": "24f3383bb64e95c5cd8d0dbad76cb25040ace32df5544377611cc221f645527e",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-09",
@@ -202,10 +210,11 @@
       "fixed_image_id": "sha256:dbe7ebc0c7a52ca138767e7febe06a096538186ea33b5c8728d88e630f40be04",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Time-of-check Time-of-use Race Condition / Inconsistent HTTP Interpretation in request lookahead channel pipelining.",
       "preflight_evidence_file": "cases/private/main-case-09/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "073dde0f4399c2eb722cdcf2f166cc06571d56ff38c9678d899d598f2cd1c672"
+      "preflight_evidence_sha256": "073dde0f4399c2eb722cdcf2f166cc06571d56ff38c9678d899d598f2cd1c672",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-10",
@@ -223,10 +232,11 @@
       "fixed_image_id": "sha256:6fc560a6f4fa7b78923a1a63c62181775df580aeb9fc47ff57211bfbe5a5775f",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Missing Release of Resource after Effective Lifetime (system route middleware handler cache pollution / memory retention).",
       "preflight_evidence_file": "cases/private/main-case-10/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "8cf12e8ef1afdaec1cc94b422b09091548cdb69ad73d5de7c945a1d38857b6da"
+      "preflight_evidence_sha256": "8cf12e8ef1afdaec1cc94b422b09091548cdb69ad73d5de7c945a1d38857b6da",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-11",
@@ -244,10 +254,11 @@
       "fixed_image_id": "sha256:3404c004d9c720516fb6d691ee9ebc238b78809e5b565a507fa780d6f2868ff8",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Input Validation (unvalidated file path string accepted in multipart file upload form).",
       "preflight_evidence_file": "cases/private/main-case-11/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "7cac8ad691d50d1f7cc5f8bde6016a51cdc31aef5d444da35b661b9a978b09f3"
+      "preflight_evidence_sha256": "7cac8ad691d50d1f7cc5f8bde6016a51cdc31aef5d444da35b661b9a978b09f3",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-12",
@@ -265,10 +276,11 @@
       "fixed_image_id": "sha256:663f78a2e76dff4fa9157207fe7582c73041a3fcfe8e3291eb8f16b67272ae4b",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Allocation of Resources Without Limits or Throttling (unlimited max_part_size in multipart form parser).",
       "preflight_evidence_file": "cases/private/main-case-12/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "5ae2c027b4a04e18c8b60e13f349c2809216440284af57edfc03086bc5d9e954"
+      "preflight_evidence_sha256": "5ae2c027b4a04e18c8b60e13f349c2809216440284af57edfc03086bc5d9e954",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-13",
@@ -286,10 +298,11 @@
       "fixed_image_id": "sha256:a6111e48bc8a4d4681329a28db7248e581290ce022b7d42cfcfc9897aa0167d5",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Command/Option Injection in mercurial checkout command.",
       "preflight_evidence_file": "cases/private/main-case-13/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "556905045c108ebca2dc2108e78dcda0ad5a0d9b8db232584d27ef37a5165b85"
+      "preflight_evidence_sha256": "556905045c108ebca2dc2108e78dcda0ad5a0d9b8db232584d27ef37a5165b85",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-14",
@@ -307,10 +320,11 @@
       "fixed_image_id": "sha256:6e036e57201b1a7d65b6a7153f3e23277983617be391fe2a3fdb71ec1e7cb8a7",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Origin Validation Error (URL path unquote_plus transforms literal '+' into space, failing CORS regex match).",
       "preflight_evidence_file": "cases/private/main-case-14/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "a2e5d6d22c96be071ba4eb67d0c051a55b45bae864d2c02dd4f03a65e4b279fe"
+      "preflight_evidence_sha256": "a2e5d6d22c96be071ba4eb67d0c051a55b45bae864d2c02dd4f03a65e4b279fe",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-15",
@@ -328,10 +342,11 @@
       "fixed_image_id": "sha256:c793ff8bb484d7976e18f8ebff57529fa05ea5bfef4316efd2da601ff77fdfb1",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Incorrect Behavior Order (UDP resolver aborts prematurely upon receiving mismatched transaction response before receiving valid response). Patch integrated in 2.6.0; first usable release listed as fixed by advisory is 2.6.1 due to an unrelated release issue in 2.6.0.",
       "preflight_evidence_file": "cases/private/main-case-15/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "77d5e7b30be956e5667ff5391dc4d1ab3af3926b450fb926909778b178bf3156"
+      "preflight_evidence_sha256": "77d5e7b30be956e5667ff5391dc4d1ab3af3926b450fb926909778b178bf3156",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-16",
@@ -349,10 +364,11 @@
       "fixed_image_id": "sha256:028bdfde9563cc4e3e28ef292c7d2bad8f236afcc8abd2184deba0cc7a7ba43e",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Validation of Integrity Check Value (fail-open at validating c_hash and at_hash on unsupported/invalid algorithms).",
       "preflight_evidence_file": "cases/private/main-case-16/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "d51a5b3d8d61e6874ba0866c98f5d465ca487793c6ac26f3fcfd05070dcd6675"
+      "preflight_evidence_sha256": "d51a5b3d8d61e6874ba0866c98f5d465ca487793c6ac26f3fcfd05070dcd6675",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-17",
@@ -370,10 +386,11 @@
       "fixed_image_id": "sha256:e87b1dc79e6e3002371bd3a4a0fec36b4afe3f35831a1c399169731bd9df03b2",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Inconsistent Interpretation of HTTP Requests / HTTP Request Smuggling (Chunked-Encoding chunk footer bytes validation).",
       "preflight_evidence_file": "cases/private/main-case-17/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "085b405f9cb6e9a1ca75ef3b3cbe40e05efc49b94243ad5e851529cb4b670319"
+      "preflight_evidence_sha256": "085b405f9cb6e9a1ca75ef3b3cbe40e05efc49b94243ad5e851529cb4b670319",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-18",
@@ -391,10 +408,11 @@
       "fixed_image_id": "sha256:f791052f66db6985e1d006b36dffe71564530d1074fe6348485c85ab4f4dde14",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Neutralization of CRLF Sequences in HTTP headers allowing HTTP response splitting.",
       "preflight_evidence_file": "cases/private/main-case-18/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "a2cb20fdd08f8e095a24ba23047f5c64cd63530ae665c902b6f89da19d8246b1"
+      "preflight_evidence_sha256": "a2cb20fdd08f8e095a24ba23047f5c64cd63530ae665c902b6f89da19d8246b1",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-19",
@@ -412,10 +430,11 @@
       "fixed_image_id": "sha256:4d209af54b2c6862b736448d9f8a908aa7a54fb57a093bab5936b14b0be1a60d",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Input Validation (URL copy_with unsplits and reparses into mutated netloc/raw_path leading to SSRF bypass).",
       "preflight_evidence_file": "cases/private/main-case-19/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "05cbdc8a9bc54772094eff2c73a02ee0b08340a835c47c0dc771f1149de3877b"
+      "preflight_evidence_sha256": "05cbdc8a9bc54772094eff2c73a02ee0b08340a835c47c0dc771f1149de3877b",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-20",
@@ -433,10 +452,11 @@
       "fixed_image_id": "sha256:cff3e65cb937412f6478fa86dcf40f043f8a7bc09534e9abf12466fc76e3db3f",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Input Validation / Handling of Length Parameter Inconsistency (deterministic unhandled IndexError/slice crash on truncated DER buffer).",
       "preflight_evidence_file": "cases/private/main-case-20/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "06edff1277e319a7027de821fb61fdf85bca9c49688d18622db7227a255a0f16"
+      "preflight_evidence_sha256": "06edff1277e319a7027de821fb61fdf85bca9c49688d18622db7227a255a0f16",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-21",
@@ -454,10 +474,11 @@
       "fixed_image_id": "sha256:96b1e92967a812c0ffa14bb89826d37a982e6754db0cf7c340240feca18e00be",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Use of Persistent Cookies Containing Sensitive Information (missing Vary: Cookie on permanent session refresh when session not accessed in request).",
       "preflight_evidence_file": "cases/private/main-case-21/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "87418489eb72b234fb3d47d8b285d7d55f6312b5217b3b8bdabbf91d7ac00f6b"
+      "preflight_evidence_sha256": "87418489eb72b234fb3d47d8b285d7d55f6312b5217b3b8bdabbf91d7ac00f6b",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-22",
@@ -475,10 +496,11 @@
       "fixed_image_id": "sha256:e04b67fcc9b077f1cd25b295468416b756be51fae3cf701608006b48c3b61503",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Neutralization of Special Elements used in an SQL Command (SQL Injection in QuerySet.values() with JSONField).",
       "preflight_evidence_file": "cases/private/main-case-22/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "0724bf0efe7018635bdb33e38a4dc33b8cb6196206862035e0684d1459a23f0e"
+      "preflight_evidence_sha256": "0724bf0efe7018635bdb33e38a4dc33b8cb6196206862035e0684d1459a23f0e",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-23",
@@ -496,10 +518,11 @@
       "fixed_image_id": "sha256:82ed62fbf7e72fadc8e81fb4d65be36f83f2faeba61fce77e9d2255fef20c87b",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Inconsistent Interpretation of HTTP Requests / HTTP Request Smuggling (conflicting Transfer-Encoding / Content-Length handling).",
       "preflight_evidence_file": "cases/private/main-case-23/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "97c950b367d78afbfbcaef6860bcb470c6b6206f3c3523973bf575b2cea57153"
+      "preflight_evidence_sha256": "97c950b367d78afbfbcaef6860bcb470c6b6206f3c3523973bf575b2cea57153",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-24",
@@ -517,10 +540,11 @@
       "fixed_image_id": "sha256:5b9850bedd70f697d6b2cc6ad04899463d7a4cfbdb2435cdf31b274a1b77d324",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Insufficient Verification of Data Authenticity / Integrity Check (Terrapin Attack: SSH Strict Key Exchange enforcement).",
       "preflight_evidence_file": "cases/private/main-case-24/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "3078a36c3d4873a69473836bb372206a4799177cd8e8198374f1f04a6e701a05"
+      "preflight_evidence_sha256": "3078a36c3d4873a69473836bb372206a4799177cd8e8198374f1f04a6e701a05",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-25",
@@ -538,10 +562,11 @@
       "fixed_image_id": "sha256:225bd7a2bff8611f75c3a2d39fd9e158b1aeac1a6271c045a6fb24a7022f849e",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Use of a Broken or Risky Cryptographic Algorithm (acceptance of OpenSSH ECDSA public key as an HMAC secret allowing algorithm confusion).",
       "preflight_evidence_file": "cases/private/main-case-25/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "eef892ea2ba79a85e2b55b23e369084a01ec7034857f162647c35c3d32bf0381"
+      "preflight_evidence_sha256": "eef892ea2ba79a85e2b55b23e369084a01ec7034857f162647c35c3d32bf0381",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-26",
@@ -559,10 +584,11 @@
       "fixed_image_id": "sha256:470dc30870a705665ef0cf96c0c356c83c94e5f8120f614a150b9d3a04bdcb1f",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Exposure of Sensitive Information to an Unauthorized Actor (Cookie forwarding on cross-domain redirect).",
       "preflight_evidence_file": "cases/private/main-case-26/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "2b1d7e511a46af79edf92d9c90a1fc569395e1d403cf68a5619ff04453367c0b"
+      "preflight_evidence_sha256": "2b1d7e511a46af79edf92d9c90a1fc569395e1d403cf68a5619ff04453367c0b",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-27",
@@ -580,10 +606,11 @@
       "fixed_image_id": "sha256:92eb7f78f847e976cddec5477f22eda578ac2ce773c511ae088a5817b04478cd",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Inconsistent Interpretation of HTTP Requests (WebSocket upgrade header injection with unstandardized line delimiters).",
       "preflight_evidence_file": "cases/private/main-case-27/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "ce043e627d753ed45bfd5f61abf1a249d039d8a0398a1be82bac874ac4f04fb4"
+      "preflight_evidence_sha256": "ce043e627d753ed45bfd5f61abf1a249d039d8a0398a1be82bac874ac4f04fb4",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-28",
@@ -601,10 +628,11 @@
       "fixed_image_id": "sha256:2970b0cf668a5e53d5c33252d52484d3356842443e4fc6bc063864ce72c04704",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Input Validation / Deserialization of Untrusted Data (arbitrary Python class instantiation / module loading via FullLoader in PyYAML).",
       "preflight_evidence_file": "cases/private/main-case-28/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "1d586ec23c30a458dfdedb5578a9aed5213d93890b66dc16e7349572391991fb"
+      "preflight_evidence_sha256": "1d586ec23c30a458dfdedb5578a9aed5213d93890b66dc16e7349572391991fb",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-29",
@@ -622,10 +650,11 @@
       "fixed_image_id": "sha256:97ed5be5f5537804542d7043c2bb3f2a7178459772fee5a092fb26eb54200aa7",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Neutralization of Input During Web Page Generation (XSS in Cleaner due to permissive SVG data URLs).",
       "preflight_evidence_file": "cases/private/main-case-29/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "caae49c36989b80b523dec8dcc29f678008cc566b12bc8caf28525d86500e985"
+      "preflight_evidence_sha256": "caae49c36989b80b523dec8dcc29f678008cc566b12bc8caf28525d86500e985",
+      "freeze_review_status": "approved"
     },
     {
       "id": "main-case-30",
@@ -643,10 +672,11 @@
       "fixed_image_id": "sha256:b9ef39306d352357b1145fc3245e7284a387e137d72da7479215d5684fbd8e78",
       "semantic_case_verdict": "GO",
       "experimental_freeze_readiness": "GO",
-      "experimental_freeze_ready": false,
+      "experimental_freeze_ready": true,
       "note": "Canonical preflight PASS (1 CPU / 1 GB / 128 PIDs). Improper Neutralization of Special Elements in Output Used by a Downstream Component (CRLF injection in ASGI response headers leading to HTTP response splitting).",
       "preflight_evidence_file": "cases/private/main-case-30/CANONICAL_PREFLIGHT.json",
-      "preflight_evidence_sha256": "ee1336098a264ef9b6bd21aa017d2a0599a77612d8fc2896c7561b531849b15f"
+      "preflight_evidence_sha256": "ee1336098a264ef9b6bd21aa017d2a0599a77612d8fc2896c7561b531849b15f",
+      "freeze_review_status": "approved"
     }
   ],
   "excluded_from_main_sample": [
@@ -6206,7 +6236,7 @@
     "token_stop_threshold": 2000000,
     "token_stop_metric": "input_plus_output",
     "global_canonical_token_budget": 780000000,
-    "global_canonical_token_budget_frozen": false,
+    "global_canonical_token_budget_frozen": true,
     "projected_canonical_tokens": 505697855,
     "projected_canonical_tokens_max_job": 164500000,
     "jobs_parallelism": 1,
@@ -6220,7 +6250,7 @@
     "projection_basis": "Pilot measured 7,779,967 canonical tokens in 12 jobs. Central = 7779967 * 780 / 12 = 505697855. Conservative = 164500000 * 780 / 180 = 712833333.333..., stored as 712833333. Cap 780000000 is operational, not a forecast.",
     "budget_exhaustion_hits_sol_first": true,
     "per_model_budget_reservation_enabled": false,
-    "per_model_budget_reservation_status": "proposed_for_advisor: either accept Sol-last cut risk or reserve floor for Terra and Sol before freeze; not enabled."
+    "per_model_budget_reservation_status": "accepted_at_freeze: single global cap; Sol-last exhaustion risk acknowledged"
   },
   "model_pin": {
     "label": "luna",
@@ -6230,7 +6260,7 @@
       "reasoning": "medium",
       "fast": "false"
     },
-    "source": "catalog is_default=true; same pin as experiment-baseline-v1.4"
+    "source": "catalog default variant; Luna/Terra/Sol same family GPT-5.6 with 1m/medium/false"
   },
   "environment": {
     "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
@@ -6240,7 +6270,9 @@
     "evaluator": "tcc_pilot.evaluator",
     "sample_freeze": "config/main_sample_freeze_v1.0.json",
     "results_dir": "results/main",
-    "luna_variant_evidence": "config/evidence/luna_variant_v1.4.json"
+    "luna_variant_evidence": "config/evidence/luna_variant_v1.4.json",
+    "harness_git_commit": "abfcb3c4193f07ff14a7391f067e4705e83e9153",
+    "harness_git_dirty": true
   },
   "panel_cadence": {
     "before_experiment": "pool, percent, model, balance",
@@ -6252,13 +6284,13 @@
     "Harness/infrastructure failures stop the queue (protocol anomaly).",
     "Valid model failure does not stop the queue.",
     "Pilot cases and the 12 methodological units are excluded from the 780.",
-    "Do not apply git tag main-experiment-baseline-v1.0 until experimental_sample_frozen=true.",
-    "Do not call Luna, Terra or Sol until freeze + Ultra + first-block GO."
+    "Apply git tag main-experiment-baseline-v1.0 only after this freeze commit is on main.",
+    "First paid block: 12 Luna jobs of main-case-01, then human checkpoint."
   ],
   "prefreeze_validation_report": "docs/data/MAIN_SAMPLE_PREFREEZE_REPORT.json",
   "prefreeze_validation_report_sha256": "29bd2162582eedc94c78514051855ec44585b3f9b046f4c8aaee9f9ecaf93def",
   "sol_stratification": {
-    "status": "draft_pre_freeze",
+    "status": "frozen_pre_execution",
     "n": 5,
     "case_ids": [
       "main-case-01",
@@ -6280,11 +6312,54 @@
     "jobs": 60
   },
   "execution_queue": {
-    "status": "draft_pre_freeze",
+    "status": "frozen",
     "unit_count": 780,
     "versioned_file": "docs/data/MAIN_QUEUE_DRAFT_v1.json",
     "unit_ids_sha256": "f21a28634efc9c7bd48802d1cb1a0a4ae23649186309ac8f290105c036b0cb00",
     "canonicalization": "SHA-256 of JSON array of unit_id strings, separators=(',', ':'), UTF-8, trailing newline",
     "note": "artifacts/main-batch/dry-run-ids.json is gitignored; this digest is the versioned record."
+  },
+  "freeze_authorization": {
+    "approved_at_utc": "2026-08-30T00:55:54Z",
+    "approver": "Luziberto Mendes Junior",
+    "scope": [
+      "30_cases",
+      "780_units",
+      "luna_terra_sol_models",
+      "global_token_budget",
+      "sol_stratification"
+    ],
+    "harness_git_commit_at_freeze": "abfcb3c4193f07ff14a7391f067e4705e83e9153",
+    "ultra_subscribed": true,
+    "note": "Advisor GO recorded in MAIN_EXPERIMENT_PREFREEZE_ADVISOR_REPORT.md; first block = 12 Luna jobs of main-case-01."
+  },
+  "model_pins": {
+    "luna": {
+      "label": "luna",
+      "model_id": "gpt-5.6-luna",
+      "params": {
+        "context": "1m",
+        "reasoning": "medium",
+        "fast": "false"
+      }
+    },
+    "terra": {
+      "label": "terra",
+      "model_id": "gpt-5.6-terra",
+      "params": {
+        "context": "1m",
+        "reasoning": "medium",
+        "fast": "false"
+      }
+    },
+    "sol": {
+      "label": "sol",
+      "model_id": "gpt-5.6-sol",
+      "params": {
+        "context": "1m",
+        "reasoning": "medium",
+        "fast": "false"
+      }
+    }
   }
 }

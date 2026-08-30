@@ -17,7 +17,7 @@
   "sample_freeze": "config/main_sample_freeze_v1.0.json",
   "phase": "main_confirmatory",
   "global_canonical_token_budget": 780000000,
-  "global_canonical_token_budget_frozen": false,
+  "global_canonical_token_budget_frozen": true,
   "projected_canonical_tokens": 505697855,
   "projected_canonical_tokens_max_job": 164500000,
   "first_case_checkpoint": true,
