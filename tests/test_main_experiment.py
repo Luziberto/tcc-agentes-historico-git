@@ -27,6 +27,7 @@ from tcc_pilot.main_queue import (
     first_case_units,
     latin_square_conditions,
     load_main_queue,
+    remaining_luna_after_first_case,
 )
 
 
@@ -114,6 +115,11 @@ class MainQueueTests(unittest.TestCase):
         self.assertEqual(units[12].condition, "B")
         self.assertEqual(units[LUNA_TERRA_UNIT_COUNT].model, "terra")
         self.assertEqual(units[-1].model, "sol")
+        luna_tail = remaining_luna_after_first_case(units)
+        self.assertEqual(len(luna_tail), 348)
+        self.assertTrue(all(u.model == "luna" for u in luna_tail))
+        self.assertEqual(luna_tail[0].case_id, "main-case-02")
+        self.assertEqual(luna_tail[-1].case_id, "main-case-30")
 
     def test_rejects_pilot_cases(self):
         with self.assertRaises(ValueError):

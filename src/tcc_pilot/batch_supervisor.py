@@ -266,6 +266,7 @@ def run_main_batch(
     *,
     confirm_spend: bool,
     continue_after_first_case: bool = False,
+    continue_luna_only: bool = False,
     from_index: int = 0,
     freeze_path: Path | None = None,
     experiment_config_path: Path | None = None,
@@ -279,8 +280,9 @@ def run_main_batch(
     """Run the confirmatory 780-unit queue (sequential; never auto-retry).
 
     Default: first Luna case only (12 jobs), then ``first_case_checkpoint``.
-    After human GO, ``continue_after_first_case=True`` runs the remaining 768
-    without per-case approval. Valid model failure does not stop the queue.
+    After human GO, ``continue_luna_only=True`` runs the remaining 348 Luna jobs
+    (cases 02–30). ``continue_after_first_case=True`` runs the remaining 768 jobs
+    (Luna + Terra + Sol). Valid model failure does not stop the queue.
     Draft sample (``experimental_sample_frozen=false``) cannot execute.
     """
     experiment_config_path = experiment_config_path or paths.main_experiment_config
@@ -300,6 +302,7 @@ def run_main_batch(
         dry_run_ids,
         first_case_units,
         load_main_queue,
+        remaining_luna_after_first_case,
         remaining_main_queue,
     )
 
@@ -325,7 +328,9 @@ def run_main_batch(
     )
 
     first = first_case_units(full_queue)
-    if continue_after_first_case:
+    if continue_luna_only and continue_after_first_case:
+        raise RuntimeError("use apenas um de --continue-luna-only ou --continue-after-first-case")
+    if continue_luna_only or continue_after_first_case:
         missing_first = [
             unit
             for unit in first
@@ -339,13 +344,19 @@ def run_main_batch(
         ]
         if missing_first:
             raise RuntimeError(
-                "continue-after-first-case exige as 12 unidades Luna do primeiro caso "
+                "continuação pós-checkpoint exige as 12 unidades Luna do primeiro caso "
                 f"já concluídas; faltam {len(missing_first)}"
             )
+    if continue_luna_only:
+        remaining = remaining_luna_after_first_case(full_queue)
+        from_index = UNITS_PER_CASE
+    elif continue_after_first_case:
         if from_index == 0:
             from_index = UNITS_PER_CASE
-    remaining = remaining_main_queue(full_queue, from_index=from_index)
-    if not continue_after_first_case and first:
+        remaining = remaining_main_queue(full_queue, from_index=from_index)
+    else:
+        remaining = remaining_main_queue(full_queue, from_index=from_index)
+    if not continue_after_first_case and not continue_luna_only and first:
         remaining = [
             unit
             for unit in remaining
@@ -437,14 +448,24 @@ def run_main_batch(
             _stop(gate.stop_reason or "gate_failed", unit)
             break
     else:
-        if not continue_after_first_case and len(reports) == UNITS_PER_CASE:
+        if not continue_after_first_case and not continue_luna_only and len(reports) == UNITS_PER_CASE:
             stop_reason = "first_case_checkpoint"
             write_json(
                 out_dir / "batch-complete.json",
                 {
                     "reason": "first_case_checkpoint",
                     "units": len(reports),
-                    "next": "continue_after_first_case for remaining 168 jobs",
+                    "next": "continue_luna_only for remaining 348 Luna jobs (cases 02-30)",
+                },
+            )
+        elif continue_luna_only and all(item.advanced for item in reports):
+            stop_reason = "luna_segment_completed"
+            write_json(
+                out_dir / "batch-complete.json",
+                {
+                    "reason": "luna_segment_completed",
+                    "units": len(reports),
+                    "next": "Terra segment (360 jobs) after explicit GO",
                 },
             )
         elif continue_after_first_case and all(item.advanced for item in reports):
@@ -474,6 +495,7 @@ def run_main_batch(
             "phase": "main",
             "from_index": from_index,
             "continue_after_first_case": continue_after_first_case,
+            "continue_luna_only": continue_luna_only,
             "stop_reason": stop_reason,
             "global_canonical_tokens_used": accumulated_canonical_tokens(results_root),
             "global_canonical_token_budget": global_cap,
