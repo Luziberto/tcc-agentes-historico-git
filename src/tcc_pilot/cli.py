@@ -356,6 +356,7 @@ def cmd_main_plan(args: argparse.Namespace, paths: ProjectPaths) -> int:
         UNITS_PER_CASE,
         dry_run_ids,
         load_main_queue,
+        remaining_luna_after_first_case,
         remaining_main_queue,
         sample_is_scientifically_frozen,
     )
@@ -377,10 +378,18 @@ def cmd_main_plan(args: argparse.Namespace, paths: ProjectPaths) -> int:
         print("Nenhuma chamada de IA foi feita.")
         return 0
     from_index = args.from_index
-    if args.continue_after_first_case and from_index == 0:
+    if args.continue_luna_only and args.continue_after_first_case:
+        print("ERRO: use apenas um de --continue-luna-only ou --continue-after-first-case", file=sys.stderr)
+        return 2
+    if args.continue_luna_only:
+        remaining = remaining_luna_after_first_case(queue)
         from_index = UNITS_PER_CASE
-    remaining = remaining_main_queue(queue, from_index=from_index)
-    if not args.continue_after_first_case and queue:
+    elif args.continue_after_first_case and from_index == 0:
+        from_index = UNITS_PER_CASE
+        remaining = remaining_main_queue(queue, from_index=from_index)
+    else:
+        remaining = remaining_main_queue(queue, from_index=from_index)
+    if not args.continue_after_first_case and not args.continue_luna_only and queue:
         remaining = [
             unit
             for unit in remaining
@@ -394,7 +403,10 @@ def cmd_main_plan(args: argparse.Namespace, paths: ProjectPaths) -> int:
         f"global_canonical_token_budget: {raw.get('global_canonical_token_budget')} "
         f"(frozen={raw.get('global_canonical_token_budget_frozen', False)})"
     )
-    print(f"from_index={from_index} continue_after_first_case={args.continue_after_first_case}")
+    print(
+        f"from_index={from_index} continue_after_first_case={args.continue_after_first_case} "
+        f"continue_luna_only={args.continue_luna_only}"
+    )
     print(f"Queue units: {len(remaining)} (full={len(queue)}=780)")
     print("Sequential; no auto-retry; valid model failure does not stop.")
     for unit in remaining[:12]:
@@ -431,6 +443,7 @@ def cmd_main_run(args: argparse.Namespace, paths: ProjectPaths) -> int:
         paths,
         confirm_spend=True,
         continue_after_first_case=args.continue_after_first_case,
+        continue_luna_only=args.continue_luna_only,
         from_index=args.from_index,
         skip_completed=not args.force_rerun,
         require_frozen=True,
@@ -463,7 +476,9 @@ def cmd_main_run(args: argparse.Namespace, paths: ProjectPaths) -> int:
         reason = json.loads(summary_path.read_text(encoding="utf-8")).get("stop_reason")
     print(f"Main finished with {len(reports)} job(s). stop_reason={reason}")
     if reason == "first_case_checkpoint":
-        print("STOP humano: capturar painel e só então --continue-after-first-case.")
+        print("STOP humano: capturar painel e só então --continue-luna-only (348 Luna) ou --continue-after-first-case (768).")
+    elif reason == "luna_segment_completed":
+        print("Segmento Luna completo (360/360). Próximo bloco explícito: Terra (360 jobs).")
     return 0
 
 
@@ -530,7 +545,12 @@ def build_parser() -> argparse.ArgumentParser:
     main_plan.add_argument(
         "--continue-after-first-case",
         action="store_true",
-        help="Planeja os 768 jobs restantes (após checkpoint do primeiro caso)",
+        help="Planeja os 768 jobs restantes (Luna+Terra+Sol) após checkpoint do primeiro caso",
+    )
+    main_plan.add_argument(
+        "--continue-luna-only",
+        action="store_true",
+        help="Planeja os 348 jobs Luna restantes (casos 02–30) após checkpoint do caso 01",
     )
     main_plan.add_argument(
         "--dry-run",
@@ -540,14 +560,19 @@ def build_parser() -> argparse.ArgumentParser:
 
     main_run = sub.add_parser(
         "main-run",
-        help="Executa a fase principal: 12 jobs Luna do 1º caso, ou 768 restantes após GO",
+        help="Executa a fase principal: 12 Luna do 1º caso, 348 Luna restantes, ou fila completa",
     )
     main_run.add_argument("--confirm-spend", action="store_true")
     main_run.add_argument("--from-index", type=int, default=0)
     main_run.add_argument(
         "--continue-after-first-case",
         action="store_true",
-        help="Após GO humano do 1º caso, segue 768 jobs sem aprovação entre casos",
+        help="Após GO humano do 1º caso, segue 768 jobs (Luna+Terra+Sol) sem aprovação entre casos",
+    )
+    main_run.add_argument(
+        "--continue-luna-only",
+        action="store_true",
+        help="Após GO humano do 1º caso, segue só os 348 jobs Luna dos casos 02–30",
     )
     main_run.add_argument(
         "--force-rerun",

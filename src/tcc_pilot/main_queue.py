@@ -158,6 +158,16 @@ def remaining_main_queue(
     return list(queue[from_index:])
 
 
+def remaining_luna_after_first_case(queue: list[BatchUnit]) -> list[BatchUnit]:
+    """Luna jobs for cases 02–30 after the 12-job checkpoint of case 01 (348 units)."""
+    segment = list(queue[UNITS_PER_CASE:LUNA_TERRA_UNIT_COUNT])
+    if len(segment) != LUNA_TERRA_UNIT_COUNT - UNITS_PER_CASE:
+        raise ValueError("segmento Luna pós-checkpoint incompleto")
+    if any(unit.model != "luna" for unit in segment):
+        raise ValueError("segmento Luna pós-checkpoint contém modelo diferente de luna")
+    return segment
+
+
 def first_case_units(queue: list[BatchUnit]) -> list[BatchUnit]:
     """First checkpoint: 12 Luna jobs of the first case only (not Terra/Sol)."""
     if not queue:
