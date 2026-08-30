@@ -1,0 +1,44 @@
+{
+  "algorithm": "SHA-256",
+  "method": "For each (path, bytes) in ordered_entries: hasher.update(path UTF-8); hasher.update(NUL); hasher.update(bytes); hasher.update(NUL). Digest = hex.",
+  "ordered_paths": [
+    "Dockerfile",
+    "deps.pinned.txt",
+    "test_daphne_websocket_upgrade_header_injection.py",
+    "oracle.sha256",
+    "manifest.json#without_package_hash_fields"
+  ],
+  "membership": [
+    {
+      "path": "Dockerfile",
+      "sha256": "4e50f4e0aec83deb0920c8953a941b1ffece1497b24e66fb3773e91d9d8f0692",
+      "bytes": 342
+    },
+    {
+      "path": "deps.pinned.txt",
+      "sha256": "0cdfbb6feec54740db48ecc89e0c34af59fc1f3f3d6317a90eb22ca84bc7926b",
+      "bytes": 105
+    },
+    {
+      "path": "test_daphne_websocket_upgrade_header_injection.py",
+      "sha256": "4712427f4abe791de8dc80809b6f2ea7c13cf6b21c1f2ac187fa4c554b2c5b89",
+      "bytes": 2369
+    },
+    {
+      "path": "oracle.sha256",
+      "sha256": "e11f59c6e4f4e5899e42a45e624a803c49ce732071ce3ddbafb19cc97a868e9a",
+      "bytes": 116
+    },
+    {
+      "path": "manifest.json#without_package_hash_fields",
+      "sha256": "df091f69d8f747ec21ba26f9653b70781d496bccd35bf278f4a7a1b42e8012ae",
+      "bytes": 2914
+    }
+  ],
+  "package_content_sha256": "f02a2a4ac0af1466925989f043d06cc0c82d62c97ba1c487f2be3d939725ba97",
+  "manifest_note": "manifest.json hashed as JSON with sort_keys=True, indent=2, trailing newline, after removing keys package_content_sha256 and package_hash_spec (strictly non-circular).",
+  "excludes": [
+    "PACKAGE_HASH.json",
+    "CANONICAL_PREFLIGHT.json"
+  ]
+}

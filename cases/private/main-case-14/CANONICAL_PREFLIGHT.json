@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-14",
+  "vulnerability_id": "CVE-2024-6844",
+  "ghsa": "GHSA-8vgw-p6qm-5gr7",
+  "expected_cwe": "CWE-346",
+  "cwe_primary": "CWE-346",
+  "vulnerable_commit": "e970988bea563e05e8b8f53fa7bcc134b5bf5c5f",
+  "fixed_commit": "35d875319621bd129a38b2b823abf4a2f6cda536",
+  "vulnerable_version": "4.0.0",
+  "fixed_version": "4.0.1",
+  "package_content_sha256": "9f127731d2821c75b2115ba0c163d1d4f3808fd71b744a3a40c23e04362719cb",
+  "oracle_sha256": "5fef0d39264c634b126bf2d5486612839988632b3f3422792a0fe7946b7c8493",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-14:vulnerable",
+    "fixed": "tcc-pilot/main-case-14:fixed",
+    "vulnerable_image_id": "sha256:e0b57e7ebec18b877cb70be1535492f58e1c6999b109e99eb63f336695b778a8",
+    "fixed_image_id": "sha256:6e036e57201b1a7d65b6a7153f3e23277983617be391fe2a3fdb71ec1e7cb8a7"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 -m pytest -p no:cacheprovider",
+    "v_result": "39 passed",
+    "f_result": "40 passed",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "e970988bea563e05e8b8f53fa7bcc134b5bf5c5f",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "2 CPU / 2 GB / 256 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_assignment_note": "Origin Validation Error (URL path unquote_plus transforms literal '+' into space, failing CORS regex match)."
+}

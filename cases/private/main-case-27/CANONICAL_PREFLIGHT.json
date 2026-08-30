@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-27",
+  "vulnerability_id": "CVE-2026-44546",
+  "ghsa": "GHSA-xh68-hfp5-5x5m",
+  "expected_cwe": "CWE-444",
+  "cwe_primary": "CWE-444",
+  "vulnerable_commit": "fef65a75130989bb4c6b5e7f30a6d738d5b1a9e9",
+  "fixed_commit": "2628b7b2e6a196afff58defee3d77671a28de631",
+  "vulnerable_version": "4.2.1",
+  "fixed_version": "4.2.2",
+  "package_content_sha256": "f02a2a4ac0af1466925989f043d06cc0c82d62c97ba1c487f2be3d939725ba97",
+  "oracle_sha256": "4712427f4abe791de8dc80809b6f2ea7c13cf6b21c1f2ac187fa4c554b2c5b89",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-27:vulnerable",
+    "fixed": "tcc-pilot/main-case-27:fixed",
+    "vulnerable_image_id": "sha256:ff351aadde0c535bf8c079c3902674dbeb1a8bd6b68f413100de5d2b4cea9dae",
+    "fixed_image_id": "sha256:92eb7f78f847e976cddec5477f22eda578ac2ce773c511ae088a5817b04478cd"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 -m pytest -o addopts=\"\" -p no:cov -p no:pytest_cov -p no:cacheprovider tests/test_cli.py tests/test_http_protocol.py tests/test_http_request.py tests/test_http_response.py tests/test_utils.py",
+    "v_result": "51 passed, 1 skipped",
+    "f_result": "51 passed, 1 skipped",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "fef65a75130989bb4c6b5e7f30a6d738d5b1a9e9",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_assignment_note": "Inconsistent Interpretation of HTTP Requests (WebSocket upgrade header injection with unstandardized line delimiters)."
+}

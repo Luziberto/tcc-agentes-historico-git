@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-16",
+  "vulnerability_id": "CVE-2026-28498",
+  "ghsa": "GHSA-m344-f55w-2m6j",
+  "expected_cwe": "CWE-354",
+  "cwe_primary": "CWE-354",
+  "vulnerable_commit": "1b0a1d988842bff7347c4ec0a70e45c3ba55504e",
+  "fixed_commit": "b9bb2b25bf8b7e01512d847a95c1749646eaa72b",
+  "vulnerable_version": "1.6.8",
+  "fixed_version": "1.6.9",
+  "package_content_sha256": "e2e605312bda0c6ac1119938cbf0dd9fd26b5ce0fce35b0836c89537584f7395",
+  "oracle_sha256": "0c75421996633fa8f9f0c3015e0ad7f9037bdc2eced7285039f532451507b4d5",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-16:vulnerable",
+    "fixed": "tcc-pilot/main-case-16:fixed",
+    "vulnerable_image_id": "sha256:5039c3c5014bae5416d3906b3e4fb1f45b80e431d397194fe0303f33a1d6eed0",
+    "fixed_image_id": "sha256:028bdfde9563cc4e3e28ef292c7d2bad8f236afcc8abd2184deba0cc7a7ba43e"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 -m pytest -o addopts=\"\" -p no:cov -p no:pytest_cov -p no:cacheprovider tests/core/test_oidc/ tests/core/test_oauth2/",
+    "v_result": "119 passed",
+    "f_result": "119 passed",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "1b0a1d988842bff7347c4ec0a70e45c3ba55504e",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_secondary": [
+    "CWE-573"
+  ],
+  "cwe_assignment_note": "Improper Validation of Integrity Check Value (fail-open at validating c_hash and at_hash on unsupported/invalid algorithms)."
+}

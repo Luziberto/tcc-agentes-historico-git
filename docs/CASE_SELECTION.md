@@ -8,6 +8,7 @@
 | real-case-02 | encerrado (`real-case-02-complete-v1.1`) · Bleach · 3/4 |
 | real-case-03 | encerrado (`real-case-03-complete-v1.0`) · WebOb · 0/4 |
 | Amostra metodológica | **12/12** · tag `methodological-experiment-complete-v1.0` |
-| Luna / novos casos | **STOP** — só GO de análise/orientador |
+| Amostra principal | **1/15** pacote GO (`main-case-01`) · 14 PENDING · `docs/MAIN_CASE_SHORTLIST.md` |
+| Luna / amostra principal | **STOP** até freeze + GO · `docs/MAIN_EXPERIMENT_PROTOCOL.md` |
 
 Sumário: `docs/METHODOLOGICAL_EXPERIMENT_SUMMARY.md`.

@@ -87,6 +87,10 @@ class ProjectPaths:
         return self.root / "config" / "experiment.json"
 
     @property
+    def main_experiment_config(self) -> Path:
+        return self.root / "config" / "main_experiment.json"
+
+    @property
     def models_config(self) -> Path:
         return self.root / "config" / "models.json"
 

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "seed": 20260824,
+  "generated_tests_dir": ".tcc_generated_tests",
+  "results_dir": "results/main",
+  "workspaces_dir": "workspaces",
+  "reports_word_limit": 900,
+  "max_phases_per_job": 4,
+  "max_raw_cost_usd_per_job": 2.5,
+  "max_total_tokens_per_job": 2000000,
+  "token_stop_threshold": 2000000,
+  "token_stop_threshold_note": "Same per-job soft stop as the pilot: stream usage + run.cancel(); metric=input_plus_output; 2e6; financial cap US$2.50/job. Luna pinned 1m/medium/false.",
+  "pilot_raw_cost_cap_usd": 35.0,
+  "credit_reserve_usd": 6.0,
+  "experimental_repetitions": 3,
+  "baseline_tag": "main-experiment-baseline-v1.0",
+  "sample_freeze": "config/main_sample_freeze_v1.0.json",
+  "phase": "main_confirmatory",
+  "global_canonical_token_budget": 780000000,
+  "global_canonical_token_budget_frozen": true,
+  "projected_canonical_tokens": 505697855,
+  "projected_canonical_tokens_max_job": 164500000,
+  "first_case_checkpoint": true,
+  "docker": {
+    "network": "none",
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "timeout_seconds": 180,
+    "read_only_root": true
+  },
+  "conditions": {
+    "A": {
+      "orchestration": "single",
+      "context": "snapshot"
+    },
+    "B": {
+      "orchestration": "single",
+      "context": "history"
+    },
+    "C": {
+      "orchestration": "multi",
+      "context": "snapshot"
+    },
+    "D": {
+      "orchestration": "multi",
+      "context": "history"
+    }
+  },
+  "token_stop_metric": "input_plus_output"
+}

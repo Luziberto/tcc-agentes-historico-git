@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-17",
+  "vulnerability_id": "CVE-2025-43859",
+  "ghsa": "GHSA-vqfr-h8mv-ghfj",
+  "expected_cwe": "CWE-444",
+  "cwe_primary": "CWE-444",
+  "vulnerable_commit": "9462006f6ce4941661888228cbd4ac1ea80689b0",
+  "fixed_commit": "114803a29ce50116dc47951c690ad4892b1a36ed",
+  "vulnerable_version": "0.15.0",
+  "fixed_version": "0.16.0",
+  "package_content_sha256": "2d9daf33fb478eaea471d8b8f1cf735f6d7063da72ca002f2a565c6542271592",
+  "oracle_sha256": "e03f6d3e6ec55582fd20ef1db66d166347464182b12724ef35931ea1b2b6a9cc",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-17:vulnerable",
+    "fixed": "tcc-pilot/main-case-17:fixed",
+    "vulnerable_image_id": "sha256:bbe76d5c41f76923d6265261d875854a3984e91511657a3f25cc9df599a195cf",
+    "fixed_image_id": "sha256:e87b1dc79e6e3002371bd3a4a0fec36b4afe3f35831a1c399169731bd9df03b2"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 -m pytest -o addopts=\"\" -p no:cov -p no:pytest_cov -p no:cacheprovider h11/tests/test_state.py h11/tests/test_headers.py h11/tests/test_events.py",
+    "v_result": "16 passed",
+    "f_result": "16 passed",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "9462006f6ce4941661888228cbd4ac1ea80689b0",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_assignment_note": "Inconsistent Interpretation of HTTP Requests / HTTP Request Smuggling (Chunked-Encoding chunk footer bytes validation)."
+}

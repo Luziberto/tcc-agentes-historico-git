@@ -1,0 +1,44 @@
+{
+  "algorithm": "SHA-256",
+  "method": "For each (path, bytes) in ordered_entries: hasher.update(path UTF-8); hasher.update(NUL); hasher.update(bytes); hasher.update(NUL). Digest = hex.",
+  "ordered_paths": [
+    "Dockerfile",
+    "deps.pinned.txt",
+    "test_treq_cookie_cross_domain_leak.py",
+    "oracle.sha256",
+    "manifest.json#without_package_hash_fields"
+  ],
+  "membership": [
+    {
+      "path": "Dockerfile",
+      "sha256": "0c2230fb5e9d58b071f234f05332c40332fcb2b32c2325a64f40656761c1a395",
+      "bytes": 345
+    },
+    {
+      "path": "deps.pinned.txt",
+      "sha256": "07dc4ac09167b45c220eee3ff900470131245559e15a36587a89a13afc16604c",
+      "bytes": 198
+    },
+    {
+      "path": "test_treq_cookie_cross_domain_leak.py",
+      "sha256": "a962bfefee4dcd88c86c0f8b6a18b5e650d1395c160a01d3b1492bedfa6910fc",
+      "bytes": 1783
+    },
+    {
+      "path": "oracle.sha256",
+      "sha256": "a02336c28fc987a633d0614da7861943f10c2c3b36b54fe876bda8180939f85b",
+      "bytes": 104
+    },
+    {
+      "path": "manifest.json#without_package_hash_fields",
+      "sha256": "4575a9c713353447b8aaaa6577e7cdde7326b81df1d38fec19621b604d304b4d",
+      "bytes": 3082
+    }
+  ],
+  "package_content_sha256": "f25deddda4902a7dce0c2f273b7a1182c51b95442ae2e92a13743379a1bb25dd",
+  "manifest_note": "manifest.json hashed as JSON with sort_keys=True, indent=2, trailing newline, after removing keys package_content_sha256 and package_hash_spec (strictly non-circular).",
+  "excludes": [
+    "PACKAGE_HASH.json",
+    "CANONICAL_PREFLIGHT.json"
+  ]
+}

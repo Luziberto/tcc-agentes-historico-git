@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-29",
+  "vulnerability_id": "CVE-2021-43818",
+  "ghsa": "GHSA-55x5-fj6c-h6m8",
+  "expected_cwe": "CWE-79",
+  "cwe_primary": "CWE-79",
+  "vulnerable_commit": "12fa9669007180a7bb87d990c375cf91ca5b664a",
+  "fixed_commit": "f2330237440df7e8f39c3ad1b1aa8852be3b27c0",
+  "vulnerable_version": "4.6.4",
+  "fixed_version": "4.6.5",
+  "package_content_sha256": "18abd0a610c04b336c90830b52236e7e6b58af08e91388f11a3ddb82b7a66e7d",
+  "oracle_sha256": "edbfd05d78d9be6bde149e36fa9427ef89083ce7e038ec96b9b07a728300f783",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-29:vulnerable",
+    "fixed": "tcc-pilot/main-case-29:fixed",
+    "vulnerable_image_id": "sha256:958f44c7016942ed8c07f89a2577649d7cdeff41b5cf6c7f82465fe9ef1b3264",
+    "fixed_image_id": "sha256:97ed5be5f5537804542d7043c2bb3f2a7178459772fee5a092fb26eb54200aa7"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 test.py -u \"test_(builder|elementpath|htmlpos|objectify)\"",
+    "v_result": "210 passed",
+    "f_result": "210 passed",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "12fa9669007180a7bb87d990c375cf91ca5b664a",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_assignment_note": "Improper Neutralization of Input During Web Page Generation (XSS in Cleaner due to permissive SVG data URLs)."
+}

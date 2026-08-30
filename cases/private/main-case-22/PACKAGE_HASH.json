@@ -1,0 +1,44 @@
+{
+  "algorithm": "SHA-256",
+  "method": "For each (path, bytes) in ordered_entries: hasher.update(path UTF-8); hasher.update(NUL); hasher.update(bytes); hasher.update(NUL). Digest = hex.",
+  "ordered_paths": [
+    "Dockerfile",
+    "deps.pinned.txt",
+    "test_django_json_field_values_sql_injection.py",
+    "oracle.sha256",
+    "manifest.json#without_package_hash_fields"
+  ],
+  "membership": [
+    {
+      "path": "Dockerfile",
+      "sha256": "4e50f4e0aec83deb0920c8953a941b1ffece1497b24e66fb3773e91d9d8f0692",
+      "bytes": 342
+    },
+    {
+      "path": "deps.pinned.txt",
+      "sha256": "3698d97a93cfe5ae7aa6047106056e860f4e5c6e2e8f6c5542bb78a23d022230",
+      "bytes": 58
+    },
+    {
+      "path": "test_django_json_field_values_sql_injection.py",
+      "sha256": "da79f1bd89886c1b95f45ad02987256e84d793850a6b1c6c0965835751a4505e",
+      "bytes": 1696
+    },
+    {
+      "path": "oracle.sha256",
+      "sha256": "36c95702a39db292016b8deeea8c1584d87de5ce905309aa3864dcecc5656c13",
+      "bytes": 113
+    },
+    {
+      "path": "manifest.json#without_package_hash_fields",
+      "sha256": "ea966e5b89b4813430d2e03ac28fa8cfc502fa24c39634a22b92b7896b0855bc",
+      "bytes": 2903
+    }
+  ],
+  "package_content_sha256": "b95158b209264504074d790e55538f30da41435c3ef35e33bdb26a0f48851fc7",
+  "manifest_note": "manifest.json hashed as JSON with sort_keys=True, indent=2, trailing newline, after removing keys package_content_sha256 and package_hash_spec (strictly non-circular).",
+  "excludes": [
+    "PACKAGE_HASH.json",
+    "CANONICAL_PREFLIGHT.json"
+  ]
+}

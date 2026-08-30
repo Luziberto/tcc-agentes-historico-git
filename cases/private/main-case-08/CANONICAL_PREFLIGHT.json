@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-08",
+  "vulnerability_id": "CVE-2024-22195",
+  "ghsa": "GHSA-h5c8-rqwp-cp95",
+  "expected_cwe": "CWE-79",
+  "cwe_primary": "CWE-79",
+  "vulnerable_commit": "d84a1743e4158733222105ff3b9c9d5da108868f",
+  "fixed_commit": "7dd3680e6eea0d77fde024763657aa4d884ddb23",
+  "vulnerable_version": "3.1.2",
+  "fixed_version": "3.1.3",
+  "package_content_sha256": "a5b40774a8d26a3c06534b2a0d2750c89f9c944052b7160893b13696b6b97a3e",
+  "oracle_sha256": "7ee74ebef21f2001fb4d0ec6abec1d5bd87a1ea5c5875409b5d4f100a80b0a40",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-08:vulnerable",
+    "fixed": "tcc-pilot/main-case-08:fixed",
+    "vulnerable_image_id": "sha256:0b0be5d43710b7f8c095c52c0da62f796677f5168e645a278964c01ca573a469",
+    "fixed_image_id": "sha256:6db0fa76bcdae94bc6e17ff98feaa66121f0088863f69b596245c36390970dbd"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 -m pytest -p no:cacheprovider -k \"not test_caches_template_based_on_mtime\" tests/",
+    "v_result": "248 passed, 1 deselected",
+    "f_result": "249 passed, 1 deselected",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "d84a1743e4158733222105ff3b9c9d5da108868f",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_assignment_note": "Cross-site Scripting via xmlattr filter accepting keys with spaces/control characters."
+}

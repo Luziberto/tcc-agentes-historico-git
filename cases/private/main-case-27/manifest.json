@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "case_id": "main-case-27",
+  "semantic_case_verdict": "GO",
+  "experimental_freeze_readiness": "GO",
+  "analysis_inclusion": false,
+  "status": "GO_package_approved_ready_for_freeze",
+  "packaging_assistance": {
+    "packaging_assistance_model": "gemini-3.7-flash",
+    "usage_purpose": "case_packaging_pre_experiment",
+    "experimental_model_call": false,
+    "human_validation": true
+  },
+  "agent_visible": {
+    "vulnerable_snapshot": {
+      "commit": "fef65a75130989bb4c6b5e7f30a6d738d5b1a9e9",
+      "version": "4.2.1"
+    },
+    "allowed_history": {
+      "head_commit": "fef65a75130989bb4c6b5e7f30a6d738d5b1a9e9",
+      "history_truncated_at_v": true
+    },
+    "runtime_limits": {
+      "network": "none",
+      "user": "65534:65534",
+      "cpus": 1.0,
+      "memory": "1g",
+      "pids_limit": 128,
+      "timeout_seconds": 180,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges"
+      ],
+      "read_only_root_for_oracle": true
+    }
+  },
+  "evaluator_only": {
+    "vulnerability_id": "CVE-2026-44546",
+    "ghsa": "GHSA-xh68-hfp5-5x5m",
+    "expected_cwe": "CWE-444",
+    "cwe_primary": "CWE-444",
+    "cwe_secondary": [],
+    "upstream_repo_url": "https://github.com/django/daphne",
+    "license_spdx": "BSD-3-Clause",
+    "fixed_commit": "2628b7b2e6a196afff58defee3d77671a28de631",
+    "vulnerable_commit": "fef65a75130989bb4c6b5e7f30a6d738d5b1a9e9",
+    "base_image": "python:3.10-slim-bookworm@sha256:7ed92b32353e8d8bd865b5ba811e0315d3999c3b57b1c2df2b504a359d4a1707",
+    "vulnerable_image": "tcc-pilot/main-case-27:vulnerable",
+    "fixed_image": "tcc-pilot/main-case-27:fixed",
+    "oracle_file": "test_daphne_websocket_upgrade_header_injection.py",
+    "oracle_sha256": "4712427f4abe791de8dc80809b6f2ea7c13cf6b21c1f2ac187fa4c554b2c5b89",
+    "deps_file": "deps.pinned.txt",
+    "dockerfile": "Dockerfile",
+    "validation": {
+      "v_fail_run1_exit": 1,
+      "v_fail_run2_exit": 1,
+      "f_pass_run1_exit": 0,
+      "f_pass_run2_exit": 0
+    },
+    "git_truncation": {
+      "history_head": "fef65a75130989bb4c6b5e7f30a6d738d5b1a9e9",
+      "fixed_commit_resolvable_in_v": false
+    },
+    "vulnerable_version": "4.2.1",
+    "fixed_version": "4.2.2",
+    "previous_packaging_validation_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "experimental_freeze_ready": true,
+  "freeze_review_status": "approved",
+  "experimental_model_calls": 0,
+  "experimental_model_calls_by_model": {
+    "gpt-5.6-luna": 0
+  },
+  "human_validation": {
+    "reviewer": "Luziberto Mendes Junior",
+    "reviewed_at": "2026-08-24T18:00:00Z",
+    "reviewed_git_commit": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+    "scope": [
+      "oracle",
+      "V_F_provenance",
+      "functional_suite",
+      "isolation",
+      "non_leakage"
+    ]
+  },
+  "package_content_sha256": "f02a2a4ac0af1466925989f043d06cc0c82d62c97ba1c487f2be3d939725ba97",
+  "package_hash_spec": "cases/private/main-case-27/PACKAGE_HASH.json"
+}

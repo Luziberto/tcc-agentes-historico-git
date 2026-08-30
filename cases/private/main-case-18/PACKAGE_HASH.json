@@ -1,0 +1,44 @@
+{
+  "algorithm": "SHA-256",
+  "method": "For each (path, bytes) in ordered_entries: hasher.update(path UTF-8); hasher.update(NUL); hasher.update(bytes); hasher.update(NUL). Digest = hex.",
+  "ordered_paths": [
+    "Dockerfile",
+    "deps.pinned.txt",
+    "test_bottle_crlf_header_injection.py",
+    "oracle.sha256",
+    "manifest.json#without_package_hash_fields"
+  ],
+  "membership": [
+    {
+      "path": "Dockerfile",
+      "sha256": "01c3341e07a419ecb4329e12a323996d063c138995c72db79faca24405d45ca1",
+      "bytes": 300
+    },
+    {
+      "path": "deps.pinned.txt",
+      "sha256": "ed26afcc6c0146b5bf45a19c279bbaf451d8fb6e555aebfe4c281774bc4c2502",
+      "bytes": 14
+    },
+    {
+      "path": "test_bottle_crlf_header_injection.py",
+      "sha256": "76768a06cb6c43ce712c53cf7b05cb1505d9fcbb0344065d80c8c0be376f2103",
+      "bytes": 1907
+    },
+    {
+      "path": "oracle.sha256",
+      "sha256": "93e69550b1317184dba8cc17acd2da5430b282e23a593f22c73e5b94b847b7ff",
+      "bytes": 103
+    },
+    {
+      "path": "manifest.json#without_package_hash_fields",
+      "sha256": "7dcbf83ee41881437ca9bacd602490ba14004c37b5774101d1edd6e8eb474ec2",
+      "bytes": 2969
+    }
+  ],
+  "package_content_sha256": "ef1894e324bf4a339d46fc626786e21dda3a110e32bfa0765e00545b4acb990b",
+  "manifest_note": "manifest.json hashed as JSON with sort_keys=True, indent=2, trailing newline, after removing keys package_content_sha256 and package_hash_spec (strictly non-circular).",
+  "excludes": [
+    "PACKAGE_HASH.json",
+    "CANONICAL_PREFLIGHT.json"
+  ]
+}

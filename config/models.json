@@ -15,17 +15,25 @@
     },
     {
       "label": "terra",
-      "model_id": "REPLACE_FROM_CURSOR_CATALOG",
-      "params": {},
+      "model_id": "gpt-5.6-terra",
+      "params": {
+        "context": "1m",
+        "reasoning": "medium",
+        "fast": "false"
+      },
       "enabled": false,
-      "use": "compara\u00e7\u00e3o posterior, se o or\u00e7amento permitir"
+      "use": "compara\u00e7\u00e3o confirmat\u00f3ria ap\u00f3s bloco Luna (360 jobs)"
     },
     {
       "label": "sol",
-      "model_id": "REPLACE_FROM_CURSOR_CATALOG",
-      "params": {},
+      "model_id": "gpt-5.6-sol",
+      "params": {
+        "context": "1m",
+        "reasoning": "medium",
+        "fast": "false"
+      },
       "enabled": false,
-      "use": "subamostra confirmat\u00f3ria, se o or\u00e7amento permitir"
+      "use": "subamostra estratificada confirmat\u00f3ria (60 jobs)"
     }
   ]
 }

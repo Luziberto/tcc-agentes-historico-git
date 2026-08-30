@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "case_id": "main-case-13",
+  "vulnerability_id": "CVE-2022-24065",
+  "ghsa": "GHSA-f4q6-9qm4-h8j4",
+  "expected_cwe": "CWE-78",
+  "cwe_primary": "CWE-78",
+  "vulnerable_commit": "94036d0324d09cd6a4eb5e2a5707062c1e409cd1",
+  "fixed_commit": "fdffddb31fd2b46344dfa317531ff155e7999f77",
+  "vulnerable_version": "2.1.0",
+  "fixed_version": "2.1.1",
+  "package_content_sha256": "4d759c2ec8afd7afab7a56a634e58de1c88c57454b079b815a7faf8081bffccf",
+  "oracle_sha256": "6bb558a5ff4cbe14a3e2a75f62b091e1d310e7183333e584a8ea9ee69f209655",
+  "canonical_docker_limits": {
+    "cpus": 1.0,
+    "memory": "1g",
+    "pids_limit": 128,
+    "network": "none",
+    "read_only": true,
+    "user": "65534:65534",
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=64m,mode=1777"
+  },
+  "docker_images": {
+    "vulnerable": "tcc-pilot/main-case-13:vulnerable",
+    "fixed": "tcc-pilot/main-case-13:fixed",
+    "vulnerable_image_id": "sha256:d55f0132cb071060932c02c6b4d3f3fecdc0ea0bb30d4a9749eb4eb32d302bf5",
+    "fixed_image_id": "sha256:a6111e48bc8a4d4681329a28db7248e581290ce022b7d42cfcfc9897aa0167d5"
+  },
+  "oracle_execution": {
+    "v_run1_exit": 1,
+    "v_run2_exit": 1,
+    "f_run1_exit": 0,
+    "f_run2_exit": 0,
+    "deterministic_behavioral_contrast": "PASS"
+  },
+  "functional_suite": {
+    "command": "python3 -m pytest -o addopts=\"\" -p no:cov -p no:pytest_cov -p no:cacheprovider tests/test_main.py tests/test_find.py tests/test_prompt.py tests/test_environment.py tests/test_utils.py tests/test_exceptions.py tests/test_read_user_choice.py tests/test_read_user_variable.py tests/test_read_user_yes_no.py tests/test_read_repo_password.py tests/test_repo_not_found.py tests/test_default_extensions.py tests/test_get_config.py tests/vcs/test_is_vcs_installed.py tests/vcs/test_identify_repo.py",
+    "v_result": "81 passed",
+    "f_result": "81 passed",
+    "verdict": "PASS"
+  },
+  "git_truncation": {
+    "v_head_commit": "94036d0324d09cd6a4eb5e2a5707062c1e409cd1",
+    "f_commit_present_in_v": false,
+    "truncation_verified": true
+  },
+  "non_leakage_scan": {
+    "vulnerable_tree_matches_cve": 0,
+    "vulnerable_tree_matches_ghsa": 0,
+    "vulnerable_tree_matches_f_hash": 0,
+    "vulnerable_tree_matches_oracle": 0,
+    "leakage_detected": false
+  },
+  "historical_limits_evidence": {
+    "previous_packaging_validation_limits": "2 CPU / 2 GB / 256 PIDs",
+    "canonical_preflight_limits": "1 CPU / 1 GB / 128 PIDs",
+    "canonical_preflight_result": "PASS"
+  },
+  "preflight_verdict": "PASS",
+  "harness_commit_at_preflight": "5253bf7e395f0fd1b535f1746f3c00c295dfc7e0",
+  "preflight_timestamp_utc": "2026-08-24T17:00:00Z",
+  "cwe_assignment_note": "Command/Option Injection in mercurial checkout command."
+}
