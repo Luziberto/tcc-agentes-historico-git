@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "status": "draft_pre_freeze",
-  "sample_id": "main-confirmatory-n30-v1-draft",
+  "status": "frozen",
+  "sample_id": "main-confirmatory-n30-v1",
   "unit_count": 780,
   "layout": "360 Luna, then 360 Terra, then 60 Sol",
   "sol_case_ids": [
@@ -15,7 +15,7 @@
   "unit_ids_sha256": "f21a28634efc9c7bd48802d1cb1a0a4ae23649186309ac8f290105c036b0cb00",
   "source_freeze": "config/main_sample_freeze_v1.0.json",
   "harness_git_commit_at_draft": "aab3c8cb12be00270e38ece27cd7caba12ac749b",
-  "experimental_sample_frozen": false,
+  "experimental_sample_frozen": true,
   "unit_ids": [
     "main-case-01-A-luna-r1",
     "main-case-01-A-luna-r2",
@@ -797,5 +797,7 @@
     "main-case-28-C-sol-r1",
     "main-case-28-C-sol-r2",
     "main-case-28-C-sol-r3"
-  ]
+  ],
+  "frozen_at_utc": "2026-08-30T00:55:54Z",
+  "harness_git_commit_at_freeze": "abfcb3c4193f07ff14a7391f067e4705e83e9153"
 }
