@@ -135,16 +135,18 @@ def _safe_extract_tar(data: bytes, destination: Path) -> None:
     destination.mkdir(parents=True, exist_ok=True)
     root = destination.resolve()
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as archive:
+        members = []
         for member in archive.getmembers():
             target = (destination / member.name).resolve()
             if target != root and root not in target.parents:
                 raise RuntimeError(f"Entrada insegura no archive: {member.name}")
             if member.issym() or member.islnk():
-                raise RuntimeError(f"Links não são aceitos no archive: {member.name}")
+                continue
+            members.append(member)
         if "filter" in inspect.signature(archive.extractall).parameters:
-            archive.extractall(destination, filter="data")
+            archive.extractall(destination, members=members, filter="data")
         else:
-            archive.extractall(destination)
+            archive.extractall(destination, members=members)
 
 
 def export_commit(repo: Path, commit: str, destination: Path) -> None:
