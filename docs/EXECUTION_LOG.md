@@ -605,3 +605,14 @@ Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
 - Totals: 6/12 success · 7 779 967 service tokens · case effect PyJWT/Bleach 75% vs WebOb 0%
 - Tag: `methodological-experiment-complete-v1.0`
 - **STOP:** next GO = advisor/analysis only — no new spend
+
+## main experiment — Luna segment COMPLETE (360/360)
+
+- Baseline: `main-experiment-baseline-v1.0` · freeze científico GO
+- Queue: `main-run --confirm-spend` then `--continue-luna-only` (cases 02–30)
+- Official units: **360/360** advance · **62** valid_success · **298** valid_failure · **0** protocol deviations in official set
+- Σ `service_total` (official): **260 499 352**
+- Panel CSV (30–31 Aug): 1454 Luna rows · Included · Max Mode=No · `gpt-5.6-luna-medium` · panel Total (w/ cache) 264 795 638 · **UI 4.6% / 264.8M**
+- Ops notes: Waitress oracle commit sync; aiohttp symlink extract skip; one `token_stop` re-run; 2 orphan `running` dirs ignored
+- Docs: `docs/MAIN_LUNA_SEGMENT_SUMMARY.md`, `docs/data/main_luna_units.{json,csv}`, `docs/data/main_luna_aggregates.json`
+- **STOP:** Terra (360) and Sol (60) require explicit GO — not started

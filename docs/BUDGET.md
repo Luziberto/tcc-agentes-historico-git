@@ -173,3 +173,19 @@ Pool UI: **3.3M** tokens · **0.5%** · `gpt-5.6-luna-medium`.
 | Residual estimado | **~US$ 19.74** (`20×(1−1.3/100)`) |
 | Tokens UI | **8.6M** |
 | Tag | `real-case-03-complete-v1.0` |
+
+## main experiment — Luna segment (painel 30–31/08)
+
+| Campo | Valor |
+|-------|-------|
+| Unidades oficiais | **360/360** Luna |
+| Σ `service_total` (harness, científico) | **260 499 352** |
+| Σ Total Tokens painel (com cache) | **264 795 638** (~**264,8M** UI) |
+| Linhas Luna no CSV | **1454** |
+| Status | **Included** |
+| Modelo UI | **gpt-5.6-luna-medium** |
+| Max Mode | **No** |
+| Uso atribuído a Luna no painel | **4,6%** (264,8M) |
+| Other Models (agregado UI) | **5,0%** · 266,8M (Luna 264,8M + Claude 2M) |
+| Residual USD pós-Luna | **não lido neste snapshot** (só % por modelo) |
+| Próximo bloco | Terra (360) — só com GO explícito |

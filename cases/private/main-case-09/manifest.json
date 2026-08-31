@@ -67,7 +67,7 @@
     "functional_failures_expected": [],
     "functional_summary": "660 passed on V and 661 passed on F (test_wasyncore deselected due to read-only filesystem socket creation) under strict runtime limits.",
     "git_truncation": {
-      "history_head": "8aaeb4952506aad92b84340f0f76bcaae0ec7a10",
+      "history_head": "fdd2ecfd325af2f419d91c62b2551e2c3922f686",
       "cat_file_F": "git cat-file -e F exit 128 (object absent)",
       "fsck_no_reflogs_unreachable": "empty output (0 bytes)"
     },
