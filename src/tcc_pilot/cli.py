@@ -378,10 +378,34 @@ def cmd_main_plan(args: argparse.Namespace, paths: ProjectPaths) -> int:
         print("Nenhuma chamada de IA foi feita.")
         return 0
     from_index = args.from_index
-    if args.continue_luna_only and args.continue_after_first_case:
-        print("ERRO: use apenas um de --continue-luna-only ou --continue-after-first-case", file=sys.stderr)
+    segment_flags = sum(
+        bool(flag)
+        for flag in (
+            args.continue_luna_only,
+            args.continue_terra_only,
+            args.continue_sol_only,
+            args.continue_after_first_case,
+        )
+    )
+    if segment_flags > 1:
+        print(
+            "ERRO: use apenas um de --continue-luna-only, --continue-terra-only, "
+            "--continue-sol-only ou --continue-after-first-case",
+            file=sys.stderr,
+        )
         return 2
-    if args.continue_luna_only:
+    if args.continue_terra_only:
+        from .main_queue import LUNA_TERRA_UNIT_COUNT, terra_segment
+
+        remaining = terra_segment(queue)
+        from_index = LUNA_TERRA_UNIT_COUNT
+    elif args.continue_sol_only:
+        from .main_queue import LUNA_TERRA_UNIT_COUNT, SOL_UNIT_COUNT, sol_segment
+
+        remaining = sol_segment(queue)
+        from_index = LUNA_TERRA_UNIT_COUNT * 2
+        assert len(remaining) == SOL_UNIT_COUNT
+    elif args.continue_luna_only:
         remaining = remaining_luna_after_first_case(queue)
         from_index = UNITS_PER_CASE
     elif args.continue_after_first_case and from_index == 0:
@@ -389,7 +413,13 @@ def cmd_main_plan(args: argparse.Namespace, paths: ProjectPaths) -> int:
         remaining = remaining_main_queue(queue, from_index=from_index)
     else:
         remaining = remaining_main_queue(queue, from_index=from_index)
-    if not args.continue_after_first_case and not args.continue_luna_only and queue:
+    if (
+        not args.continue_after_first_case
+        and not args.continue_luna_only
+        and not args.continue_terra_only
+        and not args.continue_sol_only
+        and queue
+    ):
         remaining = [
             unit
             for unit in remaining
@@ -405,7 +435,8 @@ def cmd_main_plan(args: argparse.Namespace, paths: ProjectPaths) -> int:
     )
     print(
         f"from_index={from_index} continue_after_first_case={args.continue_after_first_case} "
-        f"continue_luna_only={args.continue_luna_only}"
+        f"continue_luna_only={args.continue_luna_only} continue_terra_only={args.continue_terra_only} "
+        f"continue_sol_only={args.continue_sol_only}"
     )
     print(f"Queue units: {len(remaining)} (full={len(queue)}=780)")
     print("Sequential; no auto-retry; valid model failure does not stop.")
@@ -444,6 +475,8 @@ def cmd_main_run(args: argparse.Namespace, paths: ProjectPaths) -> int:
         confirm_spend=True,
         continue_after_first_case=args.continue_after_first_case,
         continue_luna_only=args.continue_luna_only,
+        continue_terra_only=args.continue_terra_only,
+        continue_sol_only=args.continue_sol_only,
         from_index=args.from_index,
         skip_completed=not args.force_rerun,
         require_frozen=True,
@@ -479,6 +512,83 @@ def cmd_main_run(args: argparse.Namespace, paths: ProjectPaths) -> int:
         print("STOP humano: capturar painel e só então --continue-luna-only (348 Luna) ou --continue-after-first-case (768).")
     elif reason == "luna_segment_completed":
         print("Segmento Luna completo (360/360). Próximo bloco explícito: Terra (360 jobs).")
+    elif reason == "terra_segment_completed":
+        print("Segmento Terra completo (360/360). Próximo bloco explícito: Sol (60 jobs) após GO.")
+    elif reason == "sol_segment_completed":
+        print("Segmento Sol original completo (60/60). Checkpoint de cota; depois sol-extension-run --block ext1.")
+    return 0
+
+
+def cmd_sol_extension_plan(args: argparse.Namespace, paths: ProjectPaths) -> int:
+    from .sol_extension import (
+        BLOCK_JOBS,
+        expand_sol_units_for_cases,
+        extension_block_case_ids,
+        load_sol_extension_config,
+        quota_allows_next_block,
+        select_extension_case_ids,
+    )
+
+    freeze = paths.root / "config" / "main_sample_freeze_v1.0.json"
+    ext_path = paths.root / "config" / "sol_extension_v1.0.json"
+    freeze_data = json.loads(freeze.read_text(encoding="utf-8"))
+    ext_config = load_sol_extension_config(ext_path)
+    selected = select_extension_case_ids(freeze_data)
+    case_ids = extension_block_case_ids(selected, args.block)
+    all_ids = [str(item["id"]) for item in freeze_data["cases"]]
+    units = expand_sol_units_for_cases(case_ids, all_case_ids_in_order=all_ids)
+    print(f"Sol extension plan: block={args.block} amendment={ext_config.get('amendment_id')}")
+    print(f"Parent baseline: {ext_config.get('parent_baseline_tag')} @ {ext_config.get('parent_baseline_commit')}")
+    print(f"Cases ({len(case_ids)}): {', '.join(case_ids)}")
+    print(f"Jobs: {len(units)} (expected {BLOCK_JOBS})")
+    print(f"Cohort: extension · results_dir={ext_config.get('results_dir')}")
+    print(f"Global cap shared: {ext_config.get('global_canonical_token_budget')}")
+    if args.uso_atual_pct is not None and args.consumo_pct_bloco_anterior is not None:
+        ok = quota_allows_next_block(
+            uso_atual_pct=args.uso_atual_pct,
+            consumo_pct_bloco_anterior=args.consumo_pct_bloco_anterior,
+        )
+        projected = args.uso_atual_pct + 1.10 * args.consumo_pct_bloco_anterior
+        print(f"Quota gate: {args.uso_atual_pct} + 1.10*{args.consumo_pct_bloco_anterior} = {projected:.2f} <= 85 → {ok}")
+    for unit in units[:12]:
+        print(f"  - {unit.unit_id}")
+    if len(units) > 12:
+        print(f"  ... +{len(units) - 12} unidades")
+    print("HOLD: nenhuma chamada de IA. Sol só após tag + GO explícito.")
+    return 0 if len(units) == BLOCK_JOBS else 1
+
+
+def cmd_sol_extension_run(args: argparse.Namespace, paths: ProjectPaths) -> int:
+    from .batch_supervisor import run_sol_extension_batch
+
+    if not args.confirm_spend:
+        print("Sol extension recusado: use --confirm-spend após sol-extension-plan.", file=sys.stderr)
+        return 2
+    reports = run_sol_extension_batch(
+        paths,
+        block=args.block,
+        confirm_spend=True,
+        skip_completed=not args.force_rerun,
+        uso_atual_pct=args.uso_atual_pct,
+        consumo_pct_bloco_anterior=args.consumo_pct_bloco_anterior,
+    )
+    for report in reports:
+        gate = report.gate
+        unit = report.unit
+        skip = " skipped" if report.skipped_already_completed else ""
+        print(
+            f"{unit.unit_id}: service={report.service_total_tokens} "
+            f"advance={report.advanced}{skip}"
+        )
+    summary = paths.root / "artifacts" / "sol-extension" / "batch-summary.json"
+    reason = None
+    if summary.is_file():
+        reason = json.loads(summary.read_text(encoding="utf-8")).get("stop_reason")
+    print(f"Sol extension finished with {len(reports)} job(s). stop_reason={reason}")
+    if not reports:
+        return 1
+    if reports[-1].gate and not reports[-1].gate.advance:
+        return 1
     return 0
 
 
@@ -553,6 +663,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="Planeja os 348 jobs Luna restantes (casos 02–30) após checkpoint do caso 01",
     )
     main_plan.add_argument(
+        "--continue-terra-only",
+        action="store_true",
+        help="Planeja os 360 jobs Terra após o segmento Luna completo",
+    )
+    main_plan.add_argument(
+        "--continue-sol-only",
+        action="store_true",
+        help="Planeja os 60 jobs Sol da fila congelada após Luna+Terra",
+    )
+    main_plan.add_argument(
         "--dry-run",
         action="store_true",
         help="Emite 780 IDs únicos sem Luna/Terra/Sol",
@@ -560,7 +680,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     main_run = sub.add_parser(
         "main-run",
-        help="Executa a fase principal: 12 Luna do 1º caso, 348 Luna restantes, ou fila completa",
+        help="Executa a fase principal: checkpoint Luna, Luna, Terra, Sol, ou fila completa",
     )
     main_run.add_argument("--confirm-spend", action="store_true")
     main_run.add_argument("--from-index", type=int, default=0)
@@ -575,6 +695,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="Após GO humano do 1º caso, segue só os 348 jobs Luna dos casos 02–30",
     )
     main_run.add_argument(
+        "--continue-terra-only",
+        action="store_true",
+        help="Após Luna completo, segue os 360 jobs Terra (sem Sol)",
+    )
+    main_run.add_argument(
+        "--continue-sol-only",
+        action="store_true",
+        help="Após Luna+Terra, segue os 60 jobs Sol da fila congelada (cohort=original)",
+    )
+    main_run.add_argument(
         "--force-rerun",
         action="store_true",
         help="Ignora proteção: reexecuta unidades já concluídas (gasto novo)",
@@ -584,6 +714,24 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Emite 780 IDs únicos sem gastar modelos e sem exigir freeze científico",
     )
+
+    sol_ext_plan = sub.add_parser(
+        "sol-extension-plan",
+        help="Mostra bloco Ext1/Ext2 da emenda Sol (sem IA; HOLD até tag+GO)",
+    )
+    sol_ext_plan.add_argument("--block", required=True, choices=["ext1", "ext2"])
+    sol_ext_plan.add_argument("--uso-atual-pct", type=float, default=None)
+    sol_ext_plan.add_argument("--consumo-pct-bloco-anterior", type=float, default=None)
+
+    sol_ext_run = sub.add_parser(
+        "sol-extension-run",
+        help="Executa Ext1/Ext2 (cohort=extension); compartilham teto 780M",
+    )
+    sol_ext_run.add_argument("--block", required=True, choices=["ext1", "ext2"])
+    sol_ext_run.add_argument("--confirm-spend", action="store_true")
+    sol_ext_run.add_argument("--force-rerun", action="store_true")
+    sol_ext_run.add_argument("--uso-atual-pct", type=float, default=None)
+    sol_ext_run.add_argument("--consumo-pct-bloco-anterior", type=float, default=None)
     return parser
 
 
@@ -612,6 +760,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             return cmd_main_plan(args, paths)
         if args.command == "main-run":
             return cmd_main_run(args, paths)
+        if args.command == "sol-extension-plan":
+            return cmd_sol_extension_plan(args, paths)
+        if args.command == "sol-extension-run":
+            return cmd_sol_extension_run(args, paths)
         parser.error("Comando não implementado")
     except (ConfigurationError, FileNotFoundError, RuntimeError, ValueError) as exc:
         print(f"ERRO: {exc}", file=sys.stderr)

@@ -27,7 +27,9 @@ from tcc_pilot.main_queue import (
     first_case_units,
     latin_square_conditions,
     load_main_queue,
+    luna_prefix,
     remaining_luna_after_first_case,
+    terra_segment,
 )
 
 
@@ -120,6 +122,14 @@ class MainQueueTests(unittest.TestCase):
         self.assertTrue(all(u.model == "luna" for u in luna_tail))
         self.assertEqual(luna_tail[0].case_id, "main-case-02")
         self.assertEqual(luna_tail[-1].case_id, "main-case-30")
+        luna_all = luna_prefix(units)
+        self.assertEqual(len(luna_all), 360)
+        self.assertTrue(all(u.model == "luna" for u in luna_all))
+        terra = terra_segment(units)
+        self.assertEqual(len(terra), 360)
+        self.assertTrue(all(u.model == "terra" for u in terra))
+        self.assertEqual(terra[0].unit_id, "main-case-01-A-terra-r1")
+        self.assertEqual(terra[-1].case_id, "main-case-30")
 
     def test_rejects_pilot_cases(self):
         with self.assertRaises(ValueError):
@@ -249,17 +259,42 @@ class MainBatchTests(unittest.TestCase):
     def test_continue_requires_first_case_complete(self):
         p_cases, p_oracles = _patch_loaders()
         with p_cases, p_oracles, tempfile.TemporaryDirectory() as directory:
-            with self.assertRaises(RuntimeError):
-                run_main_batch(
-                    ProjectPaths(ROOT),
-                    confirm_spend=True,
-                    continue_after_first_case=True,
-                    reports_dir=Path(directory),
-                    run_job_fn=lambda *a, **k: Path(directory),
-                    evaluate_fn=lambda *a, **k: {},
-                    skip_completed=True,
-                    require_frozen=False,
-                )
+            with patch(
+                "tcc_pilot.batch_supervisor.find_completed_result",
+                return_value=None,
+            ):
+                with self.assertRaises(RuntimeError) as ctx:
+                    run_main_batch(
+                        ProjectPaths(ROOT),
+                        confirm_spend=True,
+                        continue_after_first_case=True,
+                        reports_dir=Path(directory),
+                        run_job_fn=lambda *a, **k: Path(directory),
+                        evaluate_fn=lambda *a, **k: {},
+                        skip_completed=True,
+                        require_frozen=False,
+                    )
+            self.assertIn("primeiro caso", str(ctx.exception))
+
+    def test_continue_terra_requires_luna_complete(self):
+        p_cases, p_oracles = _patch_loaders()
+        with p_cases, p_oracles, tempfile.TemporaryDirectory() as directory:
+            with patch(
+                "tcc_pilot.batch_supervisor.find_completed_result",
+                return_value=None,
+            ):
+                with self.assertRaises(RuntimeError) as ctx:
+                    run_main_batch(
+                        ProjectPaths(ROOT),
+                        confirm_spend=True,
+                        continue_terra_only=True,
+                        reports_dir=Path(directory),
+                        run_job_fn=lambda *a, **k: Path(directory),
+                        evaluate_fn=lambda *a, **k: {},
+                        skip_completed=True,
+                        require_frozen=False,
+                    )
+            self.assertIn("360 unidades Luna", str(ctx.exception))
 
     def test_global_budget_stops_before_luna(self):
         freeze = json.loads((ROOT / "config" / "main_sample_freeze_v1.0.json").read_text())

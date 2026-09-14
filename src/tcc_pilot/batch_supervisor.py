@@ -267,6 +267,8 @@ def run_main_batch(
     confirm_spend: bool,
     continue_after_first_case: bool = False,
     continue_luna_only: bool = False,
+    continue_terra_only: bool = False,
+    continue_sol_only: bool = False,
     from_index: int = 0,
     freeze_path: Path | None = None,
     experiment_config_path: Path | None = None,
@@ -281,9 +283,11 @@ def run_main_batch(
 
     Default: first Luna case only (12 jobs), then ``first_case_checkpoint``.
     After human GO, ``continue_luna_only=True`` runs the remaining 348 Luna jobs
-    (cases 02–30). ``continue_after_first_case=True`` runs the remaining 768 jobs
-    (Luna + Terra + Sol). Valid model failure does not stop the queue.
-    Draft sample (``experimental_sample_frozen=false``) cannot execute.
+    (cases 02–30). ``continue_terra_only=True`` runs the 360 Terra jobs after Luna
+    is complete. ``continue_sol_only=True`` runs the 60 Sol jobs after Luna+Terra
+    (same IDs/order as the frozen queue tail). ``continue_after_first_case=True``
+    runs the remaining 768 jobs (Luna + Terra + Sol). Valid model failure does
+    not stop the queue. Draft sample cannot execute.
     """
     experiment_config_path = experiment_config_path or paths.main_experiment_config
     experiment = load_experiment(paths, config_path=experiment_config_path)
@@ -302,8 +306,12 @@ def run_main_batch(
         dry_run_ids,
         first_case_units,
         load_main_queue,
+        LUNA_TERRA_UNIT_COUNT,
+        luna_prefix,
         remaining_luna_after_first_case,
         remaining_main_queue,
+        sol_segment,
+        terra_segment,
     )
 
     freeze_data = json.loads(freeze.read_text(encoding="utf-8"))
@@ -328,8 +336,20 @@ def run_main_batch(
     )
 
     first = first_case_units(full_queue)
-    if continue_luna_only and continue_after_first_case:
-        raise RuntimeError("use apenas um de --continue-luna-only ou --continue-after-first-case")
+    segment_flags = sum(
+        bool(flag)
+        for flag in (
+            continue_luna_only,
+            continue_terra_only,
+            continue_sol_only,
+            continue_after_first_case,
+        )
+    )
+    if segment_flags > 1:
+        raise RuntimeError(
+            "use apenas um de --continue-luna-only, --continue-terra-only, "
+            "--continue-sol-only ou --continue-after-first-case"
+        )
     if continue_luna_only or continue_after_first_case:
         missing_first = [
             unit
@@ -347,7 +367,45 @@ def run_main_batch(
                 "continuação pós-checkpoint exige as 12 unidades Luna do primeiro caso "
                 f"já concluídas; faltam {len(missing_first)}"
             )
-    if continue_luna_only:
+    if continue_terra_only:
+        missing_luna = [
+            unit
+            for unit in luna_prefix(full_queue)
+            if find_completed_result(
+                paths,
+                unit,
+                results_dir=experiment.results_dir,
+                expected_prompts_sha256=expected_prompts,
+            )
+            is None
+        ]
+        if missing_luna:
+            raise RuntimeError(
+                "continue-terra-only exige as 360 unidades Luna já concluídas; "
+                f"faltam {len(missing_luna)}"
+            )
+        remaining = terra_segment(full_queue)
+        from_index = LUNA_TERRA_UNIT_COUNT
+    elif continue_sol_only:
+        missing_prefix = [
+            unit
+            for unit in full_queue[: LUNA_TERRA_UNIT_COUNT * 2]
+            if find_completed_result(
+                paths,
+                unit,
+                results_dir=experiment.results_dir,
+                expected_prompts_sha256=expected_prompts,
+            )
+            is None
+        ]
+        if missing_prefix:
+            raise RuntimeError(
+                "continue-sol-only exige Luna+Terra (720) já concluídos; "
+                f"faltam {len(missing_prefix)}"
+            )
+        remaining = sol_segment(full_queue)
+        from_index = LUNA_TERRA_UNIT_COUNT * 2
+    elif continue_luna_only:
         remaining = remaining_luna_after_first_case(full_queue)
         from_index = UNITS_PER_CASE
     elif continue_after_first_case:
@@ -356,7 +414,13 @@ def run_main_batch(
         remaining = remaining_main_queue(full_queue, from_index=from_index)
     else:
         remaining = remaining_main_queue(full_queue, from_index=from_index)
-    if not continue_after_first_case and not continue_luna_only and first:
+    if (
+        not continue_after_first_case
+        and not continue_luna_only
+        and not continue_terra_only
+        and not continue_sol_only
+        and first
+    ):
         remaining = [
             unit
             for unit in remaining
@@ -424,6 +488,8 @@ def run_main_batch(
             evaluation = evaluate_fn(result_dir, case, experiment)
             record["evaluation"] = evaluation
             record["status"] = "evaluated"
+            if continue_sol_only:
+                record["cohort"] = "original"
             write_json(record_path, record)
 
         gate = evaluate_gates(record, expected_prompts_sha256=expected_prompts)
@@ -448,7 +514,7 @@ def run_main_batch(
             _stop(gate.stop_reason or "gate_failed", unit)
             break
     else:
-        if not continue_after_first_case and not continue_luna_only and len(reports) == UNITS_PER_CASE:
+        if not continue_after_first_case and not continue_luna_only and not continue_terra_only and not continue_sol_only and len(reports) == UNITS_PER_CASE:
             stop_reason = "first_case_checkpoint"
             write_json(
                 out_dir / "batch-complete.json",
@@ -465,7 +531,28 @@ def run_main_batch(
                 {
                     "reason": "luna_segment_completed",
                     "units": len(reports),
-                    "next": "Terra segment (360 jobs) after explicit GO",
+                    "next": "continue_terra_only for 360 Terra jobs after explicit GO",
+                },
+            )
+        elif continue_terra_only and all(item.advanced for item in reports):
+            stop_reason = "terra_segment_completed"
+            write_json(
+                out_dir / "batch-complete.json",
+                {
+                    "reason": "terra_segment_completed",
+                    "units": len(reports),
+                    "next": "continue_sol_only for 60 Sol jobs after explicit GO",
+                },
+            )
+        elif continue_sol_only and all(item.advanced for item in reports):
+            stop_reason = "sol_segment_completed"
+            write_json(
+                out_dir / "batch-complete.json",
+                {
+                    "reason": "sol_segment_completed",
+                    "units": len(reports),
+                    "cohort": "original",
+                    "next": "sol-extension-run --block ext1 after quota checkpoint",
                 },
             )
         elif continue_after_first_case and all(item.advanced for item in reports):
@@ -496,6 +583,206 @@ def run_main_batch(
             "from_index": from_index,
             "continue_after_first_case": continue_after_first_case,
             "continue_luna_only": continue_luna_only,
+            "continue_terra_only": continue_terra_only,
+            "continue_sol_only": continue_sol_only,
+            "stop_reason": stop_reason,
+            "global_canonical_tokens_used": accumulated_canonical_tokens(results_root),
+            "global_canonical_token_budget": global_cap,
+            "jobs": [_report_dict(item) for item in reports],
+        },
+    )
+    return reports
+
+
+def run_sol_extension_batch(
+    paths: ProjectPaths,
+    *,
+    block: str,
+    confirm_spend: bool,
+    extension_config_path: Path | None = None,
+    experiment_config_path: Path | None = None,
+    freeze_path: Path | None = None,
+    reports_dir: Path | None = None,
+    run_job_fn: Callable[..., Path] = run_job,
+    evaluate_fn: Callable[..., dict[str, Any]] = evaluate_result,
+    skip_completed: bool = True,
+    uso_atual_pct: float | None = None,
+    consumo_pct_bloco_anterior: float | None = None,
+) -> list[BatchJobReport]:
+    """Run Ext1 or Ext2 Sol jobs (cohort=extension); shares the 780M global cap."""
+    from .sol_extension import (
+        BLOCK_JOBS,
+        expand_sol_units_for_cases,
+        extension_block_case_ids,
+        load_sol_extension_config,
+        quota_allows_next_block,
+        select_extension_case_ids,
+    )
+
+    if block not in ("ext1", "ext2"):
+        raise ValueError("block must be ext1 or ext2")
+    if not confirm_spend:
+        raise RuntimeError("sol-extension-run exige --confirm-spend")
+
+    experiment_config_path = experiment_config_path or paths.main_experiment_config
+    experiment = load_experiment(paths, config_path=experiment_config_path)
+    raw_experiment = json.loads(experiment_config_path.read_text(encoding="utf-8"))
+    freeze = freeze_path or (
+        paths.root / str(raw_experiment.get("sample_freeze", "config/main_sample_freeze_v1.0.json"))
+    )
+    if not isinstance(freeze, Path):
+        freeze = Path(freeze)
+    if not freeze.is_absolute():
+        freeze = paths.root / freeze
+    ext_path = extension_config_path or (paths.root / "config" / "sol_extension_v1.0.json")
+    if not ext_path.is_absolute():
+        ext_path = paths.root / ext_path
+
+    freeze_data = json.loads(freeze.read_text(encoding="utf-8"))
+    ext_config = load_sol_extension_config(ext_path)
+    all_case_ids = [str(item["id"]) for item in freeze_data.get("cases") or []]
+    selected = select_extension_case_ids(freeze_data)
+    if selected != list(ext_config.get("extension_case_ids") or []):
+        raise RuntimeError("sol_extension config diverges from selection algorithm")
+    case_ids = extension_block_case_ids(selected, block)  # type: ignore[arg-type]
+    remaining = expand_sol_units_for_cases(case_ids, all_case_ids_in_order=all_case_ids)
+    if len(remaining) != BLOCK_JOBS:
+        raise RuntimeError(f"expected {BLOCK_JOBS} jobs for {block}, got {len(remaining)}")
+
+    if block == "ext2":
+        if uso_atual_pct is None or consumo_pct_bloco_anterior is None:
+            raise RuntimeError(
+                "ext2 exige --uso-atual-pct e --consumo-pct-bloco-anterior (checkpoint de cota)"
+            )
+        if not quota_allows_next_block(
+            uso_atual_pct=uso_atual_pct,
+            consumo_pct_bloco_anterior=consumo_pct_bloco_anterior,
+        ):
+            raise RuntimeError(
+                "quota gate recusou Ext2: "
+                f"{uso_atual_pct} + 1.10*{consumo_pct_bloco_anterior} > 85"
+            )
+    elif uso_atual_pct is not None and consumo_pct_bloco_anterior is not None:
+        if not quota_allows_next_block(
+            uso_atual_pct=uso_atual_pct,
+            consumo_pct_bloco_anterior=consumo_pct_bloco_anterior,
+        ):
+            raise RuntimeError(
+                "quota gate recusou Ext1: "
+                f"{uso_atual_pct} + 1.10*{consumo_pct_bloco_anterior} > 85"
+            )
+
+    expected_prompts = freeze_data.get("environment", {}).get("prompts_sha256")
+    global_cap = int(
+        ext_config.get("global_canonical_token_budget")
+        or raw_experiment.get("global_canonical_token_budget")
+        or 780_000_000
+    )
+    out_dir = reports_dir or (paths.root / "artifacts" / "sol-extension")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    results_root = paths.root / experiment.results_dir
+    reports: list[BatchJobReport] = []
+    stop_reason: str | None = None
+
+    def _stop(reason: str, unit: BatchUnit | None) -> None:
+        nonlocal stop_reason
+        stop_reason = reason
+        payload: dict[str, Any] = {"reason": reason, "phase": "sol_extension", "block": block}
+        if unit is not None:
+            payload["at"] = asdict(unit)
+        write_json(out_dir / "batch-stopped.json", payload)
+
+    for unit in remaining:
+        used = accumulated_canonical_tokens(results_root)
+        if not budget_allows_next_job(used=used, cap=global_cap):
+            _stop("global_token_budget_exceeded", unit)
+            break
+
+        case = select(load_public_cases(paths), unit.case_id, "Caso")
+        oracle = select(load_oracles(paths), unit.case_id, "Oráculo")
+        model = select(load_models(paths), unit.model, "Modelo")
+        condition = select(experiment.conditions, unit.condition, "Condição")
+
+        existing = (
+            find_completed_result(
+                paths,
+                unit,
+                results_dir=experiment.results_dir,
+                expected_prompts_sha256=expected_prompts,
+            )
+            if skip_completed
+            else None
+        )
+        skipped = False
+        if existing is not None:
+            result_dir = existing
+            record = json.loads((result_dir / "record.json").read_text(encoding="utf-8"))
+            skipped = True
+        else:
+            if run_job_fn is run_job and not os.environ.get("CURSOR_API_KEY"):
+                raise RuntimeError("CURSOR_API_KEY não definida")
+            try:
+                result_dir = run_job_fn(
+                    paths,
+                    case,
+                    oracle,
+                    condition,
+                    model,
+                    unit.repetition,
+                    experiment_config_path=experiment_config_path,
+                )
+            except TypeError:
+                result_dir = run_job_fn(paths, case, oracle, condition, model, unit.repetition)
+            record_path = result_dir / "record.json"
+            record = json.loads(record_path.read_text(encoding="utf-8"))
+            evaluation = evaluate_fn(result_dir, case, experiment)
+            record["evaluation"] = evaluation
+            record["status"] = "evaluated"
+            record["cohort"] = "extension"
+            record["sol_extension_block"] = block
+            write_json(record_path, record)
+
+        gate = evaluate_gates(record, expected_prompts_sha256=expected_prompts)
+        try:
+            result_rel = str(result_dir.relative_to(paths.root))
+        except ValueError:
+            result_rel = str(result_dir)
+        report = BatchJobReport(
+            unit=unit,
+            run_id=str(record.get("run_id")),
+            result_dir=result_rel,
+            gate=gate,
+            service_total_tokens=service_total_tokens(record),
+            artifact_sha256=artifact_hashes(result_dir),
+            advanced=bool(gate.advance),
+            skipped_already_completed=skipped,
+            stop_reason=None if gate.advance else gate.stop_reason,
+        )
+        reports.append(report)
+        _write_job_report(out_dir, report)
+        if not gate.advance:
+            _stop(gate.stop_reason or "gate_failed", unit)
+            break
+    else:
+        if all(item.advanced for item in reports):
+            stop_reason = f"sol_extension_{block}_completed"
+            write_json(
+                out_dir / "batch-complete.json",
+                {
+                    "reason": stop_reason,
+                    "block": block,
+                    "units": len(reports),
+                    "cohort": "extension",
+                    "case_ids": case_ids,
+                },
+            )
+
+    write_json(
+        out_dir / "batch-summary.json",
+        {
+            "phase": "sol_extension",
+            "block": block,
+            "cohort": "extension",
             "stop_reason": stop_reason,
             "global_canonical_tokens_used": accumulated_canonical_tokens(results_root),
             "global_canonical_token_budget": global_cap,

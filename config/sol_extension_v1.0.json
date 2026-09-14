@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "amendment_id": "sol-extension-v1.0",
+  "amendment_tag": "sol-extension-amendment-v1.0",
+  "parent_baseline_tag": "main-experiment-baseline-v1.0",
+  "parent_baseline_commit": "ca441ef4c8f11e2367b26eef70f72509c098e75a",
+  "sample_freeze": "config/main_sample_freeze_v1.0.json",
+  "status": "pre_registered_hold_execution",
+  "motive": "Panel quota headroom after Luna+Terra; registered before any Sol results; strata-only case pick.",
+  "protocol": "docs/SOL_EXTENSION_PROTOCOL.md",
+  "original_sol": {
+    "cohort": "original",
+    "n_cases": 5,
+    "jobs": 60,
+    "case_ids": [
+      "main-case-01",
+      "main-case-22",
+      "main-case-23",
+      "main-case-25",
+      "main-case-28"
+    ],
+    "source": "frozen_main_queue_780"
+  },
+  "selection": {
+    "primary_cwe_field": "expected_cwe_private",
+    "excluded_case_ids": ["main-case-18", "main-case-30"],
+    "algorithm": "ascending_case_id_first_uncovered_primary_cwe_until_10",
+    "n_cases": 10,
+    "jobs": 120
+  },
+  "extension_case_ids": [
+    "main-case-02",
+    "main-case-04",
+    "main-case-06",
+    "main-case-07",
+    "main-case-09",
+    "main-case-10",
+    "main-case-12",
+    "main-case-13",
+    "main-case-14",
+    "main-case-15"
+  ],
+  "extension_blocks": {
+    "ext1": {
+      "cohort": "extension",
+      "block": 1,
+      "n_cases": 5,
+      "jobs": 60,
+      "case_ids": [
+        "main-case-02",
+        "main-case-04",
+        "main-case-06",
+        "main-case-07",
+        "main-case-09"
+      ],
+      "primary_cwe": {
+        "main-case-02": "CWE-79",
+        "main-case-04": "CWE-345",
+        "main-case-06": "CWE-200",
+        "main-case-07": "CWE-913",
+        "main-case-09": "CWE-367"
+      }
+    },
+    "ext2": {
+      "cohort": "extension",
+      "block": 2,
+      "n_cases": 5,
+      "jobs": 60,
+      "execution": "conditional_on_quota_rule",
+      "case_ids": [
+        "main-case-10",
+        "main-case-12",
+        "main-case-13",
+        "main-case-14",
+        "main-case-15"
+      ],
+      "primary_cwe": {
+        "main-case-10": "CWE-772",
+        "main-case-12": "CWE-770",
+        "main-case-13": "CWE-78",
+        "main-case-14": "CWE-346",
+        "main-case-15": "CWE-696"
+      }
+    }
+  },
+  "quota_gate": {
+    "formula": "uso_atual_pct + 1.10 * consumo_pct_do_bloco_Sol_anterior <= 85",
+    "margin_factor": 1.1,
+    "max_projected_pct": 85,
+    "note": "Checkpoints only between complete blocks; never mid-block."
+  },
+  "global_canonical_token_budget": 780000000,
+  "shared_with_main_queue": true,
+  "results_dir": "results/main",
+  "model_pin": {
+    "label": "sol",
+    "model_id": "gpt-5.6-sol",
+    "params": {
+      "context": "1m",
+      "reasoning": "medium",
+      "fast": "false"
+    }
+  },
+  "analyses": [
+    "original_780",
+    "amplified_up_to_900",
+    "sensitivity_original_only"
+  ]
+}

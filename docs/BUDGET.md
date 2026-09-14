@@ -185,7 +185,60 @@ Pool UI: **3.3M** tokens · **0.5%** · `gpt-5.6-luna-medium`.
 | Status | **Included** |
 | Modelo UI | **gpt-5.6-luna-medium** |
 | Max Mode | **No** |
-| Uso atribuído a Luna no painel | **4,6%** (264,8M) |
-| Other Models (agregado UI) | **5,0%** · 266,8M (Luna 264,8M + Claude 2M) |
+| Uso atribuído a Luna no painel | **4,6%** (264,8M) — snapshot pós-Luna |
+| Other Models (agregado UI, pós-Luna) | **5,0%** · 266,8M (Luna 264,8M + Claude 2M) |
 | Residual USD pós-Luna | **não lido neste snapshot** (só % por modelo) |
 | Próximo bloco | Terra (360) — só com GO explícito |
+
+> Snapshot de cota **pós-Terra** (pesquisador, 2026-09-14): ver secção abaixo — Other Models passou a **463,2M**.
+
+## main experiment — Terra segment (painel export 2026-09-14)
+
+Fonte: `usage-events-2026-09-14.csv` (janela 08–14/09). **Só** linhas `gpt-5.6-terra-medium` entram na conta do estudo. Ignorar `auto`, `grok-bot-*`, Composer, Gemini etc. (ops / fora do protocolo).
+
+| Campo | Valor |
+|-------|-------|
+| Unidades oficiais | **360/360** Terra (`terra_segment_completed`) |
+| Diretórios harness (incl. retries/kills) | **370** (6 logicals com retry; **+10** dirs) |
+| Σ `service_total` (harness, **todos** os dirs — orçamento) | **195 665 271** |
+| Σ `service_total` (harness, **1 dir/unidade** — estilo Luna CSV: último `evaluated` com st>0) | **191 031 649** |
+| Spend só nos dirs não escolhidos (retries/kills) | **4 633 622** |
+| Σ Total Tokens painel Terra | **196 428 939** (~**196,4M** UI) |
+| Conferência painel | CW 31 986 002 + In−CW 21 399 + CacheRead 161 638 358 + Out 2 783 180 = **Total** (0 linhas inconsistentes) |
+| Δ painel − harness (todos dirs) | **+763 668** (~**0,39%**) |
+| Linhas Terra no CSV | **1467** (ideal 360×4=1440; **+27** extras = retries/restarts) |
+| Status | **Included** (1467/1467) |
+| Modelo UI | **gpt-5.6-terra-medium** |
+| Max Mode | **No** |
+| Janela Terra no painel | 2026-09-13T02:34Z → 2026-09-14T16:28Z |
+| Média painel / job oficial | **545 636** (196 428 939 / 360) |
+
+### Acumulado vs plano (teto global 780 M)
+
+| Bloco | Harness canônico (ref.) | Painel Total Tokens |
+|-------|------------------------:|--------------------:|
+| Luna 360 | 260 499 352 | 264 795 638 |
+| Terra 360 (+retries no harness) | 195 665 271 | 196 428 939 |
+| **Luna + Terra** | **≈ 456,2 M** | **≈ 461,2 M** |
+| Previsão central (780 jobs) | ≈ 506 M | — |
+| Conservador | ≈ 713 M | — |
+| **Teto operacional freeze** | **780 M** | — |
+| Residual até o teto (harness) | **≈ 324 M** | — |
+| Sol restante | **60** jobs — **só com GO** | — |
+
+Leitura: Terra saiu **mais barato** que Luna (~196 M vs ~265 M no painel). Soma Luna+Terra (~456 M harness) ainda está **abaixo** da previsão central de 506 M para os 780 jobs e com folga grande até 780 M. Em ritmo Terra (~0,54 M/job), as 60 Sol projetam ~**32 M**; em ritmo Luna (~0,72 M/job), ~**43 M** — ambos cabem no residual.
+
+Política inalterada: teto global único; risco de corte ainda cai no Sol se houver estouro futuro.
+
+### Snapshot de cota do painel (pesquisador, pós-Terra · 2026-09-14)
+
+| Linha UI | Tokens | % exibido no UI |
+|----------|-------:|----------------:|
+| **Other Models** (agregado) | **463,2M** | **43,9%** |
+| `gpt-5.6-terra-medium` | **196,4M** | **38,9%** |
+| `gpt-5.6-luna-medium` | **264,8M** | **4,6%** |
+| `claude-4-sonnet` | **2M** | **0,4%** |
+
+Conferência aritmética dos **tokens**: 196,4 + 264,8 + 2,0 = **463,2** ✓ (bate com o agregado Other Models e com CSV/Luna doc).
+
+**Atenção às % do UI:** com esses totais, Luna 4,6% e Terra 38,9% **não compartilham o mesmo denominador** (264,8/0,046 ≈ 5,76 B ≠ 196,4/0,389 ≈ 505 M). Confiar nos **contadores de tokens**; tratar as % como rótulos de UI possivelmente misturados (período / bucket / cache de display). Para o plano experimental, a âncora continua sendo Σ painel Luna+Terra ≈ **461,2M** (+ Claude 2M fora do protocolo) e o teto canônico harness **780M**.

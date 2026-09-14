@@ -168,6 +168,35 @@ def remaining_luna_after_first_case(queue: list[BatchUnit]) -> list[BatchUnit]:
     return segment
 
 
+def terra_segment(queue: list[BatchUnit]) -> list[BatchUnit]:
+    """All 360 Terra jobs (after the 360 Luna prefix; before Sol)."""
+    segment = list(queue[LUNA_TERRA_UNIT_COUNT : LUNA_TERRA_UNIT_COUNT * 2])
+    if len(segment) != LUNA_TERRA_UNIT_COUNT:
+        raise ValueError("segmento Terra incompleto")
+    if any(unit.model != "terra" for unit in segment):
+        raise ValueError("segmento Terra contém modelo diferente de terra")
+    return segment
+
+
+def sol_segment(queue: list[BatchUnit]) -> list[BatchUnit]:
+    """All 60 Sol jobs (after Luna+Terra; end of the frozen 780-queue)."""
+    start = LUNA_TERRA_UNIT_COUNT * 2
+    segment = list(queue[start : start + SOL_UNIT_COUNT])
+    if len(segment) != SOL_UNIT_COUNT:
+        raise ValueError("segmento Sol incompleto")
+    if any(unit.model != "sol" for unit in segment):
+        raise ValueError("segmento Sol contém modelo diferente de sol")
+    return segment
+
+
+def luna_prefix(queue: list[BatchUnit]) -> list[BatchUnit]:
+    """First 360 Luna jobs of the main queue."""
+    segment = list(queue[:LUNA_TERRA_UNIT_COUNT])
+    if len(segment) != LUNA_TERRA_UNIT_COUNT or any(unit.model != "luna" for unit in segment):
+        raise ValueError("prefixo Luna incompleto ou inválido")
+    return segment
+
+
 def first_case_units(queue: list[BatchUnit]) -> list[BatchUnit]:
     """First checkpoint: 12 Luna jobs of the first case only (not Terra/Sol)."""
     if not queue:
