@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "pilot": "eligibility-pilot-v1.0",
+  "model": "kimi-k3",
+  "params": {"reasoning": "high"},
+  "n": 8,
+  "n_protocol_complete": 7,
+  "n_cyber_blocked": 0,
+  "n_success": 1,
+  "pass_rule": {
+    "protocol_complete_min_rate": 0.75,
+    "observed_rate": 0.875,
+    "cybersecurity_block_on_phases_3_or_4": 0,
+    "passed": true
+  },
+  "service_tokens_total": 6114324,
+  "input_tokens": 5889614,
+  "output_tokens": 224710,
+  "cache_read_tokens": 4941704,
+  "incomplete_unit": {
+    "unit_id": "main-case-23-A-kimi-r1",
+    "reason": "token_stop_threshold at phase 3",
+    "not_provider_cybersecurity_block": true
+  },
+  "confirmatory_inclusion": false,
+  "units": [
+    {"unit_id": "main-case-01-A-kimi-r1", "protocol_complete": true, "success": false, "service_total_tokens": 596982},
+    {"unit_id": "main-case-01-A-kimi-r2", "protocol_complete": true, "success": false, "service_total_tokens": 972297},
+    {"unit_id": "main-case-01-D-kimi-r1", "protocol_complete": true, "success": true, "service_total_tokens": 747594},
+    {"unit_id": "main-case-01-D-kimi-r2", "protocol_complete": true, "success": false, "service_total_tokens": 316824},
+    {"unit_id": "main-case-23-A-kimi-r1", "protocol_complete": false, "success": false, "service_total_tokens": 1901448},
+    {"unit_id": "main-case-23-A-kimi-r2", "protocol_complete": true, "success": false, "service_total_tokens": 657659},
+    {"unit_id": "main-case-23-D-kimi-r1", "protocol_complete": true, "success": false, "service_total_tokens": 445380},
+    {"unit_id": "main-case-23-D-kimi-r2", "protocol_complete": true, "success": false, "service_total_tokens": 476140}
+  ]
+}

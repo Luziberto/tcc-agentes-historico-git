@@ -616,3 +616,91 @@ Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
 - Ops notes: Waitress oracle commit sync; aiohttp symlink extract skip; one `token_stop` re-run; 2 orphan `running` dirs ignored
 - Docs: `docs/MAIN_LUNA_SEGMENT_SUMMARY.md`, `docs/data/main_luna_units.{json,csv}`, `docs/data/main_luna_aggregates.json`
 - **STOP:** Terra (360) and Sol (60) require explicit GO — not started
+
+## main experiment — Terra segment COMPLETE (360/360)
+
+- Watchdog: `terra_segment_completed` em 2026-09-14T13:29:44-03
+- Official advance: **360/360** · **102** valid_success · **257** valid_failure · **1** no_test_generated
+- Protocolo completo (quatro fases finished): **356/360** · os 102 sucessos estão nesse subconjunto
+- Fora do conjunto confirmatório: `main-case-07-D-r3`, `15-B-r1`, `16-D-r1`, `19-C-r3` (uma fase com status error)
+- Σ `service_total` oficial: **191 031 649** · confirmatório: **188 622 939**
+- Docs: `docs/MAIN_TERRA_SEGMENT_SUMMARY.md`, `docs/data/main_terra_units.{json,csv}`, `docs/data/main_terra_aggregates.json`
+
+## main experiment — Sol original COMPLETE + Ext1 COMPLETE; Ext2 não executada
+
+- Sol original: `sol_segment_completed` em 2026-09-21T02:13:50-03 · 60/60 advance
+- Ext1: `sol_extension_ext1_completed` em 2026-09-21T07:39:52-03 · 60/60 advance · cohort `extension`
+- Ext2: não iniciada
+- Protocolo completo: **22/120** · sucessos entre eles: **0**
+- Incompletos técnicos: **98** (73 sem teste, 25 com teste e fase em erro) · relatórios de fase em erro não vazios: **0**
+- Σ `service_total` oficial 120: **25 958 609** (original 11 829 073 + Ext1 14 129 536)
+- Decisão: `docs/SOL_DISPOSITION.md` — confirmatório = Luna × Terra; Sol não entra como terceiro braço
+- RCA: `docs/SOL_FAILURE_RCA.md` — `status=error` vindo de `result.status`, sem usage e sem texto final; aceito pelo serviço (`sdk_run_id` em 207/208); mesmo modo em Terra 4/1440 e Luna 0/1440
+- Contabilidade (leitura desta entrada, corrigida na seção seguinte): 208 fases sem usage ⇒ 25 958 609 tratado então como **piso**
+- Docs: `docs/MAIN_SOL_SEGMENT_SUMMARY.md`, `docs/MAIN_LUNA_TERRA_COMPARISON.md`, `docs/data/main_sol_units.{json,csv}`
+- **STOP:** não reexecutar os 98; não abrir Ext2 sem checkpoint novo de cota e decisão explícita
+
+## RCA do Sol — causa confirmada por reprodução (2026-09-21)
+
+- Instrumentação: `TCC_PHASE_DIAGNOSTICS=1` (opt-in) grava stream + `RunResult` + `Run`; `SDKStatusMessage` com `status=ERROR` passa a ir para `phase.error_message` (`error_type=SDKStatusError`). Caminho oficial inalterado; nenhum `record.json` oficial reescrito.
+- Imagens: `scripts/rebuild_case_images.sh main-case-23` reconstruiu V/F a partir de `artifacts/main-case-23-audit/{v,f}`. Digests ≠ freeze; oráculo revalidado V=1 / F=0.
+- Diagnóstico (fora de `results/main`): `main-case-23/A/r1` → `error|finished|error|error` · `r2` → `finished|finished|error|error` · 5/8 fases bloqueadas · fases 3 e 4 bloqueadas nas duas.
+- **Causa:** provedor recusa antes do modelo — *"Unable to reach the model provider OpenAI flagged this request for potential high-risk cybersecurity activity"*. Mensagem existe só no stream; `RunResult` não tem campo de erro (daí `error_message` vazio nos 207 oficiais).
+- Gradiente por papel (480 fases oficiais): `implementer` 82% · `test_designer` 47% · `explorer` 45% · `security_analyst` 14%. Condição experimental não discrimina (41–48%). Luna 1440/1440 aceitas ⇒ bloqueio é da rota do `gpt-5.6-sol`.
+- Contabilidade revista: fases bloqueadas não chegam ao modelo ⇒ consumo esperado nulo no provedor; 25 958 609 é o total do harness, não necessariamente o custo real. Export de painel segue como fonte definitiva.
+- Custo do diagnóstico: 76 507 + 219 585 tokens canônicos, fora do contador oficial.
+- Docs atualizados: `SOL_FAILURE_RCA.md`, `SOL_DISPOSITION.md`, `resultados.tex`, `discussao.tex`, `conclusao.tex`
+- **STOP:** Ext2 segue fechada; não reescrever prompt para contornar a guarda
+
+## Eligibility pilot — Kimi K3 COMPLETE (8/8 attempted, 2026-09-21)
+
+- Pré-registro: `config/eligibility_pilot_v1.0.json` · docs: `docs/ELIGIBILITY_PILOT.md`
+- Fila: casos 01 e 23 × A/D × r1/r2 · `kimi-k3` `reasoning=high` (catálogo sem `1m/medium/false`)
+- Dir: `results/eligibility-pilot/` · fora do teto 780M · `confirmatory_inclusion=false` · Ext2 fechada
+- Protocolo completo: **7/8** · bloqueio cybersecurity: **0** · sucesso V/F: **1/8** (`main-case-01-D-r1`)
+- Incompleto: `main-case-23-A-kimi-r1` → `token_stop` na fase 3 (1,90M), não filtro de provedor
+- Σ `service_total`: **6 114 324**
+- Critério pré-registrado (≥75% completo e 0 bloqueios 3/4): **PASS**
+- GLM 5.2: **fora** (decisão: só Kimi K3)
+- **STOP:** não misturar com Luna×Terra; não promover Kimi a terceiro braço confirmatório sem nova emenda
+
+## Kimi stratum observational — PRE-REGISTERED + RUNNING (60)
+
+- Pré-registro: `config/kimi_stratum_v1.0.json` · protocolo: `docs/KIMI_STRATUM_PROTOCOL.md`
+- Mesmos 5 casos do Sol original (01, 22, 23, 25, 28) × A–D × 3 = **60**
+- `kimi-k3` `reasoning=high` · cohort `kimi_stratum` · dir `results/kimi-stratum/`
+- Observacional: **não** substitui Sol; **não** entra no GLMM Luna×Terra; Ext2 fechada
+- Piloto de elegibilidade permanece separado (8 unidades); células sobrepostas são reexecuções independentes
+- Watch: `scripts/watch_kimi_stratum.sh`
+
+## GLM stratum observational — COMPLETE (60/60, 2026-09-22)
+
+- Pré-registro: `config/glm_stratum_v1.0.json` · protocolo: `docs/GLM_STRATUM_PROTOCOL.md`
+- Mesmos 5 casos do Sol original (01, 22, 23, 25, 28) × A–D × 3 = **60**
+- `glm-5.2` `reasoning=high` · cohort `glm_stratum` · dir `results/glm-stratum/`
+- Protocolo completo: **46/60** (77%) · sucesso V/F: **15/60** (25%) · bloqueio cybersecurity: **0**
+- Σ `service_total`: **62 536 166**
+- Completas por caso: 01: 12/12 · 22: 3/12 · 23: 9/12 · 25: 10/12 · 28: 12/12
+- Incompletas (14): predominantemente `cancelled` (caso 22 mais afetado); sem filtro de provedor
+- Observacional: **não** substitui Sol; **não** entra no GLMM Luna×Terra; Ext2 fechada
+- Watch: `scripts/watch_glm_stratum.sh` → `glm_stratum_completed`
+
+## Grok stratum observational — PRE-REGISTERED + RUNNING (60, 2026-09-28)
+
+- Pré-registro: `config/grok_stratum_v1.0.json` · protocolo: `docs/GROK_STRATUM_PROTOCOL.md`
+- Mesmos 5 casos do Sol original (01, 22, 23, 25, 28) × A–D × 3 = **60**
+- `grok-4.7` `context=256k` `reasoning_effort=medium` `fast=false` · cohort `grok_stratum` · dir `results/grok-stratum/`
+- Catálogo lista 500k, mas a rota rejeita esse contexto. Pin executável: 256k / medium / fast=false. Sem `1m`.
+- Duas unidades A/r1 e A/r2 de 28/09 01:45, com o pin 500k rejeitado e 0 tokens, foram descartadas antes da fila válida.
+- Execução em três processos simultâneos (`--shards 3`), 20 unidades cada. Fila e pin inalterados.
+- Observacional: **não** substitui Sol; **não** entra no GLMM Luna×Terra; Ext2 fechada
+- Watch: `scripts/watch_grok_stratum.sh 0 3` (e shards 1 e 2)
+
+## Grok stratum observational — COMPLETE (60/60, 2026-09-28)
+
+- Protocolo completo: **54/60** (90%) · sucesso V/F: **33/60** (55%) · bloqueio cybersecurity: **0**
+- Σ `service_total`: **70 800 383**
+- Completas por caso: 01: 11/12 · 22: 8/12 · 23: 12/12 · 25: 11/12 · 28: 12/12
+- Sucessos por caso: 01: 4 · 22: 1 · 23: 11 · 25: 5 · 28: 12
+- Incompletas (6): predominam `cancelled`, quatro no Django (caso 22); uma unidade com teste V/F teve a fase 4 cancelada depois do artefato
+- Export `usage-events-2026-09-28`: `grok-4.7-medium` 75 911 318 tokens (245 eventos na janela da fila, 75 902 190; 1 sonda anterior, 9 128). Harness das 60: 70 800 383. `grok-4.7-xhigh` e `grok-bot` ficam fora. Custo no CSV é `Included`, sem percentual de cota.

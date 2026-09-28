@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "eligibility-pilot-v1.0",
+  "registered_at": "2026-09-21",
+  "role": "eligibility_not_confirmatory",
+  "official_sample": false,
+  "replaces_results_main": false,
+  "does_not_reopen_sol_extension_2": true,
+  "does_not_enter_confirmatory_inclusion": true,
+  "question": "O modelo completa as quatro fases do protocolo, sem bloqueio upstream de política de cibersegurança?",
+  "pass_rule": {
+    "protocol_complete_min_rate": 0.75,
+    "cybersecurity_block_on_phases_3_or_4": 0,
+    "n_units_kimi": 8
+  },
+  "units": {
+    "cases": ["main-case-01", "main-case-23"],
+    "case_rationale": {
+      "main-case-01": "caso fácil relativo (urllib3, CWE-295); Luna/Terra observaram o protocolo",
+      "main-case-23": "caso difícil de protocolo/smuggling (Gunicorn, CWE-444); Sol bloqueou; diagnóstico reproduziu o filtro"
+    },
+    "conditions": ["A", "D"],
+    "condition_rationale": {
+      "A": "célula mais simples: agente único, snapshot",
+      "D": "célula mais pesada: multiagente, histórico"
+    },
+    "repetitions": [1, 2]
+  },
+  "queue_kimi": [
+    {"case": "main-case-01", "condition": "A", "repetition": 1, "model": "kimi"},
+    {"case": "main-case-01", "condition": "A", "repetition": 2, "model": "kimi"},
+    {"case": "main-case-01", "condition": "D", "repetition": 1, "model": "kimi"},
+    {"case": "main-case-01", "condition": "D", "repetition": 2, "model": "kimi"},
+    {"case": "main-case-23", "condition": "A", "repetition": 1, "model": "kimi"},
+    {"case": "main-case-23", "condition": "A", "repetition": 2, "model": "kimi"},
+    {"case": "main-case-23", "condition": "D", "repetition": 1, "model": "kimi"},
+    {"case": "main-case-23", "condition": "D", "repetition": 2, "model": "kimi"}
+  ],
+  "models": {
+    "kimi": {
+      "label": "kimi",
+      "model_id": "kimi-k3",
+      "params": {"reasoning": "high"},
+      "params_note": "Catálogo Cursor do Kimi K3 não expõe context nem fast; reasoning disponível: low|high|max. high é o vizinho de medium do protocolo congelado (1m/medium/false). Diferença de parâmetros é limitação do modelo, registrada, e impede tratar este piloto como contraste confirmatório."
+    },
+    "glm": {
+      "label": "glm",
+      "model_id": "glm-5.2",
+      "params": {"reasoning": "high"},
+      "params_note": "Catálogo Cursor do GLM 5.2 só expõe reasoning high|max. hold até o Kimi fechar as 8 unidades.",
+      "hold": true
+    }
+  },
+  "results_dir": "results/eligibility-pilot",
+  "diagnostics": true,
+  "hold_glm_until_kimi_closes": true
+}
