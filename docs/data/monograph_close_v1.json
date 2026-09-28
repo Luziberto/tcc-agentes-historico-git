@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "quota_full_usd": 400.0,
+  "usd_per_percentage_point": 4.0,
+  "panel_study": [
+    {
+      "model": "gpt-5.6-luna-medium",
+      "label": "Luna",
+      "tokens": 264800000,
+      "pct": 4.6,
+      "in_study": true,
+      "usd": 18.4
+    },
+    {
+      "model": "gpt-5.6-terra-medium",
+      "label": "Terra",
+      "tokens": 196400000,
+      "pct": 38.9,
+      "in_study": true,
+      "usd": 155.6
+    },
+    {
+      "model": "gpt-5.6-sol-medium",
+      "label": "Sol",
+      "tokens": 40600000,
+      "pct": 24.3,
+      "in_study": true,
+      "usd": 97.2
+    },
+    {
+      "model": "kimi-k3-high",
+      "label": "Kimi",
+      "tokens": 66200000,
+      "pct": 17.5,
+      "in_study": true,
+      "usd": 70.0
+    },
+    {
+      "model": "glm-5.2-high",
+      "label": "GLM",
+      "tokens": 104600000,
+      "pct": 11.3,
+      "in_study": true,
+      "usd": 45.2
+    }
+  ],
+  "panel_study_pct": 96.6,
+  "panel_study_usd": 386.4,
+  "claude_excluded": true,
+  "luna": {
+    "n": 360,
+    "success": 62,
+    "service_tokens": 260499352,
+    "by_condition": {
+      "A": {
+        "n": 90,
+        "success": 12,
+        "tokens_sum": 66396274,
+        "tokens_median": 696612,
+        "tokens_per_success": 5533023,
+        "duration_median_s": 204
+      },
+      "B": {
+        "n": 90,
+        "success": 20,
+        "tokens_sum": 71938288,
+        "tokens_median": 730031,
+        "tokens_per_success": 3596914,
+        "duration_median_s": 208
+      },
+      "C": {
+        "n": 90,
+        "success": 14,
+        "tokens_sum": 56443492,
+        "tokens_median": 557530,
+        "tokens_per_success": 4031678,
+        "duration_median_s": 255
+      },
+      "D": {
+        "n": 90,
+        "success": 16,
+        "tokens_sum": 65721298,
+        "tokens_median": 627705,
+        "tokens_per_success": 4107581,
+        "duration_median_s": 267
+      }
+    },
+    "failures": {
+      "fails_on_fixed_after_behavioral_v": 277,
+      "passes_fixed_without_behavioral_v": 18,
+      "neither": 3,
+      "categories": {
+        "generated_test_fails_fixed_revision": 277,
+        "success": 62,
+        "oracle_or_policy_failure": 21
+      }
+    }
+  },
+  "terra_confirmatory": {
+    "n": 356,
+    "success": 102,
+    "service_tokens": 188622939,
+    "by_condition": {
+      "A": {
+        "n": 90,
+        "success": 20,
+        "tokens_sum": 51840244,
+        "tokens_median": 539300,
+        "tokens_per_success": 2592012,
+        "duration_median_s": 198
+      },
+      "B": {
+        "n": 89,
+        "success": 30,
+        "tokens_sum": 55800624,
+        "tokens_median": 575437,
+        "tokens_per_success": 1860021,
+        "duration_median_s": 206
+      },
+      "C": {
+        "n": 89,
+        "success": 21,
+        "tokens_sum": 39106096,
+        "tokens_median": 406328,
+        "tokens_per_success": 1862195,
+        "duration_median_s": 243
+      },
+      "D": {
+        "n": 88,
+        "success": 31,
+        "tokens_sum": 41875975,
+        "tokens_median": 433583,
+        "tokens_per_success": 1350838,
+        "duration_median_s": 248
+      }
+    },
+    "failures": {
+      "fails_on_fixed_after_behavioral_v": 248,
+      "passes_fixed_without_behavioral_v": 3,
+      "neither": 3,
+      "categories": {
+        "generated_test_fails_fixed_revision": 248,
+        "oracle_or_policy_failure": 6,
+        "success": 102
+      }
+    }
+  },
+  "kimi_stratum": {
+    "n": 60,
+    "protocol_complete": 41,
+    "success": 16,
+    "service_tokens": 39482244,
+    "by_case": {
+      "main-case-01": {
+        "n": 12,
+        "protocol_complete": 9,
+        "success": 1
+      },
+      "main-case-22": {
+        "n": 12,
+        "protocol_complete": 7,
+        "success": 2
+      },
+      "main-case-23": {
+        "n": 12,
+        "protocol_complete": 9,
+        "success": 6
+      },
+      "main-case-25": {
+        "n": 12,
+        "protocol_complete": 12,
+        "success": 4
+      },
+      "main-case-28": {
+        "n": 12,
+        "protocol_complete": 4,
+        "success": 3
+      }
+    }
+  },
+  "glm_stratum": {
+    "n": 60,
+    "protocol_complete": 46,
+    "success": 15,
+    "service_tokens": 62536166,
+    "by_case": {
+      "main-case-01": {
+        "n": 12,
+        "protocol_complete": 12,
+        "success": 0
+      },
+      "main-case-22": {
+        "n": 12,
+        "protocol_complete": 3,
+        "success": 0
+      },
+      "main-case-23": {
+        "n": 12,
+        "protocol_complete": 9,
+        "success": 5
+      },
+      "main-case-25": {
+        "n": 12,
+        "protocol_complete": 10,
+        "success": 2
+      },
+      "main-case-28": {
+        "n": 12,
+        "protocol_complete": 12,
+        "success": 8
+      }
+    }
+  },
+  "csv_crosscheck": {
+    "path": "/home/luziberto/Downloads/usage-events-2026-09-22.csv",
+    "present": true,
+    "glm-5.2-high": 104647579,
+    "kimi-k3-high": 66194287,
+    "gpt-5.6-sol-medium": 36620258,
+    "note": "Este export não contém as linhas gpt-5.6-luna-medium nem gpt-5.6-terra-medium; esses totais vêm do painel e de exports anteriores."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "amendment_id": "glm-stratum-v1.0",
+  "registered_at": "2026-09-21",
+  "parent_baseline_tag": "main-experiment-baseline-v1.0",
+  "parent_baseline_commit": "ca441ef4c8f11e2367b26eef70f72509c098e75a",
+  "sample_freeze": "config/main_sample_freeze_v1.0.json",
+  "kimi_stratum": "config/kimi_stratum_v1.0.json",
+  "status": "pre_registered_execute",
+  "role": "observational_not_confirmatory",
+  "official_sample": false,
+  "replaces_results_main": false,
+  "replaces_sol_block": false,
+  "confirmatory_inclusion": false,
+  "does_not_reopen_sol_extension_2": true,
+  "does_not_enter_glmm_luna_terra": true,
+  "question": "Sob o mesmo harness e os mesmos 5 casos estratificados do bloco Sol original, o GLM 5.2 completa o protocolo e qual é a taxa V/F observada?",
+  "not_the_question": "O GLM substitui o Sol no contraste confirmatório de três modelos.",
+  "case_ids": [
+    "main-case-01",
+    "main-case-22",
+    "main-case-23",
+    "main-case-25",
+    "main-case-28"
+  ],
+  "case_source": "config/sol_extension_v1.0.json#original_sol.case_ids = freeze sol_stratification",
+  "jobs": 60,
+  "conditions": ["A", "B", "C", "D"],
+  "repetitions": [1, 2, 3],
+  "latin_square": "same as main_queue.latin_square_conditions(case_index)",
+  "model": {
+    "label": "glm",
+    "model_id": "glm-5.2",
+    "params": {"reasoning": "high"},
+    "params_note": "GLM 5.3 não está no catálogo nativo Cursor SDK; glm-5.2 é o pin observacional disponível com reasoning high|max. Bloco fora do confirmatório Luna×Terra."
+  },
+  "results_dir": "results/glm-stratum",
+  "cohort": "glm_stratum",
+  "diagnostics": true,
+  "relation_to_kimi_stratum": "Mesmo desenho espelhado (5 casos × A–D × 3). Kimi stratum permanece separado; células sobrepostas são reexecuções independentes."
+}

@@ -21,9 +21,9 @@ images/
 # Local operational dumps (panel logs, catalog, audit trees, run consoles)
 artifacts/
 
-# Resultados brutos podem conter código e transcrições
-results/raw/
-results/latest
+# Resultados brutos podem conter código, transcrições e objetos do SDK
+results/*
+!results/main/
 results/main/*
 !results/main/.gitkeep
 
