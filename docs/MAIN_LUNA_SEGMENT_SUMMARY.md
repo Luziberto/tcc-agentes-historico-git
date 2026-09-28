@@ -6,7 +6,7 @@
 **Desenho:** 30 casos × 4 condições × 3 repetições = **360/360** unidades Luna  
 **Desvios de protocolo nas unidades oficiais:** **0** (todas com `advance=True` e `analysis_inclusion=true`)  
 **Tokens canônicos (harness `service_total`):** **260 499 352**  
-**Segmento:** Luna apenas — Terra e Sol **não** iniciados  
+**Atualização 2026-09-21:** Terra e Sol foram executados depois deste sumário. A comparação confirmatória está em [`MAIN_LUNA_TERRA_COMPARISON.md`](MAIN_LUNA_TERRA_COMPARISON.md); a disposição do Sol, em [`SOL_DISPOSITION.md`](SOL_DISPOSITION.md).  
 
 Dados: [`docs/data/main_luna_units.csv`](data/main_luna_units.csv) · [`docs/data/main_luna_units.json`](data/main_luna_units.json) · [`docs/data/main_luna_aggregates.json`](data/main_luna_aggregates.json)
 
@@ -109,8 +109,8 @@ Residual USD do pool Ultra: não veio neste recorte (só distribuição % por mo
 
 ## 6. O que este segmento **não** conclui
 
-- Comparação Luna × Terra × Sol  
-- Efeito causal definitivo de histórico ou multiagentes sem modelo misto por caso  
-- Resultado confirmatório final do artigo (faltam 360 Terra + 60 Sol)
+- Comparação Luna × Terra × Sol (Sol não entra; ver [`SOL_DISPOSITION.md`](SOL_DISPOSITION.md))
+- Efeito causal definitivo de histórico ou multiagentes sem modelo misto por caso
+- Resultado confirmatório final do artigo (o modelo misto ainda não foi estimado)
 
-**Próximo passo operacional:** GO explícito para o bloco Terra (360 jobs), ou aprofundar taxonomia qualitativa das 298 falhas Luna.
+**Próximo passo analítico:** modelo misto sobre o conjunto confirmatório Luna × Terra. Sol não entra nesse contraste ([`SOL_DISPOSITION.md`](SOL_DISPOSITION.md)).

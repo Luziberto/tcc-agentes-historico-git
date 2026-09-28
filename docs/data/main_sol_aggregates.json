@@ -1,0 +1,130 @@
+{
+  "by_block": {
+    "ext1": {
+      "n": 60,
+      "ok": 0,
+      "tok": 14129536,
+      "rate": 0.0
+    },
+    "original": {
+      "n": 60,
+      "ok": 0,
+      "tok": 11829073,
+      "rate": 0.0
+    }
+  },
+  "by_cohort": {
+    "extension": {
+      "n": 60,
+      "ok": 0,
+      "tok": 14129536,
+      "rate": 0.0
+    },
+    "original": {
+      "n": 60,
+      "ok": 0,
+      "tok": 11829073,
+      "rate": 0.0
+    }
+  },
+  "by_case": {
+    "main-case-01": {
+      "n": 12,
+      "protocol_complete": 4,
+      "success_among_complete": 0,
+      "incomplete": 8,
+      "tok": 4509380
+    },
+    "main-case-02": {
+      "n": 12,
+      "protocol_complete": 10,
+      "success_among_complete": 0,
+      "incomplete": 2,
+      "tok": 2868973
+    },
+    "main-case-04": {
+      "n": 12,
+      "protocol_complete": 0,
+      "success_among_complete": 0,
+      "incomplete": 12,
+      "tok": 2870242
+    },
+    "main-case-06": {
+      "n": 12,
+      "protocol_complete": 5,
+      "success_among_complete": 0,
+      "incomplete": 7,
+      "tok": 3882022
+    },
+    "main-case-07": {
+      "n": 12,
+      "protocol_complete": 0,
+      "success_among_complete": 0,
+      "incomplete": 12,
+      "tok": 2178160
+    },
+    "main-case-09": {
+      "n": 12,
+      "protocol_complete": 0,
+      "success_among_complete": 0,
+      "incomplete": 12,
+      "tok": 2330139
+    },
+    "main-case-22": {
+      "n": 12,
+      "protocol_complete": 1,
+      "success_among_complete": 0,
+      "incomplete": 11,
+      "tok": 2142269
+    },
+    "main-case-23": {
+      "n": 12,
+      "protocol_complete": 0,
+      "success_among_complete": 0,
+      "incomplete": 12,
+      "tok": 1220851
+    },
+    "main-case-25": {
+      "n": 12,
+      "protocol_complete": 2,
+      "success_among_complete": 0,
+      "incomplete": 10,
+      "tok": 3019219
+    },
+    "main-case-28": {
+      "n": 12,
+      "protocol_complete": 0,
+      "success_among_complete": 0,
+      "incomplete": 12,
+      "tok": 937354
+    }
+  },
+  "outcomes_incomplete": {
+    "no_test_generated": 73,
+    "valid_failure": 25
+  },
+  "outcomes_observed": {
+    "valid_failure": 22
+  },
+  "failure_categories_observed": {
+    "generated_test_fails_fixed_revision": 4,
+    "oracle_or_policy_failure": 18
+  },
+  "incomplete_by_error_count": {
+    "1": 25,
+    "3": 37,
+    "2": 36
+  },
+  "incomplete_with_test": 25,
+  "incomplete_without_test": 73,
+  "phase_status_patterns_incomplete": {
+    "error|finished|error|error": 28,
+    "finished|finished|error|error": 22,
+    "finished|finished|finished|error": 12,
+    "error|finished|finished|finished": 11,
+    "error|finished|finished|error": 6,
+    "finished|error|finished|error": 5,
+    "error|error|finished|error": 5,
+    "error|error|finished|finished": 3
+  }
+}
