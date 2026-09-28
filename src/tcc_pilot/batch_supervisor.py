@@ -109,7 +109,14 @@ def find_completed_result(
     ]
     candidates.sort(key=lambda path: path.stat().st_mtime, reverse=True)
     for path in candidates:
-        record = json.loads((path / "record.json").read_text(encoding="utf-8"))
+        record_path = path / "record.json"
+        try:
+            raw = record_path.read_text(encoding="utf-8").strip()
+            if not raw:
+                continue
+            record = json.loads(raw)
+        except (OSError, ValueError, json.JSONDecodeError):
+            continue
         if not (record.get("evaluation") or {}):
             continue
         gate = evaluate_gates(record, expected_prompts_sha256=expected_prompts_sha256)
