@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import importlib.metadata
 import json
+import os
+import re
 import shutil
 import time
 import uuid
@@ -36,6 +38,51 @@ from .workspace import materialize_workspace, verify_workspace_truncation
 CONTROLLED_BUILTIN_TOOLS = ("read", "grep", "glob", "ls", "mcp")
 CONTROLLED_DISALLOWED_TOOLS = ("shell", "task", "webSearch")
 SETTLE_BACKOFF_SECONDS = (1, 2, 4, 8, 15)
+PHASE_DIAGNOSTICS_ENV = "TCC_PHASE_DIAGNOSTICS"
+SECRET_ATTRIBUTE_HINTS = ("api_key", "apikey", "token", "secret", "password", "authorization")
+
+
+def phase_diagnostics_enabled() -> bool:
+    """Opt-in raw capture. Official runs leave this off and are unaffected."""
+    return os.environ.get(PHASE_DIAGNOSTICS_ENV, "") not in ("", "0", "false", "False")
+
+
+def _is_secret(name: str) -> bool:
+    lowered = name.lower()
+    return any(hint in lowered for hint in SECRET_ATTRIBUTE_HINTS)
+
+
+def _describe(obj: Any, *, depth: int = 0) -> Any:
+    """Best-effort JSON view of an SDK object, including private-ish attributes."""
+    if obj is None or isinstance(obj, (bool, int, float)):
+        return obj
+    if isinstance(obj, str):
+        return obj[:4000]
+    if depth >= 3:
+        return repr(obj)[:2000]
+    if isinstance(obj, (list, tuple)):
+        return [_describe(item, depth=depth + 1) for item in list(obj)[:50]]
+    if isinstance(obj, dict):
+        return {
+            str(k): "<redacted>" if _is_secret(str(k)) else _describe(v, depth=depth + 1)
+            for k, v in list(obj.items())[:50]
+        }
+    out: dict[str, Any] = {"__type__": type(obj).__name__}
+    for name in sorted(set(dir(obj))):
+        if name.startswith("__"):
+            continue
+        if _is_secret(name):
+            out[name] = "<redacted>"
+            continue
+        try:
+            value = getattr(obj, name)
+        except Exception as exc:
+            out[name] = f"<getattr failed: {type(exc).__name__}>"
+            continue
+        if callable(value):
+            continue
+        out[name] = _describe(value, depth=depth + 1)
+    return out
 
 
 def _sdk_imports() -> dict[str, Any]:
@@ -157,13 +204,31 @@ def _execute_phase(
     phase_dir.mkdir(parents=True, exist_ok=True)
     phase.status = "running"
     phase.agent_id = str(getattr(agent, "agent_id", ""))
+    diagnostics = phase_diagnostics_enabled()
+    diag: dict[str, Any] = {"phase_index": phase.index, "role": phase.role, "stream": []}
+
+    def _dump_diagnostics() -> None:
+        if not diagnostics:
+            return
+        path = phase_dir / f"phase_{phase.index:02d}_diagnostics.json"
+        try:
+            body = json.dumps(diag, indent=2, default=repr)
+            path.write_text(re.sub(r"crsr_[A-Za-z0-9_-]+", "<redacted>", body), encoding="utf-8")
+        except Exception as exc:  # diagnostics must never break a run
+            diag["dump_error"] = f"{type(exc).__name__}: {exc}"
+
     try:
         # Idempotency-Key is only supported for cloud Send (v1); local runtime rejects it.
         run = agent.send(prompt)
         phase.sdk_run_id = str(getattr(run, "id", ""))
         if token_stop is not None:
             token_stop.reset_phase_stream()
+        stream_error = ""
         for message in run.messages():
+            if getattr(message, "type", "") == "status":
+                # RunResult carries no error field; the cause only appears here.
+                if str(getattr(message, "status", "")).upper() == "ERROR":
+                    stream_error = str(getattr(message, "message", "") or "")
             if getattr(message, "type", "") == "tool_call":
                 phase.tool_calls.append(
                     {
@@ -171,11 +236,26 @@ def _execute_phase(
                         "status": str(getattr(message, "status", "")),
                     }
                 )
+            if diagnostics:
+                diag["stream"].append(
+                    {
+                        "at": utc_now(),
+                        "type": str(getattr(message, "type", "")),
+                        "message": _describe(message),
+                    }
+                )
             if token_stop is not None:
                 token_stop.on_stream_message(message, phase_index=phase.index, run=run)
         result = run.wait()
+        if diagnostics:
+            diag["result"] = _describe(result)
+            diag["run_after_wait"] = _describe(run)
+            diag["result_repr"] = repr(result)[:4000]
         report = str(getattr(result, "result", "") or getattr(run, "result", ""))
         phase.status = str(getattr(result, "status", "finished"))
+        if stream_error and not phase.error_message:
+            phase.error_type = phase.error_type or "SDKStatusError"
+            phase.error_message = stream_error[:2000]
         phase.duration_ms = int(getattr(result, "duration_ms", 0) or 0)
         phase.tokens = _token_record(getattr(result, "usage", None))
         if token_stop is not None:
@@ -187,11 +267,21 @@ def _execute_phase(
             transcript_path.write_text(str(transcript), encoding="utf-8")
             phase.transcript_file = transcript_name
         except Exception as exc:
-            phase.error_message = f"Transcript unavailable: {type(exc).__name__}"
+            prefix = f"{phase.error_message} | " if phase.error_message else ""
+            phase.error_message = f"{prefix}Transcript unavailable: {type(exc).__name__}"
         report_name = f"phase_{phase.index:02d}_{phase.role}.md"
         (phase_dir / report_name).write_text(report + "\n", encoding="utf-8")
         phase.report_file = report_name
         raw_cents, charged_cents, settled = _usage_totals(agent, settle=True)
+        if diagnostics:
+            diag["usage_settled"] = settled
+            try:
+                diag["agent_usage"] = _describe(agent.get_usage())
+            except Exception as exc:
+                diag["agent_usage"] = f"<get_usage failed: {type(exc).__name__}: {exc}>"
+            diag["report_chars"] = len(report)
+            diag["phase_status"] = phase.status
+            _dump_diagnostics()
         if settled and raw_cents is not None and charged_cents is not None:
             baseline_raw = previous_raw_cents if previous_raw_cents is not None else 0.0
             baseline_charged = previous_charged_cents if previous_charged_cents is not None else 0.0
@@ -212,12 +302,16 @@ def _execute_phase(
             f"token_stop_threshold reached (job_tokens may overshoot by one turn)"
         )
         phase.finished_at = utc_now()
+        diag["raised"] = "TokenStopThresholdExceeded"
+        _dump_diagnostics()
         raise
     except Exception as exc:
         phase.status = "error"
         phase.error_type = type(exc).__name__
         phase.error_message = str(exc)[:2000]
         phase.finished_at = utc_now()
+        diag["raised"] = f"{type(exc).__name__}: {exc}"
+        _dump_diagnostics()
         raise
 
 
