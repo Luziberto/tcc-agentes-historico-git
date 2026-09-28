@@ -1,6 +1,8 @@
 # Emenda Sol — protocolo de extensão (pré-execução)
 
-**Status:** emenda pré-registrada · **HOLD** de execução Sol até a tag `sol-extension-amendment-v1.0`.  
+**Status da coleta (2026-09-21):** Sol original e Extensão 1 executados. Extensão 2 **não** executada. Decisão de análise em [`SOL_DISPOSITION.md`](SOL_DISPOSITION.md). O restante deste arquivo é o registro pré-execução e não foi reescrito depois dos resultados.
+
+**Status original:** emenda pré-registrada · **HOLD** de execução Sol até a tag `sol-extension-amendment-v1.0`.  
 **Parent baseline:** `main-experiment-baseline-v1.0` @ `ca441ef4c8f11e2367b26eef70f72509c098e75a`  
 **Config:** `config/sol_extension_v1.0.json`  
 **Não altera:** freeze/fila das **780** unidades, digest SHA da queue, nem a tag baseline.

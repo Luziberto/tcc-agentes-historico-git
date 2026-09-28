@@ -32,7 +32,7 @@
         "reasoning": "medium",
         "fast": "false"
       },
-      "enabled": false,
+      "enabled": true,
       "use": "subamostra estratificada confirmat\u00f3ria (60 jobs)"
     }
   ]

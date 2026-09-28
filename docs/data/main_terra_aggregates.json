@@ -1,0 +1,316 @@
+{
+  "official_advance": {
+    "all": {
+      "n": 360,
+      "ok": 102,
+      "tok": 191031649,
+      "rate": 0.2833333333333333
+    }
+  },
+  "by_condition_official": {
+    "A": {
+      "n": 90,
+      "ok": 20,
+      "tok": 51840244,
+      "rate": 0.2222222222222222
+    },
+    "B": {
+      "n": 90,
+      "ok": 30,
+      "tok": 56571673,
+      "rate": 0.3333333333333333
+    },
+    "C": {
+      "n": 90,
+      "ok": 21,
+      "tok": 39423400,
+      "rate": 0.23333333333333334
+    },
+    "D": {
+      "n": 90,
+      "ok": 31,
+      "tok": 43196332,
+      "rate": 0.34444444444444444
+    }
+  },
+  "by_condition_confirmatory": {
+    "A": {
+      "n": 90,
+      "ok": 20,
+      "tok": 51840244,
+      "rate": 0.2222222222222222
+    },
+    "B": {
+      "n": 89,
+      "ok": 30,
+      "tok": 55800624,
+      "rate": 0.33707865168539325
+    },
+    "C": {
+      "n": 89,
+      "ok": 21,
+      "tok": 39106096,
+      "rate": 0.23595505617977527
+    },
+    "D": {
+      "n": 88,
+      "ok": 31,
+      "tok": 41875975,
+      "rate": 0.3522727272727273
+    }
+  },
+  "by_case_confirmatory": {
+    "main-case-01": {
+      "n": 12,
+      "ok": 0,
+      "tok": 6929911,
+      "rate": 0.0
+    },
+    "main-case-02": {
+      "n": 12,
+      "ok": 0,
+      "tok": 3515643,
+      "rate": 0.0
+    },
+    "main-case-03": {
+      "n": 12,
+      "ok": 1,
+      "tok": 8004993,
+      "rate": 0.08333333333333333
+    },
+    "main-case-04": {
+      "n": 12,
+      "ok": 0,
+      "tok": 5927754,
+      "rate": 0.0
+    },
+    "main-case-05": {
+      "n": 12,
+      "ok": 0,
+      "tok": 6119180,
+      "rate": 0.0
+    },
+    "main-case-06": {
+      "n": 12,
+      "ok": 7,
+      "tok": 6233617,
+      "rate": 0.5833333333333334
+    },
+    "main-case-07": {
+      "n": 11,
+      "ok": 0,
+      "tok": 7063773,
+      "rate": 0.0
+    },
+    "main-case-08": {
+      "n": 12,
+      "ok": 9,
+      "tok": 5453886,
+      "rate": 0.75
+    },
+    "main-case-09": {
+      "n": 12,
+      "ok": 0,
+      "tok": 6379855,
+      "rate": 0.0
+    },
+    "main-case-10": {
+      "n": 12,
+      "ok": 0,
+      "tok": 8426741,
+      "rate": 0.0
+    },
+    "main-case-11": {
+      "n": 12,
+      "ok": 10,
+      "tok": 4905179,
+      "rate": 0.8333333333333334
+    },
+    "main-case-12": {
+      "n": 12,
+      "ok": 5,
+      "tok": 5817653,
+      "rate": 0.4166666666666667
+    },
+    "main-case-13": {
+      "n": 12,
+      "ok": 0,
+      "tok": 4757218,
+      "rate": 0.0
+    },
+    "main-case-14": {
+      "n": 12,
+      "ok": 4,
+      "tok": 3461787,
+      "rate": 0.3333333333333333
+    },
+    "main-case-15": {
+      "n": 11,
+      "ok": 0,
+      "tok": 7919113,
+      "rate": 0.0
+    },
+    "main-case-16": {
+      "n": 11,
+      "ok": 0,
+      "tok": 8222413,
+      "rate": 0.0
+    },
+    "main-case-17": {
+      "n": 12,
+      "ok": 7,
+      "tok": 5415706,
+      "rate": 0.5833333333333334
+    },
+    "main-case-18": {
+      "n": 12,
+      "ok": 8,
+      "tok": 4411757,
+      "rate": 0.6666666666666666
+    },
+    "main-case-19": {
+      "n": 11,
+      "ok": 0,
+      "tok": 7721181,
+      "rate": 0.0
+    },
+    "main-case-20": {
+      "n": 12,
+      "ok": 2,
+      "tok": 8297408,
+      "rate": 0.16666666666666666
+    },
+    "main-case-21": {
+      "n": 12,
+      "ok": 10,
+      "tok": 5724351,
+      "rate": 0.8333333333333334
+    },
+    "main-case-22": {
+      "n": 12,
+      "ok": 1,
+      "tok": 7019104,
+      "rate": 0.08333333333333333
+    },
+    "main-case-23": {
+      "n": 12,
+      "ok": 8,
+      "tok": 4623567,
+      "rate": 0.6666666666666666
+    },
+    "main-case-24": {
+      "n": 12,
+      "ok": 7,
+      "tok": 10709586,
+      "rate": 0.5833333333333334
+    },
+    "main-case-25": {
+      "n": 12,
+      "ok": 0,
+      "tok": 6119580,
+      "rate": 0.0
+    },
+    "main-case-26": {
+      "n": 12,
+      "ok": 2,
+      "tok": 7577048,
+      "rate": 0.16666666666666666
+    },
+    "main-case-27": {
+      "n": 12,
+      "ok": 0,
+      "tok": 5775707,
+      "rate": 0.0
+    },
+    "main-case-28": {
+      "n": 12,
+      "ok": 11,
+      "tok": 4809216,
+      "rate": 0.9166666666666666
+    },
+    "main-case-29": {
+      "n": 12,
+      "ok": 1,
+      "tok": 6034195,
+      "rate": 0.08333333333333333
+    },
+    "main-case-30": {
+      "n": 12,
+      "ok": 9,
+      "tok": 5245817,
+      "rate": 0.75
+    }
+  },
+  "by_context_confirmatory": {
+    "history": {
+      "n": 177,
+      "ok": 61,
+      "tok": 97676599,
+      "rate": 0.3446327683615819
+    },
+    "snapshot": {
+      "n": 179,
+      "ok": 41,
+      "tok": 90946340,
+      "rate": 0.22905027932960895
+    }
+  },
+  "by_orchestration_confirmatory": {
+    "multi": {
+      "n": 177,
+      "ok": 52,
+      "tok": 80982071,
+      "rate": 0.2937853107344633
+    },
+    "single": {
+      "n": 179,
+      "ok": 50,
+      "tok": 107640868,
+      "rate": 0.27932960893854747
+    }
+  },
+  "failure_categories_official": {
+    "generated_test_fails_fixed_revision": 251,
+    "oracle_or_policy_failure": 6,
+    "no_test_generated": 1
+  },
+  "failure_categories_confirmatory": {
+    "generated_test_fails_fixed_revision": 248,
+    "oracle_or_policy_failure": 6
+  },
+  "outcomes_official": {
+    "valid_failure": 257,
+    "valid_success": 102,
+    "no_test_generated": 1
+  },
+  "incomplete_units": [
+    {
+      "unit_id": "main-case-07-D-terra-r3",
+      "phase_statuses": "finished|finished|finished|error",
+      "model_outcome": "no_test_generated",
+      "failure_category": "no_test_generated",
+      "service_total_tokens": 324345
+    },
+    {
+      "unit_id": "main-case-15-B-terra-r1",
+      "phase_statuses": "finished|error|finished|finished",
+      "model_outcome": "valid_failure",
+      "failure_category": "generated_test_fails_fixed_revision",
+      "service_total_tokens": 771049
+    },
+    {
+      "unit_id": "main-case-16-D-terra-r1",
+      "phase_statuses": "error|finished|finished|finished",
+      "model_outcome": "valid_failure",
+      "failure_category": "generated_test_fails_fixed_revision",
+      "service_total_tokens": 996012
+    },
+    {
+      "unit_id": "main-case-19-C-terra-r3",
+      "phase_statuses": "finished|error|finished|finished",
+      "model_outcome": "valid_failure",
+      "failure_category": "generated_test_fails_fixed_revision",
+      "service_total_tokens": 317304
+    }
+  ]
+}
