@@ -16,6 +16,11 @@ done
 
 for label in v f; do
   tag_suffix=$([ "$label" = v ] && echo vulnerable || echo fixed)
+  tree="$AUDIT/$label"
+  if [ -f "$tree/.gitmodules" ]; then
+    echo "== submodule init $CASE_ID/$label"
+    git -C "$tree" submodule update --init --recursive
+  fi
   ctx="$BUILD/$label"
   rm -rf "$ctx"
   mkdir -p "$ctx"

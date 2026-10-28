@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "wave-spend-20-v1.0",
+  "registered_at": "2026-10-12",
+  "budget_usd": 20,
+  "quota_reference_usd": 420,
+  "does_not_touch": [
+    "results/main",
+    "confirmatory_inclusion",
+    "fila 780",
+    "GLMM Luna×Terra"
+  ],
+  "goal": "Calibrar custo real na conta nova e abrir a extensão dos 25 casos sem comprometer o orçamento total.",
+  "recommended_limits": {
+    "grok_extend25": {
+      "limit_jobs": 12,
+      "pool": "Cursor Models",
+      "note": "12 unidades ≈ 1 caso completo (4×3). Não consome o pool Other se o painel separar como na coleta anterior."
+    },
+    "glm_extend25": {
+      "limit_jobs": 10,
+      "pool": "Other Models",
+      "note": "Painel histórico ~US$0,75/unidade → 10 ≈ US$7–8. Pare se Other Models subir ~4,8 p.p. (20/420)."
+    }
+  },
+  "stop_rules": [
+    "Parar ao atingir budget_usd medido no painel desde o snapshot inicial.",
+    "Parar se bloqueio de cibersegurança em fase 3 ou 4.",
+    "Não aumentar limit depois de ver taxa de sucesso."
+  ]
+}

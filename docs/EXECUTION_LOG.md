@@ -704,3 +704,30 @@ Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
 - Sucessos por caso: 01: 4 · 22: 1 · 23: 11 · 25: 5 · 28: 12
 - Incompletas (6): predominam `cancelled`, quatro no Django (caso 22); uma unidade com teste V/F teve a fase 4 cancelada depois do artefato
 - Export `usage-events-2026-09-28`: `grok-4.7-medium` 75 911 318 tokens (245 eventos na janela da fila, 75 902 190; 1 sonda anterior, 9 128). Harness das 60: 70 800 383. `grok-4.7-xhigh` e `grok-bot` ficam fora. Custo no CSV é `Included`, sem percentual de cota.
+
+## wave-spend-20 — leva caso 02 COMPLETE na conta errada (2026-10-12)
+
+- Pré-registro: `config/wave_spend_20_v1.0.json` · log: `logs/wave_spend_20_20261012.log`
+- **Erro operacional:** chave da conta **US$ 400** no `.env`; leva inteira debitou essa conta (Other ~3,3%, glm-5.2-high ~2,9% informado pelo painel).
+- Grok extend25 `main-case-02`: **12/12** protocolo completo · **12/12** sucesso V/F · Σ **6 140 952** · `results/grok-extend25/`
+- GLM extend25 `main-case-02`: **10/10** protocolo completo · **4/10** sucesso V/F · Σ **4 909 160** · `results/glm-extend25/`
+- **STOP** na conta US$ 400 para extend25 caso 02 (células já gravadas).
+- `.env` trocado para conta **US$ 20** (2026-10-12 tarde); SDK lista 45 modelos OK.
+- Próximo GO: snapshot % na conta US$ 20; retomar com `--limit` em `main-case-03+` (runner faz `skip` no caso 02).
+
+## extend25-usd400 — retomada após Docker 04 (2026-10-27)
+
+- Conta: **US$ 400** (`.env`) · imagens Docker: `main-case-04` … `07` via `rebuild_case_images.sh`
+- Noite anterior parou em `main-case-04:vulnerable` ausente; GLM da fila não rodou.
+- Relançamento: `GROK_LIMIT=18` `GLM_LIMIT=14` · log `logs/overnight_extend25_usd400_20261027T100345.log` · PID fila ~335249
+- Retries Grok caso 03: C-r3, A-r3, B-r3 (B-r2 mantido completo); depois fila 04+
+
+## extend25 — falha bridge GLM + correção (2026-10-27 tarde)
+
+- Leva `20261027T100345` terminou 14:32; Grok +18 (caso 04 completo, início 05); GLM +14 em ~10s com `Connection refused` / bridge SDK (0 tokens).
+- **Causa provável:** transição Grok→GLM sem pausa; bridge local do Cursor recusou conexão.
+- **Correção:** `archive_bridge_failures.py`; runner ignora artefatos bridge 0-token; `--limit` só conta jobs com tokens ou protocolo completo; pausa 90s antes do bloco GLM no script overnight.
+- **Arquivado:** 3 Grok (05-A) + 14 GLM em `archived/20261027T150600`.
+- **Retry:** `logs/glm_retry_probe_20261027.log` · GLM `--all --limit 3` (probe em `03-C-glm-r1`).
+- **Leva caso 03:** GLM `--limit 9` + Grok `--limit 2` · script `run_case03_glm9_grok2.sh` · **03 fechado 12/12** Grok+GLM (2026-10-28).
+- **Noite extend25:** `run_overnight_extend25_usd400.sh` · Docker **08–12** + Grok **18** + GLM **14** · log `overnight_extend25_usd400_*.log` mais recente.
