@@ -10,7 +10,7 @@ LOG="$LOG_DIR/overnight_extend25_usd400_${STAMP}.log"
 
 GROK_LIMIT="${GROK_LIMIT:-18}"
 GLM_LIMIT="${GLM_LIMIT:-14}"
-DOCKER_CASES="${DOCKER_CASES:-08 09 10 11 12}"
+DOCKER_CASES="${DOCKER_CASES:-13 14 15}"
 
 {
   echo "=== overnight extend25 start $(date -Iseconds) ==="
