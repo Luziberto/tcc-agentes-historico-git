@@ -1,0 +1,66 @@
+{
+  "generated": "2026-11-16",
+  "usage_exports": {
+    "composer_slice": "docs/data/usage-events-2026-11-16_composer_slice.csv",
+    "composer_slice_range_utc": {
+      "min": "2026-11-12T00:01:27.535000+00:00",
+      "max": "2026-11-12T13:50:42.704000+00:00"
+    },
+    "glm_extend_slice": "/home/luziberto/Downloads/usage-events-2026-11-16.csv",
+    "glm_extend_slice_range_utc": {
+      "min": "2026-11-12T13:51:47.516000+00:00",
+      "max": "2026-11-16T20:13:03.157000+00:00"
+    }
+  },
+  "csv_note": "Coluna Cost contém Included. Dois recortes sem sobreposição.",
+  "composer_all30": {
+    "binding": 360,
+    "protocol_complete": 257,
+    "vf_success": 75,
+    "service_total_tokens": 468315586,
+    "csv_pin_composer_2_5_fast_in_job_windows": 570102228,
+    "csv_composer_2_5_stack_residual_in_windows": 498842,
+    "csv_composer_2_5_pre_queue_utc_00_03": 874331,
+    "csv_over_harness_fast_only": 1.217,
+    "harness_window_utc": {
+      "start": "2026-11-12T05:13:49.580353+00:00",
+      "end": "2026-11-12T11:19:35.802389+00:00"
+    },
+    "crossref_csv": "docs/data/usage_crossref_2026-11-16_composer.csv",
+    "logs": "logs/composer_all30_shard*of5_20261112T021349.log"
+  },
+  "glm_extend25": {
+    "binding": 202,
+    "of": 300,
+    "protocol_complete": 152,
+    "vf_success": 21,
+    "service_total_tokens": 189499817,
+    "job_tokens": 322079706,
+    "unbound": 98,
+    "next": "main-case-18 A r2"
+  },
+  "grok_extend25": {
+    "binding": 300,
+    "protocol_complete": 224,
+    "vf_success": 100,
+    "service_total_tokens": 365262692,
+    "unchanged_since": "2026-11-12"
+  },
+  "wave_2026_11_16": {
+    "log": "logs/glm_extend25_rest_20261116T130114.log",
+    "ended_local": "2026-11-16T16:06:57-03:00",
+    "cells": 29,
+    "protocol_complete": 20,
+    "vf_success": 7,
+    "service_total_tokens": 33227328,
+    "job_tokens": 51015829,
+    "usd_est_at_0_40_per_million_job_tokens": 20.41,
+    "csv_glm_5_2_high_included": 57763499,
+    "composer_stack_in_glm_windows": 1615074,
+    "by_case": {
+      "main-case-16": {"n": 7, "protocol": 2, "vf": 0},
+      "main-case-17": {"n": 12, "protocol": 9, "vf": 0},
+      "main-case-18": {"n": 10, "protocol": 9, "vf": 7}
+    }
+  }
+}

@@ -42,6 +42,8 @@ A leva `wave_spend_20_20261012` rodou com a chave da conta **US$ 400**, não a d
 
 Painel na conta de US$ 400 após a leva (informado pelo pesquisador): Other Models **3,3%** (6,9M), linha `glm-5.2-high` **2,9%** (6,2M).
 
+**Atualização 2026-10-30 (mesma conta US$ 400, extend25):** painel **61,6%** em `glm-5.2-high`, **6,4%** em `grok-4.7-medium`; cruzamento export × timestamps do harness em **`docs/USAGE_CROSSREF_2026-10-30.md`**. A conta US$ 20 permanece para levas calibradas pós-caso-02; o `.env` ativo segue US$ 400 para volume extend25.
+
 Os registros em `results/grok-extend25/` e `results/glm-extend25/` **permanecem válidos** para análise, mas o **dólar** dessa leva pertence à conta de US$ 400. A partir de 2026-10-12T18:06-03, o `.env` aponta para a conta US$ 20; próximas unidades (caso 03+) debitam a conta nova. Células já gravadas do caso 02 são ignoradas pelo runner (`skip`).
 
 ## Receita recomendada (dentro de ~US$ 20)

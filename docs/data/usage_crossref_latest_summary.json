@@ -1,0 +1,107 @@
+{
+  "usage_csv": "/home/luziberto/Downloads/usage-events-2026-11-11(1).csv",
+  "csv_event_count": 19791,
+  "csv_range_utc": {
+    "min": "2026-10-13T04:55:09.890000+00:00",
+    "max": "2026-11-11T17:28:48.694000+00:00"
+  },
+  "job_count": 459,
+  "cohort_totals": {
+    "glm_extend25": {
+      "jobs": 159,
+      "harness_service_tokens": 147805122,
+      "csv_protocol_tokens": 229139351,
+      "csv_composer_tokens": 57332947
+    },
+    "grok_extend25": {
+      "jobs": 300,
+      "harness_service_tokens": 365262692,
+      "csv_protocol_tokens": 446625367,
+      "csv_composer_tokens": 155591548
+    }
+  },
+  "excluded_manual": [
+    {
+      "id": "2026-11-05-grok-medium-89.7k",
+      "note": "Painel Nov 5, 07:39 PM, Included, grok-4.7-medium, 89.7K. Pesquisador: ignorar na vincula\u00e7\u00e3o. Fila do harness encerrou 15:01 -03.",
+      "events": 1,
+      "tokens": 89735
+    }
+  ],
+  "unassigned_tokens_by_model": {
+    "grok-4.7-xhigh": 1754167316,
+    "composer-2.5": 1346009591,
+    "grok-bot-default": 587882958,
+    "cursor-grok-4.5-high": 107567536,
+    "composer-2.5-fast": 39864051,
+    "grok-4.7-medium": 33969093,
+    "glm-5.2-high": 24494841,
+    "cursor-grok-4.6-high": 22808393,
+    "grok-bot-knowledge-work": 11417931,
+    "kimi-k3-max": 9999942,
+    "muse-wonder-1.0-high": 9966305,
+    "claude-4.5-sonnet": 7909366,
+    "grok-bot-automation": 7242439,
+    "gemini-4-argon-medium": 4981115,
+    "grok-4.7-high": 1025372,
+    "grok-bot-cua": 935130,
+    "grok-4.7-xhigh-fast": 726588,
+    "cursor-grok-4.6-xhigh": 419507,
+    "grok-4.7": 243297,
+    "grok-4.7-high-fast": 230561,
+    "gemini-3.1-pro": 84762,
+    "gemini-2.5-flash": 59079,
+    "gemini-3.7-flash-high": 16454,
+    "auto": 0,
+    "grok-4.7-low": 0,
+    "claude-fable-5-1-thinking-high": 0
+  },
+  "overnight_waves": [
+    {
+      "log": "overnight_extend25_usd400_20261027T100345.log",
+      "start_utc": "2026-10-27T13:03:45+00:00",
+      "end_utc": "2026-10-27T17:32:45+00:00",
+      "grok_4_7_medium": 22121418,
+      "glm_5_2_high": 0,
+      "composer_2_5": 9420251,
+      "grok_4_7_xhigh": 1750843
+    },
+    {
+      "log": "overnight_extend25_usd400_20261028T011827.log",
+      "start_utc": "2026-10-28T04:18:27+00:00",
+      "end_utc": "2026-10-28T10:33:27+00:00",
+      "grok_4_7_medium": 33333986,
+      "glm_5_2_high": 18646677,
+      "composer_2_5": 4943957,
+      "grok_4_7_xhigh": 0
+    },
+    {
+      "log": "overnight_extend25_usd400_20261029T003456.log",
+      "start_utc": "2026-10-29T03:34:56+00:00",
+      "end_utc": "2026-10-29T11:13:07+00:00",
+      "grok_4_7_medium": 27723465,
+      "glm_5_2_high": 33904005,
+      "composer_2_5": 22337507,
+      "grok_4_7_xhigh": 0
+    },
+    {
+      "log": "overnight_extend25_usd400_20261029T153516.log",
+      "start_utc": "2026-10-29T18:35:16+00:00",
+      "end_utc": "2026-10-30T01:32:08+00:00",
+      "grok_4_7_medium": 35275900,
+      "glm_5_2_high": 16701783,
+      "composer_2_5": 34246975,
+      "grok_4_7_xhigh": 20130756
+    },
+    {
+      "log": "overnight_extend25_usd400_20261029T225639.log",
+      "start_utc": "2026-10-30T01:56:39+00:00",
+      "end_utc": "2026-10-30T10:01:02+00:00",
+      "grok_4_7_medium": 26109282,
+      "glm_5_2_high": 52821380,
+      "composer_2_5": 15818126,
+      "grok_4_7_xhigh": 613661
+    }
+  ],
+  "per_job_csv": "/home/luziberto/Github/Pessoal/Tcc/piloto_tcc_agentes/docs/data/usage_crossref_2026-11-11.csv"
+}

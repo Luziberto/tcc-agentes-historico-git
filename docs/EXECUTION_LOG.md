@@ -731,3 +731,49 @@ Pool UI (researcher): `gpt-5.6-luna-medium` · **3.3M** tokens · **0.5%**.
 - **Retry:** `logs/glm_retry_probe_20261027.log` · GLM `--all --limit 3` (probe em `03-C-glm-r1`).
 - **Leva caso 03:** GLM `--limit 9` + Grok `--limit 2` · script `run_case03_glm9_grok2.sh` · **03 fechado 12/12** Grok+GLM (2026-10-28).
 - **Noite extend25:** `run_overnight_extend25_usd400.sh` · Docker **08–12** + Grok **18** + GLM **14** · log `overnight_extend25_usd400_*.log` mais recente.
+- **Leva 2026-10-29 manhã:** Grok **20** + GLM **16** · Docker **13–15** · fim 08:13 → GROK **90**/300 · GLM **65**/300.
+
+## extend25-usd400 — overnight 29→30/10 + cruzamento usage (2026-10-30)
+
+- **Overnight:** `logs/overnight_extend25_usd400_20261029T225639.log` · Grok **22** + GLM **18** · fim **07:01** → cohort **GROK 138/300** (118 ok, 50 V/F) · **GLM 103/300** (85 ok, 8 V/F).
+- **Painel** (ciclo 12 out–12 nov): Other **62,3%** · `glm-5.2-high` **193,6M / 61,6%** · Cursor Models **23,6%** · `grok-4.7-medium` **208,5M / 6,4%** · `grok-4.7-xhigh` **290M / 5,9%** (fora do pin SDK).
+- **Export:** `usage-events-2026-10-30(1).csv` cruzado com `started_at`/`finished_at` dos `record.json` · doc **`docs/USAGE_CROSSREF_2026-10-30.md`** · CSV **`docs/data/usage_crossref_2026-10-30.csv`** · script **`scripts/crossref_usage_events.py`**.
+- **Calibração:** Grok CSV ≈ harness (+5%); GLM CSV > harness (~+65%) — US$/unidade GLM via **Δ% painel por leva**. Composer/xhigh/bots **não** entram no custo protocolo extend25.
+- **Alerta operacional:** leva `…153516` (29/10 tarde) teve **~20M tokens xhigh** no horário da fila — separar de `grok-4.7-medium` na redação.
+
+## extend25 — exclusão de painel na vinculação (2026-11-05)
+
+- Linha **fora do protocolo:** `Nov 5, 07:39 PM` · Included · `grok-4.7-medium` · **89.7K**.
+- A fila do harness encerrou às **15:01 -03**. Esse lançamento não entra em job nem no total não atribuído.
+- Regra em `scripts/crossref_usage_events.py` (`2026-11-05-grok-medium-89.7k`): modelo `grok-4.7-medium`, 89 650–89 749 tokens, janela 19:37–19:41 UTC ou 22:37–22:41 UTC (19:39 -03).
+- **Aplicada em 2026-11-11:** 1 evento, **89 735** tokens, `2026-11-05T19:39:01Z`.
+
+## extend25 — cruzamento usage 11 nov 2026
+
+- **Painel** (ciclo 12 out–12 nov): Cursor Models **4,4B / 72%** · `grok-4.7-medium` **486,7M / 14,1%** · `grok-4.7-xhigh` **2,2B / 43,8%** (fora do pin) · Other Models **485,8M / 100%** · `glm-5.2-high` **276,5M / 85,3%**.
+- **Export:** `usage-events-2026-11-11(1).csv` · doc **`docs/USAGE_CROSSREF_2026-11-11.md`** · CSV **`docs/data/usage_crossref_2026-11-11.csv`**.
+- **Identidade (duas somas):** Grok medium CSV 480 993 720 + 12 out 6 140 952 = 487 134 672 vs painel 486,7M. GLM high CSV 253 324 667 + 12 out 6 171 029 + Free 16 980 566 = 276 476 262 vs painel 276,5M.
+- **Harness:** Grok extend25 **300/300** · `service_total` **365 262 692**. GLM extend25 **159/300** · **147 805 122**.
+- **Testes novos** (job iniciado após 30 out 14:49 UTC): Grok **162** · harness 199 074 546 · CSV medium 278 576 640. GLM **56** · harness 45 101 723 · CSV high Included 65 890 699.
+- xhigh, composer, bots, Qwen (`User API Key`) e a linha de 89 735 ficam fora do pin.
+
+## extend25 — conciliação 12 nov 2026 (saldo US$ 25)
+
+- **Sem export novo.** O CSV de 11 nov termina em **17:28:48 UTC**. As 14 células de GLM posteriores ficam só no harness.
+- **Identidade antiga preservada:** Grok **300** / service **365 262 692**. GLM dentro do CSV **159** / **147 805 122**.
+- **GLM agora:** **173/300** vinculadas, protocolo **132**, V/F **14**, service **156 272 489**. Próxima célula livre: `main-case-16` A r3. Faltam **127**.
+- **Dólar:** `job_tokens` × US$ 0,40/M. Três quedas coladas (23→19→17→14) somam US$ 9; a estimativa dá US$ 9,29. A leva de 12 nov 00:47–01:27 −03 gastou US$ 10,73 estimados em 26 821 063 job tokens. Saldo previsto perto de **US$ 3**, ainda sem colagem.
+- Doc **`docs/USAGE_CROSSREF_2026-11-12.md`**. O `service_total` zera em parada no meio da fase e não serve de base para esse saldo.
+
+## extend25 — alinhamento 16 nov 2026
+
+- Leva `logs/glm_extend25_rest_20261116T130114.log` encerrou **16:06 −03** ao passar de US$ 20 estimados (**US$ 20,41**, 51 015 829 job tokens). Sem corte no meio da fase.
+- **GLM agora:** **202/300** · protocolo **152** · V/F **21** · service **189 499 817**. Próxima: `main-case-18` A r2. Faltam **98**. Grok segue **300 / 224 / 100**.
+- **Export tarde** `usage-events-2026-11-16.csv`: `glm-5.2-high` **57 763 499** (29 janelas); stack `composer-2.5` **1 615 074**. **Export manhã** `(1)`: pin Composer = só **`composer-2.5-fast` 570 102 228** nas janelas **05:13–11:19 UTC** (não somar `composer-2.5` pré-fila 874k nem linha residual 499k). GLM 8 células **03:47–04:27 UTC** sem `glm-5.2-high` Included neste recorte. Doc **`docs/USAGE_CROSSREF_2026-11-16.md`**.
+
+## composer-all30 — 5 filas (2026-11-12)
+
+- Pré-registro: `config/composer_all30_v1.0.json` · pin `composer-2.5` `fast=true` (default do catálogo) · cohort `composer_all30` · dir `results/composer-all30`
+- 30 casos × A–D × 3 = **360**, fatiados em **5 filas disjuntas** de 72. Não entra em `results/main` nem no GLMM Luna×Terra.
+- Prazo para não abrir célula nova: **2026-11-12T10:20:00-03:00**. Watch: `scripts/watch_composer_all30.sh` · logs `logs/composer_all30_shard*of5_20261112T021349.log`
+- Fase 1 da primeira célula (`main-case-01` A r1) fechou em 47s, sem rejeição de parâmetro.

@@ -1,0 +1,237 @@
+{
+  "glm-extend25": {
+    "records_top": 173,
+    "nonbinding_left": 0,
+    "unique_binding": 173,
+    "protocol_complete": 132,
+    "vf_success": 14,
+    "token_stops": 40,
+    "service_tokens": 156272489,
+    "job_tokens": 271063877,
+    "inside_csv_jobs": 159,
+    "inside_csv_service": 147805122,
+    "after_csv_jobs": 14,
+    "after_csv_service": 8467367,
+    "after_csv_job_tokens": 50036660
+  },
+  "ondemand_cells": [
+    {
+      "cell": "main-case-15 D r1",
+      "started": "2026-11-11T17:56:39.951502+00:00",
+      "phases": "finished|finished|finished|finished",
+      "protocol_complete": true,
+      "success": false,
+      "service_total_tokens": 1394612,
+      "job_tokens": 1394612,
+      "usd_est": 0.56,
+      "token_stop": false
+    },
+    {
+      "cell": "main-case-15 D r2",
+      "started": "2026-11-11T18:04:16.783227+00:00",
+      "phases": "cancelled",
+      "protocol_complete": false,
+      "success": false,
+      "service_total_tokens": 0,
+      "job_tokens": 4010821,
+      "usd_est": 1.6,
+      "token_stop": true
+    },
+    {
+      "cell": "main-case-15 D r3",
+      "started": "2026-11-11T18:09:23.615389+00:00",
+      "phases": "cancelled",
+      "protocol_complete": false,
+      "success": false,
+      "service_total_tokens": 0,
+      "job_tokens": 4084225,
+      "usd_est": 1.63,
+      "token_stop": true
+    },
+    {
+      "cell": "main-case-15 A r1",
+      "started": "2026-11-11T20:26:21.835871+00:00",
+      "phases": "finished|finished|finished|cancelled",
+      "protocol_complete": false,
+      "success": false,
+      "service_total_tokens": 1703894,
+      "job_tokens": 2702798,
+      "usd_est": 1.08,
+      "token_stop": true
+    },
+    {
+      "cell": "main-case-15 A r3",
+      "started": "2026-11-11T20:32:14.008282+00:00",
+      "phases": "cancelled",
+      "protocol_complete": false,
+      "success": false,
+      "service_total_tokens": 0,
+      "job_tokens": 2662333,
+      "usd_est": 1.06,
+      "token_stop": true
+    },
+    {
+      "cell": "main-case-15 A r2",
+      "started": "2026-11-11T21:42:33.039846+00:00",
+      "phases": "cancelled",
+      "protocol_complete": false,
+      "success": false,
+      "service_total_tokens": 0,
+      "job_tokens": 8360808,
+      "usd_est": 3.34,
+      "token_stop": true
+    },
+    {
+      "cell": "main-case-15 B r1",
+      "started": "2026-11-12T03:47:48.902307+00:00",
+      "phases": "finished|finished|finished|cancelled",
+      "protocol_complete": false,
+      "success": false,
+      "service_total_tokens": 1705083,
+      "job_tokens": 2638089,
+      "usd_est": 1.06,
+      "token_stop": true
+    },
+    {
+      "cell": "main-case-15 B r2",
+      "started": "2026-11-12T03:53:17.146214+00:00",
+      "phases": "finished|finished|cancelled",
+      "protocol_complete": false,
+      "success": false,
+      "service_total_tokens": 1876927,
+      "job_tokens": 2146097,
+      "usd_est": 0.86,
+      "token_stop": true
+    },
+    {
+      "cell": "main-case-15 B r3",
+      "started": "2026-11-12T03:59:29.646768+00:00",
+      "phases": "cancelled",
+      "protocol_complete": false,
+      "success": false,
+      "service_total_tokens": 0,
+      "job_tokens": 4997959,
+      "usd_est": 2.0,
+      "token_stop": true
+    },
+    {
+      "cell": "main-case-16 D r1",
+      "started": "2026-11-12T04:03:55.936279+00:00",
+      "phases": "finished|cancelled",
+      "protocol_complete": false,
+      "success": false,
+      "service_total_tokens": 200124,
+      "job_tokens": 2037548,
+      "usd_est": 0.82,
+      "token_stop": true
+    },
+    {
+      "cell": "main-case-16 D r2",
+      "started": "2026-11-12T04:08:20.625958+00:00",
+      "phases": "cancelled",
+      "protocol_complete": false,
+      "success": false,
+      "service_total_tokens": 0,
+      "job_tokens": 3476763,
+      "usd_est": 1.39,
+      "token_stop": true
+    },
+    {
+      "cell": "main-case-16 D r3",
+      "started": "2026-11-12T04:14:15.523385+00:00",
+      "phases": "finished|finished|finished|finished",
+      "protocol_complete": true,
+      "success": false,
+      "service_total_tokens": 1586727,
+      "job_tokens": 1586727,
+      "usd_est": 0.63,
+      "token_stop": false
+    },
+    {
+      "cell": "main-case-16 A r1",
+      "started": "2026-11-12T04:21:32.416666+00:00",
+      "phases": "cancelled",
+      "protocol_complete": false,
+      "success": false,
+      "service_total_tokens": 0,
+      "job_tokens": 2026442,
+      "usd_est": 0.81,
+      "token_stop": true
+    },
+    {
+      "cell": "main-case-16 A r2",
+      "started": "2026-11-12T04:23:37.552167+00:00",
+      "phases": "cancelled",
+      "protocol_complete": false,
+      "success": false,
+      "service_total_tokens": 0,
+      "job_tokens": 7911438,
+      "usd_est": 3.16,
+      "token_stop": true
+    }
+  ],
+  "grok-extend25": {
+    "records_top": 300,
+    "nonbinding_left": 0,
+    "unique_binding": 300,
+    "protocol_complete": 224,
+    "vf_success": 100,
+    "token_stops": 68,
+    "service_tokens": 365262692,
+    "job_tokens": 449329627,
+    "inside_csv_jobs": 300,
+    "inside_csv_service": 365262692,
+    "after_csv_jobs": 0,
+    "after_csv_service": 0,
+    "after_csv_job_tokens": 0
+  },
+  "waves": [
+    {
+      "wave": "15 D r1–r3",
+      "panel": "23→19",
+      "panel_drop_usd": 4,
+      "cells": 3,
+      "service_tokens": 1394612,
+      "job_tokens": 9489658,
+      "usd_est": 3.8,
+      "est_minus_panel": -0.2
+    },
+    {
+      "wave": "15 A r1 e r3",
+      "panel": "19→17",
+      "panel_drop_usd": 2,
+      "cells": 2,
+      "service_tokens": 1703894,
+      "job_tokens": 5365131,
+      "usd_est": 2.15,
+      "est_minus_panel": 0.15
+    },
+    {
+      "wave": "15 A r2",
+      "panel": "17→14",
+      "panel_drop_usd": 3,
+      "cells": 1,
+      "service_tokens": 0,
+      "job_tokens": 8360808,
+      "usd_est": 3.34,
+      "est_minus_panel": 0.34
+    },
+    {
+      "wave": "15 B e 16 D/A",
+      "panel": "14→painel ainda não colado",
+      "panel_drop_usd": null,
+      "cells": 8,
+      "service_tokens": 5368861,
+      "job_tokens": 26821063,
+      "usd_est": 10.73,
+      "est_minus_panel": null
+    }
+  ],
+  "ondemand_usd_est": 20.02,
+  "predicted_balance_from_14": 3.27,
+  "predicted_balance_from_23": 2.98,
+  "rate_usd_per_million_job_tokens": 0.4,
+  "csv_max_utc": "2026-11-11T17:28:48.694000+00:00",
+  "next_unbound": "main-case-16 A r3",
+  "glm_unbound": 127
+}
