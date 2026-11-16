@@ -24,7 +24,12 @@ for label in v f; do
   ctx="$BUILD/$label"
   rm -rf "$ctx"
   mkdir -p "$ctx"
-  cp -a "$AUDIT/$label/." "$ctx/"
+  if grep -q 'COPY repo' "$PKG/Dockerfile"; then
+    mkdir -p "$ctx/repo"
+    cp -a "$AUDIT/$label/." "$ctx/repo/"
+  else
+    cp -a "$AUDIT/$label/." "$ctx/"
+  fi
   cp "$PKG/Dockerfile" "$ctx/Dockerfile"
   cp "$PKG/deps.pinned.txt" "$ctx/deps.pinned.txt"
   echo "== build tcc-pilot/$CASE_ID:$tag_suffix"
