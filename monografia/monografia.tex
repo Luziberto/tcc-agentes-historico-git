@@ -1,0 +1,105 @@
+%% Trabalho de Conclusao de Curso - monografia em desenvolvimento
+%% Universidade Estadual Vale do Acarau (UVA)
+
+\documentclass[12pt,openright,oneside,a4paper,english,brazilian,chapter=TITLE,section=TITLE]{abntex2}
+
+\providecommand{\fonte}[1]{\par{\small Fonte: #1}}
+\providecommand{\ABNTEXsubsubsubsectionfontsize}{\normalsize}
+\providecommand{\ABNTEXsubsubsubsectionfont}{\normalfont\itshape}
+
+\usepackage{cmap}
+\usepackage{uva}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{url}
+
+% Informacoes institucionais
+\instituicao{Universidade Estadual Vale do Acaraú - UVA}
+\centro{Centro de Ciências Exatas e Tecnologia - CCET}
+\curso{Curso de Ciências da Computação}
+\coordenador[Coordenador do Curso]{[NOME DO(A) COORDENADOR(A)]}
+
+% Informacoes do trabalho
+\autor{Luziberto Mendes Junior}
+\titulo{Impacto do contexto histórico do Git e da orquestração multiagente na geração de testes executáveis para vulnerabilidades de software}
+\subtitulo{}
+\tipotrabalho{Trabalho de Conclusão de Curso}
+\grau{Bacharel em Ciências da Computação}
+\preambulo{Trabalho de Conclusão de Curso apresentado ao Curso de Ciências da Computação da Universidade Estadual Vale do Acaraú como requisito parcial para obtenção do título de Bacharel em Ciências da Computação.}
+
+\orientador[Orientador:]{Gilzamir Ferreira Gomes}
+
+\local{Sobral}
+\data{2026}
+
+\pca{Agentes de inteligência artificial}{Artificial intelligence agents}
+\pcb{Sistemas multiagente}{Multi-agent systems}
+\pcc{Histórico de software}{Software history}
+\pcd{Geração de testes}{Test generation}
+\pce{Vulnerabilidades de software}{Software vulnerabilities}
+\pcf{Engenharia de software empírica}{Empirical software engineering}
+
+\definecolor{linkblue}{RGB}{24,72,120}
+\makeatletter
+\hypersetup{
+  pdftitle={\@title},
+  pdfauthor={\@author},
+  pdfsubject={Trabalho de Conclusão de Curso - monografia em desenvolvimento},
+  pdfcreator={LaTeX com abnTeX2 e modelo UVA},
+  pdfkeywords={agentes de IA, multiagentes, Git, testes de software, vulnerabilidades},
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  hypertexnames=false,
+  bookmarksdepth=4
+}
+\makeatother
+
+\setlength{\parskip}{0.2cm}
+\setlength{\emergencystretch}{2em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\NA}{\textemdash}
+
+\begin{document}
+\frenchspacing
+
+\pretextual
+\imprimircapa
+\imprimirfolhaderosto
+\imprimirresumolv
+\imprimirresumole{english}{Abstract}{Keywords}
+\listoffigures*
+\cleardoublepage
+\listoftables*
+\cleardoublepage
+\imprimirsumario
+
+\textual
+\include{capitulos/introducao}
+\include{capitulos/fundamentacao}
+\include{capitulos/trabalhos_relacionados}
+\include{capitulos/metodologia}
+\include{capitulos/experimento}
+\include{capitulos/resultados}
+\include{capitulos/discussao}
+\include{capitulos/conclusao}
+
+\postextual
+\bibliography{referencias,referencias_adicionais}
+
+\begin{apendicesenv}
+\partapendices
+\include{capitulos/apendice_amostra}
+\include{capitulos/apendice_execucao}
+\include{capitulos/apendice_sol}
+\include{capitulos/apendice_declaracao_ia}
+\include{capitulos/apendice_ficha_ia}
+\end{apendicesenv}
+
+\end{document}

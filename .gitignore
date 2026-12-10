@@ -31,3 +31,16 @@ results/main/*
 .DS_Store
 *~
 
+
+# Artefatos de compilação LaTeX (monografia)
+*.aux
+*.bbl
+*.blg
+*.lof
+*.lot
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+monografia/output/

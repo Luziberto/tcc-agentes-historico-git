@@ -1,0 +1,74 @@
+\chapter{Trabalhos relacionados}
+
+\section{Procedimento da revisão preliminar}
+
+Conduzi uma revisão narrativa a partir de SWE-bench, SWT-Bench e revisões sobre modelos de linguagem em engenharia de software. Consultei as referências desses estudos quando abordavam testes, vulnerabilidades documentadas ou histórico de versões. Complementei a busca no Google Scholar com combinações como a seguinte:
+
+\begin{quote}
+\small\raggedright
+(LLM OR language model OR coding agent) AND\\
+(test generation OR bug reproduction) AND\\
+(vulnerability OR security OR Git history OR harness OR multi-agent).
+\end{quote}
+
+Usei o Google Scholar como índice e, quando disponível, consultei o texto nas plataformas da ACL, ACM, IEEE, Springer ou OpenReview. A revisão abrange publicações consultadas até 25 de agosto de 2026, incluindo preprints sobre temas recentes, identificados nas referências. A seleção não incluiu pontuação formal de qualidade, planilha por base nem contagem de duplicatas e exclusões.
+
+\section{Panorama de LLMs em engenharia e segurança de software}
+
+A revisão sistemática de \citeonline{hou2024slr} organiza aplicações de LLMs em diferentes tarefas de engenharia de software e destaca a rapidez de crescimento, bem como problemas de avaliação e reprodutibilidade. No domínio de segurança, \citeonline{zhou2025vulnreview} revisam detecção e reparo de vulnerabilidades, enquanto \citeonline{zhu2025securitysurvey} relacionam LLMs a fuzzing, testes unitários, reprodução de bugs, detecção e reparo. Essas revisões situam a geração de testes no conjunto das aplicações de modelos de linguagem. Permanece em aberto, nesse recorte, a comparação de histórico com snapshot e de agente único com equipe na geração de testes de segurança.
+
+\section{Agentes em tarefas de repositório}
+
+SWE-bench formula problemas reais de GitHub como tarefas de reparo em repositórios \cite{jimenez2024swebench}. O benchmark incentivou sistemas interativos que navegam e executam testes. SWE-agent evidencia que a interface agente-computador é variável de desempenho \cite{yang2024sweagent}. Esses trabalhos justificam o nível de repositório e o ambiente executável, mas avaliam a solução de issues e patches, não a descoberta de testes de segurança sob controle de histórico.
+
+TDFlow enquadra engenharia de software como resolução dirigida por testes e decompõe o processo em quatro subagentes. Com testes humanos, reporta 88,8\% no SWE-bench Lite e 94,3\% no SWE-bench Verified; a análise dos autores aponta a escrita de testes reprodutores como fronteira importante \cite{han2026tdflow}. O número alto depende de teste humano já pronto. Aqui o teste é o que o agente tem de entregar.
+
+\section{Geração automática de testes}
+
+ChatUniTest propõe um fluxo para geração de testes com LLMs \cite{chen2024chatunitest}; TestGen-LLM combina geração com filtros executáveis em ambiente industrial \cite{alshahwan2024testgen}. TestEval avalia geração direcionada a estruturas do programa \cite{wang2025testeval}, e MultiFileTest aumenta a dificuldade para múltiplos arquivos \cite{wang2026multifiletest}. SWT-Bench avalia se testes distinguem versões antes e depois de um patch \cite{mundler2024swtbench}. AssertFlip explora inversão de asserções para produzir testes reprodutores \cite{khatib2026assertflip}.
+
+Uma revisão sistemática recente de geração de casos de teste com LLMs sintetiza benefícios e limitações de automação e avaliação \cite{tasarsu2026testcase}. Mesmo quando compila, o teste pode passar nas duas revisões, falhar nas duas, ou verificar outra propriedade. O critério que usei exige falha em $V$ e passe em $F$.
+
+\section{Agentes para vulnerabilidades}
+
+JITVul relaciona funções a commits de introdução e correção de 879 CVEs em 91 tipos de vulnerabilidade. Agentes ReAct superaram chamadas não interativas em parte da avaliação, mas apresentaram inconsistências e excesso de análise \cite{yildiz2025jitvul}. A contribuição é especialmente relevante por usar pares vulnerável/corrigido e contexto interprocedural. A saída deles é um rótulo de detecção. A minha é um arquivo de teste.
+
+MulVul utiliza roteamento, detectores especializados, recuperação e evolução de prompts em 130 tipos CWE \cite{wu2026mulvul}. O resultado sustenta o potencial da especialização multiagente, mas seu objetivo é classificação/detecção. VulAgent formula e valida hipóteses de vulnerabilidade e melhora a identificação pareada em benchmarks de segurança \cite{wang2026vulagent}. CVE-Factory constrói tarefas executáveis a partir de CVEs \cite{luo2026cvefactory}, e VulnGym oferece anotações para diagnóstico de agentes em nível de repositório \cite{ji2026vulngym}. Esses trabalhos aproximam a avaliação de segurança da execução em repositórios, mas deixam em aberto como o acesso ao histórico e a topologia dos agentes se combinam nessa tarefa.
+
+\section{Histórico em detecção e reparo}
+
+CommitShield usa patches e descrições para rastrear introdução e correção de vulnerabilidades \cite{wu2025commitshield}. HAFixAgent utiliza informação derivada do histórico em reparo automático \cite{shi2025hafixagent}. JITVul também estrutura introdução e correção como pares temporais. Nesses estudos, o histórico auxilia a localizar a introdução do defeito ou a orientar seu reparo. No recorte bibliográfico examinado, não identifiquei uma comparação direta da geração de testes de regressão com e sem acesso ao histórico Git.
+
+\section{Multiagentes e efeito do harness}
+
+ChatDev e AgentCoder mostram formas de especialização \cite{qian2024chatdev,huang2023agentcoder}. A revisão de \citeonline{he2025masreview} sistematiza aplicações e desafios de sistemas multiagente em engenharia de software. Mais papéis não constituem, por si, uma melhoria. O consumo total de tokens por condição permite investigar o custo da configuração em equipe, embora não isole a parcela atribuível à comunicação.
+
+O papel do harness aparece de forma explícita no SWE-agent e em trabalhos recentes sobre scaffolds. \citeonline{rombaut2026scaffold} descreve diferenças arquiteturais entre agentes de código. \citeonline{zhang2026harness} defendem divulgação e controle do harness, alertando que comparações podem atribuir ao modelo efeitos do sistema que o envolve. A resposta prática foi manter o harness inalterado: a mesma ficha em todas as células, e uma suíte executada sem chamada ao modelo.
+
+\section{Síntese da lacuna}
+
+A Tabela~\ref{tab:relacionados} compara trabalhos representativos. F2P indica que o teste precisa falhar na revisão vulnerável e passar na corrigida. Fatorial indica manipulação explícita de histórico e topologia.
+
+\begin{table}[H]
+\centering
+\caption{Relação entre trabalhos próximos e o recorte desta pesquisa}
+\label{tab:relacionados}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.8cm}c c c c Y}
+\toprule
+\textbf{Trabalho} & \textbf{Hist.} & \textbf{Multi} & \textbf{F2P} & \textbf{Fatorial} & \textbf{Foco principal} \\
+\midrule
+SWE-agent & Não & Não & Não & Não & Interface e reparo de issues. \\
+TDFlow & Não & Sim & Parcial & Não & Resolução de testes fornecidos. \\
+JITVul & Sim & Não & Não & Não & Detecção pareada de CVEs. \\
+HAFixAgent & Sim & Não & Não & Não & Reparo orientado por histórico. \\
+MulVul & Não & Sim & Não & Não & Detecção por agentes especializados. \\
+CVE-Factory & Parcial & Sim & Sim & Não & Construção de tarefas executáveis. \\
+SWT-Bench / AssertFlip & Não & Não & Sim & Não & Reprodução de defeitos por testes. \\
+Este trabalho & Controlado & Controlado & Sim & Sim & Efeito de histórico e topologia em testes de segurança. \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborada pelo autor (2026).}
+\end{table}
+
+A última linha da tabela situa a contribuição desta pesquisa em relação aos trabalhos examinados. O desenho fatorial permite estimar os efeitos do histórico e da organização dos agentes sobre o mesmo desfecho, a produção de um teste válido. A documentação da infraestrutura delimita as condições em que esses efeitos foram medidos. Essa lacuna se refere aos estudos incluídos na revisão até a data de corte.

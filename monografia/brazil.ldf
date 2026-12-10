@@ -1,0 +1,40 @@
+\ProvidesLanguage{brazil}
+  [2026/08/25 Minimal Brazilian Portuguese support for the bundled UVA model]
+\LdfInit\CurrentOption{date\CurrentOption}
+\ifx\l@brazil\@undefined
+  \@nopatterns{Brazilian Portuguese}
+  \adddialect\l@brazil0
+\fi
+\providehyphenmins{\CurrentOption}{\tw@\thr@@}
+\@namedef{captions\CurrentOption}{%
+  \def\prefacename{Prefácio}%
+  \def\refname{Referências}%
+  \def\abstractname{Resumo}%
+  \def\bibname{Referências}%
+  \def\chaptername{Capítulo}%
+  \def\appendixname{Apêndice}%
+  \def\contentsname{Sumário}%
+  \def\listfigurename{Lista de ilustrações}%
+  \def\listtablename{Lista de tabelas}%
+  \def\indexname{Índice}%
+  \def\figurename{Figura}%
+  \def\tablename{Tabela}%
+  \def\partname{Parte}%
+  \def\enclname{Anexo}%
+  \def\ccname{Cópia para}%
+  \def\headtoname{Para}%
+  \def\pagename{Página}%
+  \def\seename{ver}%
+  \def\alsoname{ver também}%
+  \def\proofname{Demonstração}%
+  \def\glossaryname{Glossário}%
+}
+\@namedef{date\CurrentOption}{%
+  \def\today{\number\day\ de \ifcase\month\or
+    janeiro\or fevereiro\or março\or abril\or maio\or junho\or
+    julho\or agosto\or setembro\or outubro\or novembro\or dezembro\fi
+    \ de \number\year}}
+\@namedef{extras\CurrentOption}{}
+\@namedef{noextras\CurrentOption}{}
+\ldf@finish\CurrentOption
+\endinput

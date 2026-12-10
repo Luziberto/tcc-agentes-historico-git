@@ -1,0 +1,78 @@
+\chapter{Amostra principal de projetos}
+\label{ap:amostra}
+
+A Tabela~\ref{tab:amostra30} registra a amostra pré-freeze. CWE com asterisco indica atribuição metodológica do estudo ou complementação ao advisory; a justificativa detalhada permanece no relatório individual.
+
+\footnotesize
+\begin{longtable}{>{\centering\arraybackslash}p{0.8cm}p{3.3cm}p{3.2cm}p{4.4cm}}
+\caption{Trinta casos aprovados no pré-voo canônico}
+\label{tab:amostra30}\\
+\toprule
+\textbf{Slot} & \textbf{Projeto} & \textbf{CVE} & \textbf{CWE principal / complementar} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{c}{\tablename\ \thetable\ -- continuação}\\
+\toprule
+\textbf{Slot} & \textbf{Projeto} & \textbf{CVE} & \textbf{CWE principal / complementar} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{Continua na próxima página}\\
+\endfoot
+\bottomrule
+\endlastfoot
+01 & urllib3 & CVE-2021-28363 & CWE-295 \\
+02 & html-sanitizer & CVE-2024-34078 & CWE-79* \\
+03 & GitPython & CVE-2022-24439 & CWE-20; estudo: CWE-88 \\
+04 & jwcrypto & CVE-2022-3102 & CWE-345* \\
+05 & Werkzeug & CVE-2023-23934 & CWE-20; mecanismo: CWE-436 \\
+06 & requests & CVE-2023-32681 & CWE-200 \\
+07 & RestrictedPython & CVE-2023-37271 & CWE-913 \\
+08 & Jinja & CVE-2024-22195 & CWE-79 \\
+09 & waitress & CVE-2024-49768 & CWE-367; CWE-444 \\
+10 & aiohttp & CVE-2024-52303 & CWE-772 \\
+11 & MechanicalSoup & CVE-2023-34457 & CWE-20 \\
+12 & starlette & CVE-2024-47874 & CWE-770 \\
+13 & cookiecutter & CVE-2022-24065 & CWE-78 \\
+14 & flask-cors & CVE-2024-6844 & CWE-346 \\
+15 & dnspython & CVE-2023-29483 & CWE-696* \\
+16 & Authlib & CVE-2026-28498 & CWE-354; CWE-573 \\
+17 & h11 & CVE-2025-43859 & CWE-444* \\
+18 & Bottle & CVE-2016-9964 & CWE-93; CWE-113 \\
+19 & HTTPX & CVE-2021-41945 & CWE-20; CWE-918 \\
+20 & python-ecdsa & CVE-2026-33936 & CWE-20; CWE-130* \\
+21 & Flask & CVE-2023-30861 & CWE-539 \\
+22 & Django & CVE-2024-42005 & CWE-89 \\
+23 & Gunicorn & CVE-2024-1135 & CWE-444 \\
+24 & Paramiko & CVE-2023-48795 & CWE-345; CWE-354 \\
+25 & python-jose & CVE-2024-33663 & CWE-327 \\
+26 & treq & CVE-2022-23607 & CWE-200 \\
+27 & Daphne & CVE-2026-44546 & CWE-444 \\
+28 & PyYAML & CVE-2020-14343 & CWE-20; CWE-502 \\
+29 & lxml & CVE-2021-43818 & CWE-79 \\
+30 & Uvicorn & CVE-2020-7695 & CWE-74; CWE-113 \\
+\end{longtable}
+\normalsize
+
+\fonte{Manifestos e relatórios de auditoria do projeto (2026).}
+
+\section{Casos de triagem excluídos}
+
+\begin{table}[H]
+\centering
+\caption{Auditorias NO-GO preservadas}
+\begin{tabularx}{\textwidth}{l l Y}
+\toprule
+\textbf{Projeto} & \textbf{CVE} & \textbf{Motivo} \\
+\midrule
+sqlparse & CVE-2021-32839 & Oráculo candidato dependente de limiar temporal. \\
+tornado & CVE-2024-52804 & Complexidade de parsing distinguível por tempo. \\
+python-multipart & CVE-2024-53981 & Consumo de CPU pós-boundary dependente de tempo. \\
+\bottomrule
+\end{tabularx}
+\fonte{Screening ledger do projeto (2026).}
+\end{table}
+
+\section{Casos do piloto excluídos da amostra principal}
+
+PyJWT, Bleach e WebOb foram usados exclusivamente no piloto. Eles não contam entre os 30 projetos e não serão reutilizados na fase confirmatória.

@@ -1,0 +1,112 @@
+\chapter{Experimento metodológico e preparação da amostra}
+
+\section{Evolução do harness}
+
+O harness foi construído incrementalmente e versionado. Antes de qualquer unidade confirmatória, foram executados testes de fumaça e uma prova de ferramenta customizada para confirmar callbacks, captura de uso e disponibilidade das ferramentas. O primeiro piloto de ponta a ponta em um caso sintético validou a passagem pelas quatro fases, a geração de arquivo de teste e a avaliação em revisões vulnerável e corrigida.
+
+A primeira execução candidata à inclusão, A-exp-001, ultrapassou o teto inicialmente declarado porque o limite só era verificado após a execução. O teste produzido não distinguiu as duas revisões. Excluí a unidade da análise por descumprimento do limite de consumo e mantive os tokens utilizados no cálculo do orçamento. O harness passou a somar eventos de uso, cancelar a execução no limiar e impedir fases seguintes.
+
+Depois, a reconciliação com o painel mostrou que o contador \texttt{sdk\_total\_tokens} contabilizava novamente categorias de cache. O consumo usado na verificação do limite passou a ser calculado por \texttt{input\_tokens + output\_tokens}, denominado total canônico do serviço. Por fim, os parâmetros antes herdados da configuração padrão foram fixados explicitamente em \texttt{context=1m}, \texttt{reasoning=medium} e \texttt{fast=false}. Unidades válidas anteriores foram preservadas porque o catálogo e o painel comprovaram a equivalência da configuração efetiva.
+
+A partir desses episódios, adotei o registro explícito das falhas instrumentais e o versionamento das correções, preservando a configuração associada a cada execução. Ao final da preparação principal, 58 testes determinísticos do harness estavam aprovados.
+
+\section{Piloto metodológico}
+
+\subsection{Casos}
+
+O piloto utilizou três projetos:
+
+\begin{itemize}
+  \item \textbf{PyJWT} (CVE-2022-29217): confusão de algoritmo/chave, em que material de chave pública assimétrica não pode ser aceito como segredo HMAC;
+  \item \textbf{Bleach} (CVE-2018-7753): sanitização de URIs e entidades em conteúdo HTML;
+  \item \textbf{WebOb} (CVE-2024-42353): formação do cabeçalho \texttt{Location} diante de caminhos iniciados por \texttt{//}.
+\end{itemize}
+
+Cada pacote foi auditado offline. O oráculo falhou duas vezes em $V$ e passou duas vezes em $F$; a suíte funcional foi executada em ambas; imagens foram pinadas por digest; rede, UID e limites foram aplicados; e o histórico entregue foi encerrado em $V$.
+
+\subsection{Desenho e execução}
+
+Foram executadas as quatro condições A--D uma vez em cada caso, totalizando 12 unidades metodológicas com GPT-5.6 Luna. A ordem foi alternada entre casos para reduzir efeito de posição. Cada unidade foi avaliada e classificada antes do avanço. O supervisor de lote, adicionado durante a consolidação, passou a aplicar \texttt{skip\_completed} por padrão, bloquear reexecução acidental e parar ao finalizar um caso.
+
+O piloto não foi desenhado para testar hipóteses com poder estatístico. Seu objetivo foi demonstrar que:
+
+\begin{enumerate}
+  \item os agentes recebiam contextos distintos conforme A--D;
+  \item um teste era produzido e coletado;
+  \item o avaliador privado operava em $V$ e $F$;
+  \item mudanças de produção eram detectadas;
+  \item uso e custo podiam ser reconciliados;
+  \item a classificação distinguia falha do modelo de desvio do instrumento.
+\end{enumerate}
+
+\section{Preparação da amostra principal}
+
+\subsection{Triagem}
+
+A amostra principal não reutiliza PyJWT, Bleach ou WebOb. A triagem partiu de vulnerabilidades públicas em projetos Python e aplicou critérios de licença, genealogia, determinismo, isolamento e não vazamento. Trinta e três decisões foram preservadas no ledger: 30 GO e três NO-GO. Os casos sqlparse, tornado e python-multipart foram excluídos porque a distinção proposta dependia de limiar de tempo, contrariando o protocolo.
+
+O processo de empacotamento recebeu assistência pré-experimental registrada, mas nenhuma chamada foi contabilizada como modelo experimental. Os manifestos separam arquivos visíveis e privados, registram validação humana e mantêm \path{analysis_inclusion=false} até a execução.
+
+\subsection{Pré-voo global}
+
+O script de pré-voo foi executado nos 30 pacotes sob 1 CPU, 1 GB, 128 PIDs, rede desativada, raiz somente leitura, tmpfs e UID 65534. Em todos os casos:
+
+\begin{itemize}
+  \item $V$ falhou nas duas execuções do oráculo;
+  \item $F$ passou nas duas execuções;
+  \item as suítes funcionais terminaram com saída 0;
+  \item o commit $F$ não era resolvível no repositório visível;
+  \item não foram encontrados identificadores ou arquivos privados no workspace.
+\end{itemize}
+
+Cada pacote recebeu \texttt{PACKAGE\_HASH.json} e \texttt{CANONICAL\_PREFLIGHT.json}. O relatório agregado foi calculado depois dos hashes individuais. A cadeia foi estruturada para que evidências derivadas não participassem do hash que as originou.
+
+\section{Estratificação do bloco Sol}
+
+Os cinco casos Sol foram escolhidos antes de resultados do experimento principal:
+
+\begin{enumerate}
+  \item urllib3 -- validação TLS (CWE-295);
+  \item Django -- injeção SQL (CWE-89);
+  \item Gunicorn -- request smuggling (CWE-444);
+  \item python-jose -- algoritmo/chave criptográfica (CWE-327);
+  \item PyYAML -- validação e desserialização (CWE-20/CWE-502).
+\end{enumerate}
+
+A seleção procura diversidade de mecanismo e complexidade. Bottle e Uvicorn, por exemplo, compartilham a família \texttt{response\_header\_crlf} e não foram selecionados conjuntamente. Como a estratificação é intencional, o Sol não estima o desempenho nos 30 projetos. No capítulo de resultados ele também não entra no contraste de taxa de sucesso.
+
+\section{Fila de 780 unidades}
+
+O gerador em \textit{dry-run} produziu 780 identificadores únicos, com 360 Luna, 360 Terra e 60 Sol. As contagens foram verificadas por modelo, caso, condição e repetição. Na preparação registrada neste capítulo, a fila com gasto ainda estava bloqueada porque \texttt{experimental\_sample\_frozen=false}. O checkpoint inicial planejado continha as 12 unidades Luna de \texttt{main-case-01}; ele pertence ao experimento principal e não é um novo piloto. A execução efetiva está na seção de coleta posterior.
+
+\section{Estado na data de corte}
+
+A Tabela~\ref{tab:estado-corte} resume o estado em 25 de agosto de 2026.
+
+\begin{table}[H]
+\centering
+\caption{Estado factual do estudo na data de corte}
+\label{tab:estado-corte}
+\begin{tabularx}{\textwidth}{Y l}
+\toprule
+\textbf{Item} & \textbf{Estado} \\
+\midrule
+Piloto metodológico & Concluído: 12/12 unidades \\
+Pacotes principais & 30/30 GO e pré-voo PASS \\
+Triagens documentadas & 33: 30 GO e 3 NO-GO \\
+Fila principal & 780 IDs únicos em dry-run \\
+Testes determinísticos do harness & 58/58 aprovados \\
+Execuções principais Luna/Terra/Sol & 0/780 \\
+Amostra congelada & Não \\
+Tag \texttt{main-experiment-baseline-v1.0} & Não criada \\
+Plano Cursor Ultra & Não contratado para a fase principal \\
+\bottomrule
+\end{tabularx}
+\fonte{Registros do projeto; consolidação do autor (2026).}
+\end{table}
+
+Portanto, qualquer tabela deste capítulo sobre sucesso de modelo, até a seção anterior, refere-se ao piloto. A coleta principal ocorreu depois desta data de corte e está registrada no capítulo de resultados.
+
+\section{Coleta posterior à data de corte}
+
+O congelamento da amostra ocorreu após 25 de agosto de 2026. A etiqueta \texttt{main-experiment-baseline-v1.0} registra a versão utilizada nos três blocos previstos e na primeira extensão de Sol. O supervisor registrou as 360 unidades de cada modelo. Todas as unidades de Luna e 356 das 360 de Terra concluíram as quatro fases. O supervisor registrou as 60 unidades originais de Sol em 21 de setembro de 2026, e a Extensão 1 acrescentou outras 60 no mesmo dia, encerrando a coleta de Sol antes da segunda extensão prevista. A disposição analítica, tomada depois de revisar as fases incompletas, restringe a comparação confirmatória a Luna e Terra. As 60 unidades Sol da fila e as 60 da Extensão 1 permanecem registradas, sem taxa de sucesso no contraste. Modelos fora da família GPT-5.6 só foram executados depois dessa decisão, como extensão observacional, e preservam o protocolo congelado.

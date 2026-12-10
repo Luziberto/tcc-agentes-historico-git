@@ -1,0 +1,64 @@
+\chapter{Ficha de interações relevantes com IA}
+\label{ap:ficha-ia}
+
+Nesta ficha retrospectiva, registro como utilizei as contribuições de IA e quais evidências sustentam cada entrada. Em 10 de dezembro de 2026, confirmei os usos relativos às etapas originais da pesquisa. As datas dos commits e das revisões nos manifestos situam os artefatos no tempo. Quando não consegui datar a interação, indico essa limitação. Na coluna \textit{Uso no trabalho}, ``não foi possível determinar'' indica que os registros não permitem afirmar se a contribuição foi usada integral ou parcialmente. Não localizei as transcrições de prompts e respostas das interações anteriores a 10/12/2026, mas os artefatos do instrumento experimental permanecem preservados no repositório GitHub \url{https://github.com/Luziberto/tcc-agentes-historico-git}: commits com atribuição ao Cursor, código-fonte (\path{src/}), testes (\path{tests/}), documentação técnica (\path{docs/}) e registro de execução (\path{docs/EXECUTION_LOG.md}).
+
+\section*{Implementação e preparação dos casos}
+\begingroup\footnotesize\noindent\begin{tabularx}{\linewidth}{@{}p{0.2\linewidth}Yp{0.17\linewidth}@{}}
+\toprule
+\textbf{Período e atividade} & \textbf{Contribuição e evidência} & \textbf{Uso no trabalho} \\
+\midrule
+20 e 21/08/2026. Cursor. Implementação (Assistido). &
+Utilizei o Cursor na implementação do instrumento. Compreendi, testei e documentei o código incorporado. Os commits \texttt{9ef9dc8}, \texttt{489b6fa} e \texttt{88792a6} registram, respectivamente, a estrutura inicial, alterações nos executores e a introdução do supervisor de lote com testes. O painel de consumo do Cursor registra, em 21/08/2026, uma linha do modelo \texttt{auto} (\path{docs/BUDGET.md}), que não consigo associar a uma tarefa. & Não foi possível determinar \\
+\addlinespace
+21/08 e 16/11/2026. Cursor. Manutenção. &
+As correções incorporadas ao controle de consumo e à parada entre unidades constam dos commits \texttt{3f4ecc4} e \texttt{d1201a0}. Ambos registram contribuição do Cursor. Para essas intervenções, não consigo distinguir geração de código (Assistido) de depuração (Integrado). & Não foi possível determinar \\
+\addlinespace
+Agosto de 2026. Gemini. Preparação dos instrumentos (Assistido). &
+Utilizei o modelo \texttt{gemini-3.7-flash} no empacotamento dos 30 casos. Os manifestos (\path{cases/private/main-case-NN/manifest.json}) identificam o apoio em \path{packaging_assistance}, distinguem a atividade das chamadas experimentais e registram validação humana em 24/08/2026. Um exemplo consta de \path{docs/MAIN_CASE_01_AUDIT.md}. Os registros disponíveis não discriminam as sugestões aceitas em cada pacote. & Não foi possível determinar \\
+\bottomrule
+\end{tabularx}\endgroup
+
+O histórico do instrumento abrange registros de 20/08 a 16/11/2026 com atribuição ao Cursor. Dos 99 commits do histórico, 98 contêm essa atribuição, inclusive em documentação técnica. Em 70, ela consta no histórico publicado; nos outros 28, apenas nas cópias anteriores à reescrita do histórico de 25/08/2026, preservadas localmente. A reescrita (\texttt{git filter-branch}) removeu desses 28 commits a linha de atribuição \texttt{Co-authored-by: Cursor}, sem alterar arquivos, datas ou autoria registrada. Essa contagem não permite estimar a parcela de código gerada, e a atribuição técnica de contribuição ao Cursor nos commits não constitui indicação de autoria textual nem de coautoria científica da monografia.
+
+\section*{Pesquisa e interpretação original}
+Utilizei IA como apoio nas quatro atividades abaixo, todas no nível Assistido. Não identifiquei registros específicos das interações que permitam determinar a ferramenta, o modelo ou o período de uso em cada uma. Indico os documentos em que o trabalho resultante pode ser consultado.
+
+\begingroup\small\noindent\begin{tabularx}{\linewidth}{@{}p{0.2\linewidth}Yp{0.17\linewidth}@{}}
+\toprule
+\textbf{Atividade} & \textbf{Contribuição da IA, minha participação e evidência} & \textbf{Uso no trabalho} \\
+\midrule
+Fundamentação teórica &
+Consultei os artigos e revisei a síntese preliminar organizada com auxílio de IA. As fontes incorporadas aparecem no capítulo de fundamentação e na bibliografia. & Não foi possível determinar \\
+\addlinespace
+Definição metodológica &
+Avaliei as alternativas apresentadas pela IA. Escolhi, justifiquei e validei o método. O protocolo consta de \path{docs/MAIN_EXPERIMENT_PROTOCOL.md}, versionado em 24/08/2026 (\texttt{d10646a}) e atualizado em 25/08/2026 (\texttt{abfcb3c}). & Parcial \\
+\addlinespace
+Análise estatística &
+Compreendi e verifiquei os cálculos em que utilizei auxílio de IA. O procedimento e as estimativas constam de \path{scripts/fit_confirmatory_glmm.py} e \path{docs/data/main_confirmatory_glmm.json} (commit \texttt{9c2a45a}, de 28/09/2026). A atribuição ao Cursor nesse commit não identifica a ferramenta consultada nos cálculos originais. & Não foi possível determinar \\
+\addlinespace
+Interpretação e conclusões &
+Confrontei as interpretações sugeridas com os dados e estabeleci as conclusões. A IA auxiliou na redação preliminar, que revisei e validei. A comparação dos modelos consta de \path{docs/MAIN_LUNA_TERRA_COMPARISON.md}, no mesmo commit. & Não foi possível determinar \\
+\bottomrule
+\end{tabularx}\endgroup
+
+\section*{Revisão posterior e documentação}
+Em 10/12/2026, utilizei o chat do Codex (OpenAI). A conversa, o parecer do orientador, os arquivos-fonte e o PDF compilado documentam essas interações.
+
+\begingroup\small\noindent\begin{tabularx}{\linewidth}{@{}p{0.2\linewidth}Yp{0.17\linewidth}@{}}
+\toprule
+\textbf{Atividade e nível} & \textbf{Contribuição} & \textbf{Uso no trabalho} \\
+\midrule
+Fonte e redação preliminar (Assistido) &
+Solicitei a comparação com o parecer do orientador. O Codex propôs versões dos resumos e de trechos sobre etapas, condições e hipóteses. Revisei os trechos incorporados. A fonte indicada para a definição de modelo de linguagem consta de \path{referencias_adicionais.bib}. & Parcial \\
+\addlinespace
+Organização e estilo (Integrado) &
+Utilizei sugestões de organização, linguagem e transição entre parágrafos nos oito capítulos. Revisei e validei a redação incorporada. & Não foi possível determinar \\
+\addlinespace
+Exposição de H1--H4 (Assistido) &
+Confrontei com as tabelas a redação sugerida para distinguir razão de chances e diferença marginal de taxa e para expressar a incerteza sobre o efeito da equipe. Os trechos constam dos capítulos de resultados e discussão. & Não foi possível determinar \\
+\addlinespace
+Declaração e ficha (Assistido) &
+Solicitei ao Codex que consultasse os registros locais e preparasse versões preliminares da declaração e desta ficha. Informei quais ações realizei e quais detalhes não consegui identificar nos registros. & Parcial \\
+\bottomrule
+\end{tabularx}\endgroup

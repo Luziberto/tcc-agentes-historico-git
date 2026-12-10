@@ -1,0 +1,10 @@
+\chapter{Incidente operacional do bloco Sol}
+\label{ap:sol}
+
+Este apêndice registra a causa da baixa completude do bloco Sol. O corpo da monografia usa apenas o desfecho: houve bloqueio do provedor antes da inferência, as unidades incompletas não entram no contraste confirmatório, e o episódio não classifica o modelo como inferior.
+
+A análise partiu dos registros já coletados e foi encerrada por uma reprodução instrumentada fora da amostra oficial. Nos 207 registros com fase em erro, a mensagem chegava vazia, porque o objeto de resultado do SDK não possui campo de erro. A causa trafega apenas no fluxo de eventos, que o controlador consumia sem gravar. Com a captura desse fluxo, a causa apareceu de forma idêntica em todas as fases bloqueadas: um bloqueio do provedor durante a execução experimental, aplicado antes da inferência, sinalizando suspeita de atividade de cibersegurança de alto risco e sugerindo um pedido menos sensível. Não é o modelo recusando a tarefa. Também não é falha do controlador, parada por tokens, limite de execução ou incapacidade do modelo.
+
+Duas reproduções do caso Gunicorn, na condição de agente único com snapshot, foram executadas em diretório separado e com as mesmas fixações. Elas bloquearam cinco das oito fases, com as fases três e quatro bloqueadas nas duas repetições. O bloqueio não é determinístico por fase: a primeira fase falhou em uma repetição e passou na outra. Também não acompanha o fator experimental, pois a taxa oficial varia pouco entre as condições (41\% a 48\%). O que o acompanha é o papel da fase: 82\% no agente que escreve o teste e 14\% no que apenas descreve hipóteses em prosa. Como os mesmos prompts foram aceitos em 1.440 de 1.440 fases Luna, o bloqueio pertence à rota de provedor desse modelo e não ao material do experimento.
+
+As fases bloqueadas retornam sem contabilidade de uso no harness. Por isso o total canônico do instrumento, 25.958.609 tokens, fica abaixo da leitura do painel para o mesmo bloco.
