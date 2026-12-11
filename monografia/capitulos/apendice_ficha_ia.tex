@@ -3,11 +3,13 @@
 \label{ap:ficha-ia}
 \setlength{\fichaA}{0.2\linewidth}\setlength{\fichaC}{0.17\linewidth}\setlength{\fichaB}{\dimexpr\linewidth-\fichaA-\fichaC-6\tabcolsep\relax}
 
-Ao longo do semestre, mantive registros do desenvolvimento da pesquisa por meio do histórico de commits, da documentação técnica, dos protocolos experimentais, dos manifestos, dos scripts de análise e dos registros de execução.
+Ao longo do semestre, mantive registros do desenvolvimento da pesquisa por meio de commits, documentação técnica, protocolos experimentais, manifestos, scripts de análise e registros de execução.
 
-Em dezembro de 2026, consolidei essas informações na presente ficha, identificando as ferramentas de inteligência artificial utilizadas, suas finalidades, as contribuições incorporadas, minha participação intelectual e as respectivas evidências.
+Esta ficha reúne essas informações, identificando as ferramentas utilizadas, suas finalidades, as contribuições incorporadas e minha participação nas atividades.
 
-Esses artefatos estão preservados no repositório GitHub \url{https://github.com/Luziberto/tcc-agentes-historico-git}. Não disponho das transcrições originais das interações anteriores a 10/12/2026; esses artefatos são evidências complementares e não substituem integralmente esses registros.
+Os artefatos estão disponíveis no repositório GitHub \url{https://github.com/Luziberto/tcc-agentes-historico-git}.
+
+Os planos de trabalho que elaborei com o Cursor entre 24/08 e 22/09/2026 estão preservados localmente, e as datas dos planos de 24/08 e 14/09 coincidem com os commits das etapas correspondentes; as conversas que os originaram, porém, não foram preservadas. Não disponho das transcrições das interações com o ChatGPT e o Gemini. Os registros técnicos preservados constituem evidências complementares dessas atividades.
 
 \section*{Implementação e preparação dos casos}
 \begingroup\footnotesize\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}\setlength{\LTpre}{0pt}\setlength{\LTpost}{\baselineskip}\begin{longtable}{@{}p{\fichaA}p{\fichaB}p{\fichaC}@{}}
@@ -15,56 +17,61 @@ Esses artefatos estão preservados no repositório GitHub \url{https://github.co
 \textbf{Período e atividade} & \textbf{Contribuição e evidência} & \textbf{Uso no trabalho} \\
 \midrule
 20 e 21/08/2026. Cursor. Implementação (Assistido). &
-Utilizei o Cursor na implementação do instrumento. Selecionei e adaptei as implementações sugeridas, incorporando as soluções compatíveis com os requisitos experimentais, e validei o funcionamento por testes automatizados. Compreendi e documentei o código incorporado. Os commits \texttt{9ef9dc8}, \texttt{489b6fa} e \texttt{88792a6} registram, respectivamente, a estrutura inicial, alterações nos executores e a introdução do supervisor de lote com testes. O painel de consumo do Cursor registra, em 21/08/2026, uma linha do modelo \texttt{auto} (\path{docs/BUDGET.md}). O registro de consumo não vincula esse uso a uma atividade específica. & Parcial \\
+Utilizei o Cursor na implementação do instrumento experimental, selecionando e adaptando as soluções propostas conforme os requisitos da pesquisa. Compreendi, testei e documentei o código incorporado. Os commits \texttt{9ef9dc8}, \texttt{489b6fa} e \texttt{88792a6} registram a estrutura inicial, as alterações nos executores e a implementação do supervisor de lote com testes. O painel de consumo registra o modelo \texttt{auto} em 21/08/2026 (\path{docs/BUDGET.md}), sem associação a uma atividade específica. & Parcial \\
 \addlinespace
 21/08 e 16/11/2026. Cursor. Manutenção. &
-As correções incorporadas ao controle de consumo e à parada entre unidades constam dos commits \texttt{3f4ecc4} e \texttt{d1201a0}. Ambos registram contribuição do Cursor. Avaliei as correções sugeridas e incorporei as adequadas ao controle de consumo e à execução das unidades. As intervenções abrangeram implementação e depuração, sem classificação individual nos registros. & Parcial \\
+Avaliei e incorporei correções relacionadas ao controle de consumo e à parada entre unidades experimentais. As alterações estão registradas nos commits \texttt{3f4ecc4} e \texttt{d1201a0}, ambos com atribuição ao Cursor. Os registros não distinguem individualmente as atividades de implementação e depuração. & Parcial \\
 \addlinespace
-Agosto de 2026. Gemini. Preparação dos instrumentos (Assistido). &
-Utilizei o modelo \texttt{gemini-3.7-flash} no empacotamento dos 30 casos. Os manifestos (\path{cases/private/main-case-NN/manifest.json}) identificam o apoio em \path{packaging_assistance}, distinguem a atividade das chamadas experimentais e registram validação humana em 24/08/2026. Um exemplo consta de \path{docs/MAIN_CASE_01_AUDIT.md}. Utilizei as sugestões de empacotamento como apoio, selecionando as configurações que atenderam aos critérios de validação. As contribuições incorporadas estão documentadas nos manifestos e nos artefatos validados, sem discriminação individual das sugestões. & Parcial \\
+Agosto de 2026. Gemini, modelo \texttt{gemini-3.7-flash}. Preparação dos instrumentos (Assistido). &
+Utilizei a ferramenta no empacotamento dos 30 casos experimentais. Selecionei as configurações que atenderam aos critérios de validação. Os manifestos em \path{cases/private/main-case-NN/manifest.json} registram a assistência em \path{packaging_assistance} e a validação humana em 24/08/2026. Um exemplo consta de \path{docs/MAIN_CASE_01_AUDIT.md}. Os registros não discriminam individualmente as sugestões incorporadas. & Parcial \\
 \bottomrule
 \end{longtable}\endgroup
 
-Dos 99 commits do histórico do instrumento, de 20/08 a 16/11/2026, 98 trazem a linha de atribuição explícita ao Cursor. Essa contagem não permite estimar a parcela de código gerada, e a atribuição técnica de contribuição ao Cursor nos commits não constitui indicação de autoria textual nem de coautoria científica da monografia.
+Dos 99 commits do histórico do instrumento, realizados entre 20/08 e 16/11/2026, 98 registram contribuição do Cursor. Essa contagem não representa a proporção de código gerado pela ferramenta nem implica coautoria científica da monografia.
 
 \section*{Pesquisa e interpretação original}
-Utilizei o ChatGPT (OpenAI) como apoio nas quatro atividades abaixo, todas no nível Assistido, nos períodos e com o modelo indicados em cada linha. Indico os documentos em que o trabalho resultante pode ser consultado.
+Nas atividades a seguir, utilizei o ChatGPT (OpenAI), modelo GPT-5.6 Sol, no nível Assistido.
 
 \begingroup\footnotesize\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}\setlength{\LTpre}{0pt}\setlength{\LTpost}{\baselineskip}\begin{longtable}{@{}p{\fichaA}p{\fichaB}p{\fichaC}@{}}
 \toprule
-\textbf{Atividade} & \textbf{Contribuição da IA, minha participação e evidência} & \textbf{Uso no trabalho} \\
+\textbf{Período e atividade} & \textbf{Contribuição e evidência} & \textbf{Uso no trabalho} \\
 \midrule
-Agosto de 2026. ChatGPT (OpenAI), modelo GPT-5.6 Sol. Fundamentação teórica &
-Consultei os artigos e as fontes originais, selecionei as informações pertinentes e revisei a síntese preliminar organizada com auxílio de IA. As fontes incorporadas aparecem no capítulo de fundamentação e na bibliografia (\path{monografia/referencias.bib} e \path{monografia/referencias_adicionais.bib}). Não disponho de fichamentos individuais das leituras; as evidências bibliográficas são as fontes consultadas e as referências incorporadas à monografia. & Parcial \\
+Agosto de 2026. Fundamentação teórica. &
+Utilizei a ferramenta na organização e síntese das leituras. Consultei as fontes originais, selecionei as informações pertinentes e revisei o conteúdo incorporado. As fontes constam do capítulo de fundamentação teórica e dos arquivos \path{monografia/referencias.bib} e \path{monografia/referencias_adicionais.bib}. Não disponho de fichamentos individuais das leituras. & Parcial \\
 \addlinespace
-Agosto de 2026. ChatGPT (OpenAI), modelo GPT-5.6 Sol. Definição metodológica &
-Avaliei as alternativas apresentadas pela IA. Escolhi, justifiquei e validei o método. O protocolo consta de \path{docs/MAIN_EXPERIMENT_PROTOCOL.md}, versionado em 24/08/2026 (\texttt{efcc6e0}) e atualizado em 25/08/2026 (\texttt{eb8ac29}). & Parcial \\
+Agosto de 2026. Definição metodológica. &
+Avaliei as alternativas metodológicas sugeridas pela ferramenta e escolhi, justifiquei e validei o método adotado. O protocolo consta de \path{docs/MAIN_EXPERIMENT_PROTOCOL.md}, versionado em 24/08/2026 (\texttt{efcc6e0}) e atualizado em 25/08/2026 (\texttt{eb8ac29}). & Parcial \\
 \addlinespace
-Setembro de 2026. ChatGPT (OpenAI), modelo GPT-5.6 Sol. Análise estatística &
-Utilizei o ChatGPT como apoio à compreensão dos procedimentos estatísticos e dos cálculos. O Cursor auxiliou na implementação dos scripts de análise. Verifiquei os procedimentos, os cálculos e os resultados obtidos a partir dos dados experimentais. O procedimento e as estimativas constam de \path{scripts/fit_confirmatory_glmm.py} e \path{docs/data/main_confirmatory_glmm.json} (commit \texttt{ba79710}, de 28/09/2026); os dados por unidade estão em \path{docs/data/main_luna_units.csv} e \path{docs/data/main_terra_units.csv}. & Parcial \\
+Setembro de 2026. Análise estatística. &
+Utilizei o ChatGPT como apoio à compreensão dos procedimentos estatísticos e dos cálculos, e o Cursor na implementação dos scripts. Conferi os procedimentos e os resultados obtidos. As evidências constam de \path{scripts/fit_confirmatory_glmm.py} e \path{docs/data/main_confirmatory_glmm.json} (commit \texttt{ba79710}, de 28/09/2026). Os dados por unidade estão em \path{docs/data/main_luna_units.csv} e \path{docs/data/main_terra_units.csv}. & Parcial \\
 \addlinespace
-Setembro a novembro de 2026. ChatGPT (OpenAI), modelo GPT-5.6 Sol. Interpretação e conclusões &
-Confrontei as interpretações sugeridas com os resultados experimentais, incorporei as sustentadas pelas evidências e estabeleci as conclusões. A IA auxiliou na redação preliminar, que revisei e validei. A comparação dos modelos consta de \path{docs/MAIN_LUNA_TERRA_COMPARISON.md}, no mesmo commit, e a resposta às hipóteses, no capítulo de discussão (\path{monografia/capitulos/discussao.tex}). & Parcial \\
+Setembro a novembro de 2026. Interpretação e conclusões. &
+Confrontei as interpretações sugeridas com os resultados experimentais e estabeleci as conclusões com base nas evidências. A ferramenta também auxiliou na redação preliminar, posteriormente revisada por mim. A comparação dos modelos consta de \path{docs/MAIN_LUNA_TERRA_COMPARISON.md} (commit \texttt{ba79710}), e a discussão das hipóteses está em \path{monografia/capitulos/discussao.tex}. & Parcial \\
 \bottomrule
 \end{longtable}\endgroup
 
 \section*{Revisão posterior e documentação}
-Em 10/12/2026, utilizei o chat do Codex (OpenAI). Não disponho de cópia arquivada da conversa nem do parecer do orientador. A fonte da monografia está versionada no mesmo repositório, em \path{monografia/}, desde o commit \texttt{ec90aac}, de 10/12/2026; a cópia local \texttt{monografia.bak-20261210} preserva os capítulos como estavam nesse commit.
+Em 10/12/2026, utilizei o chat do Codex (OpenAI) na revisão da monografia e na elaboração da documentação de uso de IA.
+
+Os arquivos-fonte da monografia estão versionados no diretório \path{monografia/}, desde o commit \texttt{ec90aac}, de 10/12/2026. A cópia local \texttt{monografia.bak-20261210} preserva os capítulos correspondentes a esse commit.
 
 \begingroup\small\noindent\begin{tabularx}{\linewidth}{@{}p{0.2\linewidth}Yp{0.17\linewidth}@{}}
 \toprule
 \textbf{Atividade e nível} & \textbf{Contribuição} & \textbf{Uso no trabalho} \\
 \midrule
 Fonte e redação preliminar (Assistido) &
-Solicitei a comparação com o parecer do orientador. O Codex propôs versões dos resumos e de trechos sobre etapas, condições e hipóteses. Revisei os trechos incorporados. A fonte indicada para a definição de modelo de linguagem consta de \path{referencias_adicionais.bib}. & Parcial \\
+Solicitei a comparação da monografia com o parecer do orientador. A ferramenta propôs alterações nos resumos e nos trechos referentes às etapas, condições e hipóteses da pesquisa. Revisei as contribuições incorporadas. A referência indicada para a definição de modelo de linguagem consta de \path{referencias_adicionais.bib}. & Parcial \\
 \addlinespace
 Organização e estilo (Integrado) &
-Incorporei seletivamente sugestões de organização, correção gramatical, clareza e transição entre parágrafos nos oito capítulos. Revisei e validei a redação incorporada. & Parcial \\
+Utilizei sugestões de organização textual, correção gramatical, clareza e transição entre parágrafos nos oito capítulos. Selecionei e revisei as alterações incorporadas. & Parcial \\
 \addlinespace
 Exposição de H1--H4 (Assistido) &
-Adaptei, após confrontá-las com as tabelas, estimativas e limitações, as sugestões de redação para distinguir razão de chances e diferença marginal de taxa e para expressar a incerteza sobre o efeito da equipe. Os trechos constam dos capítulos de resultados e discussão. & Parcial \\
+Revisei as sugestões de redação das hipóteses à luz das tabelas, estimativas e limitações do estudo, distinguindo razões de chances de diferenças marginais de taxa e considerando a incerteza sobre o efeito da equipe. Os trechos constam dos capítulos de resultados e discussão. & Parcial \\
 \addlinespace
 Declaração e ficha (Assistido) &
-Solicitei ao Codex que consultasse os registros locais e preparasse versões preliminares da declaração e desta ficha. Estruturei versões preliminares com a ferramenta e revisei e ajustei as informações conforme as atividades efetivamente realizadas. Informei as atividades realizadas, as ferramentas utilizadas, as contribuições incorporadas e as limitações dos registros disponíveis. & Parcial \\
+Utilizei o Codex na consulta aos registros locais e na elaboração das versões preliminares da declaração e desta ficha. Revisei as informações conforme as atividades realizadas e as evidências disponíveis. & Parcial \\
+\addlinespace
+Dezembro de 2026. ChatGPT (OpenAI). Revisão documental (Assistido) &
+Consultei a ferramenta apenas para revisar a adequação da declaração e da ficha à cláusula de uso de IA. Recebi sugestões de organização, redação e apresentação das evidências. & Parcial \\
 \bottomrule
 \end{tabularx}\endgroup
