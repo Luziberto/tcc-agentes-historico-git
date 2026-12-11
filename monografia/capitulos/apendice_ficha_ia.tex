@@ -1,7 +1,7 @@
 \chapter{Ficha de interações relevantes com IA}
 \label{ap:ficha-ia}
 
-Nesta ficha retrospectiva, registro como utilizei as contribuições de IA e quais evidências sustentam cada entrada. Em 10 de dezembro de 2026, confirmei os usos relativos às etapas originais da pesquisa. As datas dos commits e das revisões nos manifestos situam os artefatos no tempo. Quando não consegui datar a interação, indico essa limitação. Na coluna \textit{Uso no trabalho}, ``não foi possível determinar'' indica que os registros não permitem afirmar se a contribuição foi usada integral ou parcialmente. Não localizei as transcrições de prompts e respostas das interações anteriores a 10/12/2026, mas os artefatos do instrumento experimental permanecem preservados no repositório GitHub \mbox{\url{https://github.com/Luziberto/tcc-agentes-historico-git}}: commits com atribuição ao Cursor, código-fonte (\path{src/}), testes (\path{tests/}), documentação técnica (\path{docs/}) e registro de execução (\path{docs/EXECUTION_LOG.md}).
+Consolidei esta ficha retrospectivamente, em dezembro de 2026, com base na identificação dos usos realizados e nos artefatos produzidos durante o desenvolvimento da pesquisa. Registro como utilizei as contribuições de IA e quais evidências sustentam cada entrada. Na coluna \textit{Uso no trabalho}, ``não foi possível determinar'' indica que os registros não permitem afirmar se a contribuição foi usada integral ou parcialmente. As transcrições originais das interações anteriores a 10/12/2026 não estão disponíveis, mas foram preservadas no repositório GitHub \mbox{\url{https://github.com/Luziberto/tcc-agentes-historico-git}}, evidências contemporâneas ao desenvolvimento: histórico de commits, protocolos experimentais, manifestos, código-fonte, testes automatizados, scripts de análise estatística e registros de execução. Esses artefatos são evidências complementares e não substituem integralmente os registros originais das interações.
 
 \section*{Implementação e preparação dos casos}
 \begingroup\footnotesize\noindent\begin{tabularx}{\linewidth}{@{}p{0.2\linewidth}Yp{0.17\linewidth}@{}}
@@ -22,28 +22,28 @@ Utilizei o modelo \texttt{gemini-3.7-flash} no empacotamento dos 30 casos. Os ma
 Dos 99 commits do histórico do instrumento, de 20/08 a 16/11/2026, 98 trazem a linha de atribuição explícita ao Cursor. Essa contagem não permite estimar a parcela de código gerada, e a atribuição técnica de contribuição ao Cursor nos commits não constitui indicação de autoria textual nem de coautoria científica da monografia.
 
 \section*{Pesquisa e interpretação original}
-Utilizei o ChatGPT (OpenAI) como apoio nas quatro atividades abaixo, todas no nível Assistido, nos períodos indicados em cada linha. Não identifiquei o modelo. Indico os documentos em que o trabalho resultante pode ser consultado.
+Utilizei o ChatGPT (OpenAI) como apoio nas quatro atividades abaixo, todas no nível Assistido, nos períodos e com o modelo indicados em cada linha. Indico os documentos em que o trabalho resultante pode ser consultado.
 
-\begingroup\small\noindent\begin{tabularx}{\linewidth}{@{}p{0.2\linewidth}Yp{0.17\linewidth}@{}}
+\begingroup\footnotesize\noindent\begin{tabularx}{\linewidth}{@{}p{0.2\linewidth}Yp{0.17\linewidth}@{}}
 \toprule
 \textbf{Atividade} & \textbf{Contribuição da IA, minha participação e evidência} & \textbf{Uso no trabalho} \\
 \midrule
-Agosto de 2026. ChatGPT (OpenAI). Fundamentação teórica &
-Consultei os artigos e revisei a síntese preliminar organizada com auxílio de IA. As fontes incorporadas aparecem no capítulo de fundamentação e na bibliografia. & Não foi possível determinar \\
+Agosto de 2026. ChatGPT (OpenAI), modelo GPT-5.6. Fundamentação teórica &
+Consultei os artigos e revisei a síntese preliminar organizada com auxílio de IA. As fontes incorporadas aparecem no capítulo de fundamentação e na bibliografia (\path{monografia/referencias.bib} e \path{monografia/referencias_adicionais.bib}). Não localizei anotações ou fichamentos das leituras. & Não foi possível determinar \\
 \addlinespace
-Agosto de 2026. ChatGPT (OpenAI). Definição metodológica &
+Agosto de 2026. ChatGPT (OpenAI), modelo GPT-5.6. Definição metodológica &
 Avaliei as alternativas apresentadas pela IA. Escolhi, justifiquei e validei o método. O protocolo consta de \path{docs/MAIN_EXPERIMENT_PROTOCOL.md}, versionado em 24/08/2026 (\texttt{efcc6e0}) e atualizado em 25/08/2026 (\texttt{eb8ac29}). & Parcial \\
 \addlinespace
-Setembro de 2026. ChatGPT (OpenAI). Análise estatística &
-Compreendi e verifiquei os cálculos em que utilizei auxílio de IA. O procedimento e as estimativas constam de \path{scripts/fit_confirmatory_glmm.py} e \path{docs/data/main_confirmatory_glmm.json} (commit \texttt{ba79710}, de 28/09/2026). A atribuição ao Cursor nesse commit não identifica a ferramenta consultada nos cálculos originais. & Não foi possível determinar \\
+Setembro de 2026. ChatGPT (OpenAI), modelo GPT-5.6. Análise estatística &
+Compreendi e verifiquei os cálculos em que utilizei auxílio de IA. O procedimento e as estimativas constam de \path{scripts/fit_confirmatory_glmm.py} e \path{docs/data/main_confirmatory_glmm.json} (commit \texttt{ba79710}, de 28/09/2026); os dados por unidade estão em \path{docs/data/main_luna_units.csv} e \path{docs/data/main_terra_units.csv}. A atribuição ao Cursor nesse commit não identifica a ferramenta consultada nos cálculos originais. & Não foi possível determinar \\
 \addlinespace
-Setembro a novembro de 2026. ChatGPT (OpenAI). Interpretação e conclusões &
-Confrontei as interpretações sugeridas com os dados e estabeleci as conclusões. A IA auxiliou na redação preliminar, que revisei e validei. A comparação dos modelos consta de \path{docs/MAIN_LUNA_TERRA_COMPARISON.md}, no mesmo commit. & Não foi possível determinar \\
+Setembro a novembro de 2026. ChatGPT (OpenAI), modelo GPT-5.6 em setembro e não identificado em outubro e novembro. Interpretação e conclusões &
+Confrontei as interpretações sugeridas com os dados e estabeleci as conclusões. A IA auxiliou na redação preliminar, que revisei e validei. A comparação dos modelos consta de \path{docs/MAIN_LUNA_TERRA_COMPARISON.md}, no mesmo commit, e a resposta às hipóteses, no capítulo de discussão (\path{monografia/capitulos/discussao.tex}). & Não foi possível determinar \\
 \bottomrule
 \end{tabularx}\endgroup
 
 \section*{Revisão posterior e documentação}
-Em 10/12/2026, utilizei o chat do Codex (OpenAI). A conversa, o parecer do orientador, os arquivos-fonte e o PDF compilado documentam essas interações.
+Em 10/12/2026, utilizei o chat do Codex (OpenAI). Não localizei a conversa nem o parecer do orientador em arquivos. A fonte da monografia está versionada no mesmo repositório, em \path{monografia/}, desde o commit \texttt{ec90aac}, de 10/12/2026; a cópia local \texttt{monografia.bak-20261210} preserva os capítulos como estavam nesse commit.
 
 \begingroup\small\noindent\begin{tabularx}{\linewidth}{@{}p{0.2\linewidth}Yp{0.17\linewidth}@{}}
 \toprule
