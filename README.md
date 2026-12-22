@@ -87,6 +87,10 @@ Só depois de A funcionar, execute B, C e D. O runner trabalha com **um job por 
 - Antes de abrir o repositório, verifique política do evento, licenças dos projetos, redistribuição dos datasets e segredos no histórico inteiro do Git.
 - Quando não puder redistribuir código de terceiros, publique scripts que reconstruam os casos a partir dos repositórios oficiais.
 
+## Dados auditados (monografia / TCC)
+
+Os desfechos públicos da fila principal (Luna, Terra e Sol) estão em [`docs/audit_public/`](docs/audit_public/README.md), na tag Git **`monografia-dados-auditados-v1.0`**. O texto LaTeX da monografia **não** é mantido neste repositório até depois do depósito na UVA; veja [`monografia/README.md`](monografia/README.md). Testes privados de referência ficam fora do Git (somente uso local do pesquisador).
+
 Detalhes do protocolo estão em `docs/PROTOCOL.md`.
 O experimento principal (30 casos, três modelos, 780 unidades; pré-freeze) está em `docs/MAIN_EXPERIMENT_PROTOCOL.md` e no relatório `docs/MAIN_EXPERIMENT_PREFREEZE_ADVISOR_REPORT.md`.
 As fontes primárias e a delimitação da contribuição estão em `docs/REFERENCES.md`.
