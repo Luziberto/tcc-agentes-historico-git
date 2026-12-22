@@ -1,52 +1,16 @@
-# Monografia de TCC - UVA
+# Monografia (TCC) — não publicada neste repositório
 
-Tema: **Impacto do contexto histórico do Git e da orquestração multiagente na geração de testes executáveis para vulnerabilidades de software**.
+O texto completo da monografia (LaTeX/PDF da versão para defesa e depósito na UVA) **não é mantido publicamente aqui** até após a aprovação e as regras da coordenação.
 
-Este pacote transforma a proposta original em uma **monografia em desenvolvimento** no modelo LaTeX da Universidade Estadual Vale do Acaraú (UVA). O documento separa:
+## Reprodutibilidade do experimento (público)
 
-- piloto metodológico concluído (3 casos, 12 unidades);
-- preparação da amostra principal concluída (30 casos GO);
-- experimento principal planejado (780 unidades, ainda 0/780).
+Os dados auditados citados no trabalho estão em:
 
-Nenhum resultado do experimento principal foi inventado. As seções correspondentes estão identificadas como pendentes.
+- **Tag:** [`monografia-dados-auditados-v1.0`](https://github.com/Luziberto/tcc-agentes-historico-git/releases/tag/monografia-dados-auditados-v1.0)
+- **Pasta:** [`docs/audit_public/`](../docs/audit_public/README.md) na mesma tag
 
-## Estrutura
+Escopo: fila principal **Luna**, **Terra** e **Sol** (30 casos). Sem testes privados de referência, credenciais, workspaces nem cohorts observacionais posteriores (ex.: Hydrogen).
 
-- **monografia.tex**: arquivo principal;
-- **capitulos/**: resumo, abstract, capítulos e apêndices;
-- **referencias.bib** e **referencias_adicionais.bib**: bibliografia;
-- **figuras/**: brasão e gráficos do piloto;
-- **output/pdf/Monografia_TCC_UVA_Em_Desenvolvimento.pdf**: PDF compilado;
-- **Proposta_TCC_UVA_Agentes_Historico_Git.pdf**: proposta anterior, preservada apenas como referência.
+## Cópia local legada
 
-## Dados a preencher antes da entrega institucional
-
-No início de **monografia.tex**, substitua:
-
-- **[NOME DO ORIENTADOR]**;
-- **[NOME DO(A) COORDENADOR(A)]**.
-
-Confirme também a nomenclatura oficial do curso e a composição da banca antes da versão final.
-
-## Compilação
-
-No Overleaf, defina **monografia.tex** como documento principal e selecione pdfLaTeX. Localmente:
-
-    latexmk -pdf -interaction=nonstopmode -halt-on-error monografia.tex
-
-Para limpar arquivos auxiliares:
-
-    latexmk -C
-
-O arquivo local **brazil.ldf** permite compilar em instalações mínimas do TeX Live que não incluem o módulo de português. Uma instalação completa pode usar o módulo oficial normalmente.
-
-## Estado científico em 25 de agosto de 2026
-
-- piloto metodológico: concluído;
-- amostra principal: 30/30 pacotes GO e preflight PASS;
-- triagens: 33 (30 GO e 3 NO-GO);
-- fila: 780 IDs únicos validados em dry-run;
-- testes do harness: 58/58;
-- execuções principais Luna/Terra/Sol: 0/780;
-- amostra congelada e tag principal: não;
-- revisão de literatura: narrativa estruturada preliminar, ainda a converter em protocolo sistemático completo.
+Arquivos LaTeX antigos que ainda aparecem no histórico Git desta pasta são **desatualizados** (agosto–dezembro de 2026) e servem apenas como registro do desenvolvimento do instrumento. Não use como versão oficial do TCC.
