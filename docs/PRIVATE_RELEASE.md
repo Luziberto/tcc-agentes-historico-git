@@ -8,6 +8,12 @@
 - Proteja a branch principal e marque versões do piloto.
 - Nunca envie a chave do Cursor ao orientador; cada pessoa usa a própria credencial se precisar executar.
 
+## Pacote auditado da monografia (escopo TCC)
+
+A pasta `docs/audit_public/` (tag planejada `monografia-dados-auditados-v1.0`) contém apenas a fila principal Luna/Terra/Sol, agregados e `execucoes.csv`. **Hydrogen** e outras filas observacionais ficam **fora**. Regenerate com `python scripts/export_audit_public.py`.
+
+Até remover os `test_*.py` privados do histórico Git, prefira publicar essa pasta na tag e tornar o repositório público somente depois de `git filter-repo` ou de um repositório espelho sem oráculos.
+
 ## Antes de tornar público
 
 1. confirme se o evento permite abrir o artefato na submissão ou apenas após aceitação;

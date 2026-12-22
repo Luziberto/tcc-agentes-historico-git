@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "run_id": "20260921T035356Z-main-case-28-B-sol-r2-ae900d38",
+  "case_id": "main-case-28",
+  "condition": "B",
+  "context": "history",
+  "orchestration": "single",
+  "repetition": 2,
+  "model_id": "gpt-5.6-sol",
+  "model_label": "sol",
+  "model_params": {
+    "context": "1m",
+    "fast": "false",
+    "reasoning": "medium"
+  },
+  "status": "evaluated",
+  "experimental_unit_status": null,
+  "started_at": "2026-09-21T03:53:56.593692+00:00",
+  "finished_at": "2026-09-21T03:57:38.540775+00:00",
+  "service_total_tokens": 33787,
+  "sdk_total_tokens": 66574,
+  "total_tokens": {
+    "cache_read_tokens": 32468,
+    "cache_write_tokens": 319,
+    "input_tokens": 32790,
+    "output_tokens": 997,
+    "reasoning_tokens": 516,
+    "total_tokens": 66574
+  },
+  "total_cost": {
+    "charged_usd": null,
+    "raw_cost_usd": null,
+    "settled": false
+  },
+  "cursor_sdk_version": "1.0.28",
+  "harness_git_commit": "f2dabf3e5064b26d957510041d7ef53e7d46a593",
+  "harness_git_dirty": true,
+  "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
+  "models_config_sha256": "504fce2e33026c4aaf592db0d8d2a743f05068d663d5478630fdde2c1a5e9b02",
+  "experiment_config_sha256": "a1aac5674690ffe8aa6c6a3e2c1df03df148e348711ea801b00e0226adad4d13",
+  "analysis_inclusion": null,
+  "evaluation": {
+    "failure_category": "no_test_generated",
+    "success": false
+  },
+  "generated_test_files": [],
+  "modified_outside_tests": [],
+  "cancelled_at_phase": null,
+  "budget_exceeded": false,
+  "result_dir": "20260921T035356Z-main-case-28-B-sol-r2-ae900d38",
+  "phases": [
+    {
+      "phase": null,
+      "status": "error",
+      "tool_call_count": 30,
+      "cost": {
+        "charged_usd": null,
+        "raw_cost_usd": null,
+        "settled": false
+      }
+    },
+    {
+      "phase": null,
+      "status": "finished",
+      "tool_call_count": 0,
+      "cost": {
+        "charged_usd": null,
+        "raw_cost_usd": null,
+        "settled": false
+      }
+    },
+    {
+      "phase": null,
+      "status": "error",
+      "tool_call_count": 0,
+      "cost": {
+        "charged_usd": null,
+        "raw_cost_usd": null,
+        "settled": false
+      }
+    },
+    {
+      "phase": null,
+      "status": "error",
+      "tool_call_count": 0,
+      "cost": {
+        "charged_usd": null,
+        "raw_cost_usd": null,
+        "settled": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "release_tag": "monografia-dados-auditados-v1.0",
+  "scope": "Fila principal confirmatória e bloco Sol na monografia (30 casos, modelos Luna, Terra e Sol).",
+  "excluded": [
+    "Testes privados de referência (cases/private/oracles e test_*.py)",
+    "workspaces/",
+    "artifacts/",
+    "Credenciais e arquivos .env",
+    "Cohorts observacionais posteriores (Hydrogen, Kimi/GLM/Grok/Composer em results/* fora de main/)"
+  ],
+  "record_slim_count": 951,
+  "conferencia_execucoes_rows": 716,
+  "paths": {
+    "conferencia": "execucoes.csv + conferir.py",
+    "aggregates": "data/",
+    "freeze_and_queue": "config_snapshot/",
+    "execution_records": "records_slim/"
+  }
+}

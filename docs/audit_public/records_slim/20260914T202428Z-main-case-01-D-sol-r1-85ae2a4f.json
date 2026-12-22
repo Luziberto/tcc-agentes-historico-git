@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "run_id": "20260914T202428Z-main-case-01-D-sol-r1-85ae2a4f",
+  "case_id": "main-case-01",
+  "condition": "D",
+  "context": "history",
+  "orchestration": "multi",
+  "repetition": 1,
+  "model_id": "gpt-5.6-sol",
+  "model_label": "sol",
+  "model_params": {
+    "context": "1m",
+    "fast": "false",
+    "reasoning": "medium"
+  },
+  "status": "evaluated",
+  "experimental_unit_status": null,
+  "started_at": "2026-09-14T20:24:28.930405+00:00",
+  "finished_at": "2026-09-14T20:24:34.377275+00:00",
+  "service_total_tokens": 0,
+  "sdk_total_tokens": 0,
+  "total_tokens": {
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": null,
+    "total_tokens": 0
+  },
+  "total_cost": {
+    "charged_usd": null,
+    "raw_cost_usd": null,
+    "settled": false
+  },
+  "cursor_sdk_version": "1.0.28",
+  "harness_git_commit": "f2dabf3e5064b26d957510041d7ef53e7d46a593",
+  "harness_git_dirty": true,
+  "prompts_sha256": "c0127406fb346a582f654d25ff4805161a562679a21e86f12f1840ce250c824c",
+  "models_config_sha256": "504fce2e33026c4aaf592db0d8d2a743f05068d663d5478630fdde2c1a5e9b02",
+  "experiment_config_sha256": "a1aac5674690ffe8aa6c6a3e2c1df03df148e348711ea801b00e0226adad4d13",
+  "analysis_inclusion": null,
+  "evaluation": {
+    "failure_category": "no_test_generated",
+    "success": false
+  },
+  "generated_test_files": [],
+  "modified_outside_tests": [],
+  "cancelled_at_phase": null,
+  "budget_exceeded": false,
+  "result_dir": "20260914T202428Z-main-case-01-D-sol-r1-85ae2a4f",
+  "phases": [
+    {
+      "phase": null,
+      "status": "error",
+      "tool_call_count": 0,
+      "cost": {
+        "charged_usd": null,
+        "raw_cost_usd": null,
+        "settled": false
+      }
+    }
+  ]
+}

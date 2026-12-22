@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "label": "luna",
+      "model_id": "gpt-5.6-luna",
+      "params": {
+        "context": "1m",
+        "reasoning": "medium",
+        "fast": "false"
+      },
+      "enabled": true,
+      "use": "primeiro modelo do smoke test e da calibra\u00e7\u00e3o",
+      "params_note": "Pinned to catalog is_default=true variant. A/rep1 and B/rep1 recorded model_params={} but used this same default at runtime."
+    },
+    {
+      "label": "terra",
+      "model_id": "gpt-5.6-terra",
+      "params": {
+        "context": "1m",
+        "reasoning": "medium",
+        "fast": "false"
+      },
+      "enabled": true,
+      "use": "compara\u00e7\u00e3o confirmat\u00f3ria ap\u00f3s bloco Luna (360 jobs)"
+    },
+    {
+      "label": "sol",
+      "model_id": "gpt-5.6-sol",
+      "params": {
+        "context": "1m",
+        "reasoning": "medium",
+        "fast": "false"
+      },
+      "enabled": true,
+      "use": "subamostra estratificada confirmat\u00f3ria (60 jobs)"
+    }
+  ]
+}
